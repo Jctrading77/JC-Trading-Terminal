@@ -2,6 +2,7 @@
 <html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111d"><title>JC Quantum Intelligence</title>
 <style>
 :root{color-scheme:dark;--bg:#07111d;--panel:#0c1927;--line:#203246;--muted:#91a4b8;--green:#16d6a0;--amber:#f6c744;--red:#ff6577;--violet:#b69aff;--blue:#38a7ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf2fb;font:14px Inter,system-ui,Arial}.top{min-height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 22px;background:#081522;position:sticky;top:0;z-index:5}.brand{font-size:19px;font-weight:800}.brand b{color:var(--green)}a{color:var(--blue);text-decoration:none}.back{margin-left:auto;border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:#dce8f4}.wrap{max-width:1400px;margin:auto;padding:20px}.eyebrow{color:var(--violet);font-size:11px;font-weight:750;letter-spacing:1.5px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:12px 0 20px}.hero h1{font-size:clamp(25px,4vw,38px);margin:5px 0}.muted{color:var(--muted)}.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #285246;background:#123b35;color:var(--green);border-radius:20px;padding:6px 10px;font-size:11px}.notice{background:#101f30;border:1px solid var(--line);border-left:3px solid var(--amber);padding:13px 15px;border-radius:8px;color:#c4d2df;line-height:1.55;margin-bottom:16px}.assets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.asset{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.asset strong{font-size:18px}.tag{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:4px 7px}.status{font-size:12px;color:var(--green)}.card h2{font-size:15px;margin:0 0 8px}.card p{color:var(--muted);line-height:1.5;margin:7px 0}.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}.module{display:flex;gap:13px;align-items:flex-start}.num{flex:0 0 34px;height:34px;border-radius:9px;background:#302746;color:var(--violet);display:grid;place-items:center;font-weight:800}.module h3{margin:1px 0 6px;font-size:15px}.module p{margin:0;color:var(--muted);line-height:1.5}.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px}.section-title h2{font-size:16px;margin:0}.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.source{padding:12px;background:#091522;border:1px solid var(--line);border-radius:8px}.source a{font-weight:650}.source small{display:block;color:var(--muted);margin-top:5px}.footer{border-top:1px solid var(--line);margin-top:22px;padding:14px 0;color:var(--muted);font-size:11px;line-height:1.5}@media(max-width:700px){.wrap{padding:13px}.top{padding:11px 13px}.assets,.modules,.sources{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.back{margin-left:0}}
+.onchain{margin:18px 0;padding:16px;background:#0c1927;border:1px solid #203246;border-radius:12px}.onchain-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.onchain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px}.metric{background:#091522;border:1px solid #203246;border-radius:9px;padding:12px}.metric strong{display:block;font-size:19px;margin:7px 0}.metric small{color:#91a4b8}.metric .state{font-size:11px;color:#91a4b8}.onchain button{background:#123b35;color:#16d6a0;border:1px solid #285246;border-radius:7px;padding:8px 11px;cursor:pointer}.onchain-note{color:#91a4b8;font-size:11px;line-height:1.5;margin-top:12px}@media(max-width:700px){.onchain-grid{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
 <header class="top"><div class="brand"><b>↗</b> JC Trading Terminal <span class="muted">/</span> Quantum Intelligence</div><a class="back" href="index.html">← Voltar à Terminal</a></header>
 <main class="wrap">
@@ -13,6 +14,16 @@
 <article class="card"><div class="asset"><strong>Ξ Ethereum</strong><span class="tag">ETH</span></div><div class="status">● Sem ataque quântico prático confirmado aqui</div><p><strong>Assinaturas:</strong> ECDSA / secp256k1 nas contas externas; outras primitivas em componentes do protocolo.</p><p><strong>Acompanhar:</strong> roadmap pós-quântico, abstração de contas e alterações de consenso.</p></article>
 <article class="card"><div class="asset"><div><strong>◎ Solana</strong></div><span class="tag">SOL</span></div><div class="status">● Sem ataque quântico prático confirmado aqui</div><p><strong>Assinaturas:</strong> Ed25519.</p><p><strong>Acompanhar:</strong> alternativas de assinatura, compatibilidade de programas e estratégia de migração.</p></article>
 </div>
+<section class="onchain" id="onchain-intelligence">
+ <div class="onchain-head"><div><div class="eyebrow">MARKET DATA · ON-CHAIN</div><h2 style="margin:5px 0">On-chain Intelligence</h2><div class="muted" id="onchain-updated">A aguardar ligação à fonte de dados…</div></div><button id="onchain-refresh" type="button">↻ Atualizar</button></div>
+ <div class="onchain-grid">
+  <article class="metric"><small>BTC · MVRV</small><strong id="m-mvrv">—</strong><span class="state" id="s-mvrv">A carregar</span></article>
+  <article class="metric"><small>BTC · Active Addresses</small><strong id="m-active">—</strong><span class="state" id="s-active">A carregar</span></article>
+  <article class="metric"><small>BTC · SOPR</small><strong>Não disponível</strong><span class="state">Fonte de dados ainda não ligada</span></article>
+  <article class="metric"><small>BTC · Exchange Netflow</small><strong>Não disponível</strong><span class="state">Fonte de dados ainda não ligada</span></article>
+ </div>
+ <div class="onchain-note">Fonte: Coin Metrics Community API. Apenas métricas efetivamente devolvidas pela fonte serão apresentadas. MVRV e endereços ativos não são, isoladamente, sinais de compra ou venda. SOPR e Exchange Netflow ficam explicitamente indisponíveis até existir uma fonte verificável.</div>
+</section>
 <div class="section-title"><h2>Os cinco módulos de inteligência</h2><span class="tag">Estrutura inicial</span></div>
 <div class="modules">
 <article class="card module"><div class="num">01</div><div><h3>Quantum Risk Score</h3><p>Futura avaliação por ativo, com metodologia pública e dimensões separadas: exposição criptográfica, capacidade quântica demonstrada, mitigação e prontidão de migração. Não apresentar pontuação até existirem dados e pesos auditáveis.</p></div></article>
@@ -31,4 +42,27 @@
 <div class="source"><a href="https://solana.com/" target="_blank" rel="noopener noreferrer">Solana · Official</a><small>Documentação e atualizações Solana</small></div>
 </div>
 <div class="footer">JC TRADING TERMINAL 3.0 · QUANTUM INTELLIGENCE<br>Versão inicial de interface. Conteúdo de referência, sem feeds automáticos ligados. Última revisão editorial: 3 dezembro 2026.<br>Não constitui aconselhamento financeiro nem auditoria de segurança.</div>
-</main></body></html>
+</main>
+<script>
+(()=>{
+ const endpoint="https://api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=CapMVRVCur,AdrActCnt&frequency=1d&limit_per_asset=1";
+ const fmt=(v,d=2)=>{const n=Number(v);return Number.isFinite(n)?n.toLocaleString("pt-PT",{maximumFractionDigits:d}):"—"};
+ async function load(){
+  const stamp=document.getElementById("onchain-updated");
+  const mv=document.getElementById("m-mvrv"),av=document.getElementById("m-active");
+  const ms=document.getElementById("s-mvrv"),as=document.getElementById("s-active");
+  stamp.textContent="A consultar Coin Metrics…";
+  try{
+   const res=await fetch(endpoint,{headers:{accept:"application/json"}});
+   if(!res.ok)throw new Error("HTTP "+res.status);
+   const json=await res.json();const row=(json.data||[])[0];
+   if(!row)throw new Error("Sem observações devolvidas");
+   if(row.CapMVRVCur!==undefined&&row.CapMVRVCur!==null){mv.textContent=fmt(row.CapMVRVCur);ms.textContent="Observação de "+row.time;}else{mv.textContent="—";ms.textContent="Métrica não devolvida";}
+   if(row.AdrActCnt!==undefined&&row.AdrActCnt!==null){av.textContent=fmt(row.AdrActCnt,0);as.textContent="Observação de "+row.time;}else{av.textContent="—";as.textContent="Métrica não devolvida";}
+   stamp.textContent="Fonte ligada · última observação: "+(row.time||"data não indicada");
+  }catch(e){mv.textContent="—";av.textContent="—";ms.textContent="Sem dados";as.textContent="Sem dados";stamp.textContent="Fonte indisponível neste momento; não são apresentados valores estimados.";}
+ }
+ document.getElementById("onchain-refresh").addEventListener("click",load);load();
+})();
+</script>
+</body></html>
