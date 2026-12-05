@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T16:14:14.490Z",
+  "generatedAt": "2026-12-05T16:14:42.496Z",
   "updateFrequency": "daily",
   "sources": [
     {
@@ -10,7 +10,7 @@
     {
       "source": "IACR Cryptology ePrint",
       "ok": true,
-      "matched": 36
+      "matched": 34
     },
     {
       "source": "Bitcoin Optech",
@@ -166,14 +166,6 @@
       "category": "Standards & research"
     },
     {
-      "title": "BMuSig-L: Blind Multi-Signature from Lattice",
-      "link": "https://eprint.iacr.org/2026/2894",
-      "date": "Sat, 14 Nov 2026 13:12:55 +0000",
-      "description": "Blind signatures and multi-signatures are two fundamental cryptographic primitives for privacy-preserving decentralized protocols. A blind signature enables a user to obtain a signature on a message from a signer while keeping the message hidden from the signer. Moreover, the signer cannot subsequently link the resulting signature to the corresponding signing session. In contrast, a multi-signature scheme allows a group of signers to jointly generate a single signature on a message. Blind multi-signatures, a primitive recently introduced by Karantaidou et al. (AsiaCCS 2024), combine the advant",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
       "title": "An improvement to the KLPT2 algorithm",
       "link": "https://eprint.iacr.org/2026/2862",
       "date": "Tue, 10 Nov 2026 18:47:50 +0000",
@@ -194,14 +186,6 @@
       "link": "https://eprint.iacr.org/2026/2615",
       "date": "Fri, 23 Oct 2026 13:11:34 +0000",
       "description": "We present GordieHowe, a system comprising a language, a certifying compiler, and a zero-knowledge proof protocol. GordieHowe is especially suitable for building anonymous credentials on top of standardized signature schemes like ECDSA, RSA, and ML-DSA. GordieHowe is the first system to achieve the following three properties simultaneously: provable security against quantum attackers, efficiency for statements spanning multiple fields—including proving and verifying in parallel—and automatic batching of structured computations. GordieHowe is high-assurance by design. The language is designed t",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Optimal Traitor Tracing from Lattices: Collusion-Resistant and Publicly Traceable",
-      "link": "https://eprint.iacr.org/2026/2574",
-      "date": "Wed, 21 Oct 2026 02:01:19 +0000",
-      "description": "We generically construct collusion-resistant traitor tracing with public traceability for $N$ users from attribute-based encryption with amortized ciphertext succinctness and lockable obfuscation. The parameters are optimal: keys and ciphertexts both have size $\\mathsf{poly}(\\lambda)$, independent of $N$. The building blocks can be instantiated under the LWE assumption for vanilla traitor tracing and under the decomposed LWE assumption for broadcast and trace. Previously, collusion-resistant traitor tracing with public traceability required pairing-based assumptions, positional witness encrypt",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
