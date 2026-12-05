@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111d"><title>JC Trading Terminal · On-Chain Analysis</title>
+<style>
+:root{color-scheme:dark;--bg:#07111d;--panel:#0c1927;--line:#203246;--muted:#91a4b8;--green:#16d6a0;--red:#ff6577;--blue:#38a7ff;--amber:#f6c744}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf2fb;font:14px Inter,system-ui,Arial}.top{min-height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:12px 22px;background:#081522;position:sticky;top:0;z-index:5}.brand{font-size:19px;font-weight:800}.brand b{color:var(--green)}a{color:var(--blue);text-decoration:none}.back{margin-left:auto;border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:#dce8f4}.wrap{max-width:1500px;margin:auto;padding:20px}.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:750;color:var(--green)}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:12px 0 20px}.hero h1{font-size:clamp(25px,4vw,38px);margin:5px 0}.muted{color:var(--muted)}button{background:#123b35;color:var(--green);border:1px solid #285246;border-radius:7px;padding:9px 13px;cursor:pointer;font-weight:650}.button-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.status{font-size:11px;color:var(--muted)}.status.ok{color:var(--green)}.status.bad{color:var(--red)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}.card small{color:var(--muted);font-size:10px;letter-spacing:.5px}.card strong{display:block;font-size:clamp(18px,2vw,24px);margin:8px 0 5px;overflow-wrap:anywhere}.card .sub{font-size:11px;color:var(--muted);line-height:1.5}.section{margin-top:18px}.section-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 10px}.section-head h2{font-size:16px;margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:480px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #1b2b3d;white-space:nowrap}th{font-size:10px;color:var(--muted);font-weight:650}td.num{text-align:right;font-variant-numeric:tabular-nums}.positive{color:var(--green)}.negative{color:var(--red)}.notice{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;background:#101f30;color:#c4d2df;font-size:12px;line-height:1.55}.footer{margin-top:20px;padding:13px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.5}.loading{color:var(--muted)}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}@media(max-width:560px){.wrap{padding:12px}.top{padding:10px 12px}.hero{align-items:flex-start;flex-direction:column}.grid{gap:7px}.card{padding:10px}.card strong{font-size:17px}.back{padding:8px 9px}}
+</style></head><body>
+<header class="top"><div class="brand"><b>↗</b> JC Trading Terminal <span class="muted">/ On-Chain</span></div><a class="back" href="index.html">← Voltar ao Terminal</a></header>
+<main class="wrap">
+<div class="eyebrow">JC MARKET INTELLIGENCE · ON-CHAIN & NETWORK DATA</div>
+<div class="hero"><div><h1>On-Chain Analysis</h1><div class="muted">Atividade das redes, liquidez DeFi e utilização on-chain — dados públicos em direto</div></div><div class="button-row"><span id="global-status" class="status">A iniciar ligações…</span><button id="refresh">↻ Atualizar dados</button></div></div>
+<div class="section-head"><h2>DeFi · Valor total bloqueado</h2><span class="status" id="defi-status">A consultar DeFiLlama…</span></div>
+<div class="grid">
+<article class="card"><small>DEFI TVL · GLOBAL</small><strong id="global-tvl">—</strong><div class="sub" id="global-tvl-sub">DeFiLlama · USD</div></article>
+<article class="card"><small>ETHEREUM · TVL</small><strong id="eth-tvl">—</strong><div class="sub">TVL agregado da chain</div></article>
+<article class="card"><small>SOLANA · TVL</small><strong id="sol-tvl">—</strong><div class="sub">TVL agregado da chain</div></article>
+<article class="card"><small>BITCOIN · TVL</small><strong id="btc-tvl">—</strong><div class="sub">Protocolos classificados em Bitcoin</div></article>
+</div>
+<div class="section two">
+<section class="card"><div class="section-head"><h2>Principais redes por TVL</h2><span class="status" id="chains-stamp">—</span></div><div class="table-wrap"><table><thead><tr><th>REDE</th><th class="num">TVL (USD)</th><th class="num">DOMINÂNCIA</th></tr></thead><tbody id="chains-table"><tr><td colspan="3" class="loading">A carregar redes…</td></tr></tbody></table></div></section>
+<section class="card"><div class="section-head"><h2>Protocolos DeFi líderes</h2><span class="status">Por TVL</span></div><div class="table-wrap"><table><thead><tr><th>PROTOCOLO</th><th>REDE</th><th class="num">TVL (USD)</th></tr></thead><tbody id="protocols-table"><tr><td colspan="3" class="loading">A carregar protocolos…</td></tr></tbody></table></div></section>
+</div>
+<div class="section-head"><h2>Network Health · Métricas nativas</h2><span class="status" id="network-status">A ligar às redes…</span></div>
+<div class="grid">
+<article class="card"><small>BITCOIN · MEMPOOL</small><strong id="btc-mempool">—</strong><div class="sub" id="btc-mempool-sub">Transações pendentes</div></article>
+<article class="card"><small>BITCOIN · FEE RECOMENDADA</small><strong id="btc-fee">—</strong><div class="sub" id="btc-fee-sub">sat/vB · prioridade alta</div></article>
+<article class="card"><small>ETHEREUM · GAS PRICE</small><strong id="eth-gas">—</strong><div class="sub" id="eth-block">A obter bloco atual…</div></article>
+<article class="card"><small>SOLANA · SLOT</small><strong id="sol-slot">—</strong><div class="sub" id="sol-epoch">A obter época da rede…</div></article>
+</div>
+<div class="section two">
+<section class="card"><div class="section-head"><h2>Solana · Supply on-chain</h2><span class="status" id="sol-status">A consultar RPC</span></div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>TOTAL SUPPLY</small><strong id="sol-supply">—</strong></div><div><small>CIRCULATING SUPPLY</small><strong id="sol-circ">—</strong></div></div><div class="sub">Dados devolvidos pelo método getSupply do Solana Mainnet RPC. Valores em SOL.</div></section>
+<section class="card"><div class="section-head"><h2>Qualidade e atualização dos dados</h2></div><div class="sub" id="source-log" style="line-height:1.9">A aguardar primeira sincronização.</div></section>
+</div>
+<div class="notice"><strong>Nota de interpretação:</strong> TVL mede valor depositado em protocolos, não entradas líquidas de capital nem volume de negociação. Os endpoints públicos podem ter limites de utilização ou falhas temporárias. Quando uma fonte falha, o painel apresenta indisponibilidade em vez de inventar ou reutilizar valores antigos. Estas métricas são indicadores de atividade, não sinais automáticos de compra/venda.</div>
+<div class="footer">FONTES: <a href="https://defillama.com/" target="_blank" rel="noopener noreferrer">DeFiLlama API</a> · <a href="https://mempool.space/api" target="_blank" rel="noopener noreferrer">mempool.space</a> · <a href="https://ethereum.org/en/developers/docs/apis/json-rpc/" target="_blank" rel="noopener noreferrer">Ethereum JSON-RPC</a> · <a href="https://solana.com/docs/rpc" target="_blank" rel="noopener noreferrer">Solana Mainnet RPC</a><br>JC TRADING TERMINAL 3.0 · ON-CHAIN ANALYSIS · Atualização automática a cada 2 minutos.</div>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const fmtUSD=v=>{const n=Number(v);if(!Number.isFinite(n))return'—';return new Intl.NumberFormat('pt-PT',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2}).format(n)};
+const fmtNum=(v,d=0)=>{const n=Number(v);return Number.isFinite(n)?n.toLocaleString('pt-PT',{maximumFractionDigits:d}):'—'};
+const stamp=()=>new Date().toLocaleTimeString('pt-PT');
+const set=(id,v)=>$(id).textContent=v;
+const sourceState=[];
+function logSource(name,ok,detail){sourceState.push({name,ok,detail});set('source-log',sourceState.map(x=>(x.ok?'🟢 ':'🔴 ')+x.name+': '+x.detail).join('\n'));$('source-log').style.whiteSpace='pre-line';}
+async function json(url,options={},timeout=12000){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeout);try{const r=await fetch(url,{...options,signal:controller.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}}
+async function loadDefi(){
+ sourceState.length=0;set('defi-status','A consultar DeFiLlama…');
+ try{
+  const [chains,protocols]=await Promise.all([json('https://api.llama.fi/v2/chains'),json('https://api.llama.fi/protocols')]);
+  const valid=chains.filter(x=>Number.isFinite(Number(x.tvl))).sort((a,b)=>b.tvl-a.tvl);
+  const total=valid.reduce((s,x)=>s+Number(x.tvl),0);
+  set('global-tvl',fmtUSD(total));set('global-tvl-sub','Agregado das '+valid.length+' redes · '+stamp());
+  const byName=n=>valid.find(x=>String(x.name).toLowerCase()===n.toLowerCase());
+  for(const [id,n] of [['eth-tvl','Ethereum'],['sol-tvl','Solana'],['btc-tvl','Bitcoin']]){const x=byName(n);set(id,x?fmtUSD(x.tvl):'Sem dados');}
+  $('chains-table').innerHTML=valid.slice(0,10).map(x=>'<tr><td>'+String(x.name).replace(/[<>&"]/g,'')+'</td><td class="num">'+fmtUSD(x.tvl)+'</td><td class="num">'+(total?fmtNum(x.tvl/total*100,2)+'%':'—')+'</td></tr>').join('')||'<tr><td colspan="3">Sem dados disponíveis</td></tr>';
+  set('chains-stamp',valid.length+' redes · '+stamp());
+  const top=protocols.filter(x=>Number.isFinite(Number(x.tvl))&&x.tvl>0&&!x.tvlIsStale).sort((a,b)=>b.tvl-a.tvl).slice(0,10);
+  $('protocols-table').innerHTML=top.map(x=>'<tr><td>'+String(x.name||'—').replace(/[<>&"]/g,'')+'</td><td>'+String((x.chains||[]).slice(0,2).join(', ')||x.chain||'Multi-chain').replace(/[<>&"]/g,'')+'</td><td class="num">'+fmtUSD(x.tvl)+'</td></tr>').join('')||'<tr><td colspan="3">Sem dados disponíveis</td></tr>';
+  set('defi-status','Ligado · '+stamp());logSource('DeFiLlama',true,valid.length+' redes e '+top.length+' protocolos apresentados');
+ }catch(e){set('defi-status','Fonte indisponível: '+e.message);set('global-tvl','—');set('eth-tvl','—');set('sol-tvl','—');set('btc-tvl','—');$('chains-table').innerHTML='<tr><td colspan="3">Não foi possível obter dados agora</td></tr>';$('protocols-table').innerHTML='<tr><td colspan="3">Não foi possível obter dados agora</td></tr>';logSource('DeFiLlama',false,e.message);}
+}
+async function loadBitcoin(){
+ try{const [m,f]=await Promise.all([json('https://mempool.space/api/mempool'),json('https://mempool.space/api/v1/fees/recommended')]);set('btc-mempool',fmtNum(m.count));set('btc-mempool-sub',fmtNum(m.vsize/1e6,2)+' M vBytes em espera');set('btc-fee',fmtNum(f.fastestFee)+' sat/vB');set('btc-fee-sub','Alta prioridade · '+stamp());logSource('Bitcoin / mempool.space',true,'Mempool e fees atualizados');}catch(e){set('btc-mempool','—');set('btc-fee','—');set('btc-mempool-sub','Fonte indisponível');set('btc-fee-sub',e.message);logSource('Bitcoin / mempool.space',false,e.message);}
+}
+async function rpc(url,method,params=[]){return json(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});}
+async function loadEthereum(){
+ try{const [gas,block]=await Promise.all([rpc('https://cloudflare-eth.com','eth_gasPrice'),rpc('https://cloudflare-eth.com','eth_blockNumber')]);if(gas.error||block.error)throw Error((gas.error||block.error).message);set('eth-gas',fmtNum(Number(BigInt(gas.result))/1e9,2)+' Gwei');set('eth-block','Bloco #'+fmtNum(Number(BigInt(block.result)))+' · '+stamp());logSource('Ethereum RPC',true,'Gas price e block number recebidos');}catch(e){set('eth-gas','—');set('eth-block','RPC indisponível: '+e.message);logSource('Ethereum RPC',false,e.message);}
+}
+async function loadSolana(){
+ try{const url='https://api.mainnet-beta.solana.com';const [slot,epoch,supply]=await Promise.all([rpc(url,'getSlot',[{commitment:'confirmed'}]),rpc(url,'getEpochInfo',[{commitment:'confirmed'}]),rpc(url,'getSupply',[{commitment:'confirmed'}])]);for(const x of [slot,epoch,supply])if(x.error)throw Error(x.error.message);set('sol-slot',fmtNum(slot.result));set('sol-epoch','Época '+fmtNum(epoch.result.epoch)+' · '+fmtNum(epoch.result.slotIndex)+' / '+fmtNum(epoch.result.slotsInEpoch)+' slots');const v=supply.result.value;set('sol-supply',fmtNum(v.total/1e9,2));set('sol-circ',fmtNum(v.circulating/1e9,2));set('sol-status','RPC ligado · '+stamp());logSource('Solana Mainnet RPC',true,'Slot, época e supply recebidos');}catch(e){set('sol-slot','—');set('sol-epoch','RPC indisponível');set('sol-supply','—');set('sol-circ','—');set('sol-status','Fonte indisponível: '+e.message);logSource('Solana Mainnet RPC',false,e.message);}
+}
+let busy=false;
+async function refresh(){if(busy)return;busy=true;sourceState.length=0;set('global-status','A atualizar fontes…');await Promise.allSettled([loadDefi(),loadBitcoin(),loadEthereum(),loadSolana()]);const ok=sourceState.filter(x=>x.ok).length;set('global-status',ok+' / '+sourceState.length+' fontes ligadas · '+stamp());$('global-status').className='status '+(ok===sourceState.length?'ok':ok?'':'bad');busy=false;}
+$('refresh').addEventListener('click',refresh);refresh();setInterval(refresh,120000);
+})();
+</script></body></html>
