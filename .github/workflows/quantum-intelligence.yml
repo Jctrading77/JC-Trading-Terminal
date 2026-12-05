@@ -1,5 +1,10 @@
 name: Refresh Quantum Intelligence
 on:
+  push:
+    branches:
+      - jc-terminal-3.0-dev
+    paths-ignore:
+      - data/quantum-intelligence-feed.json
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
