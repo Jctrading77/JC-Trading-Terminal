@@ -7,7 +7,7 @@ const SOURCES = [
   { name: 'Ethereum Blog', url: 'https://blog.ethereum.org/feed.xml', category: 'Ethereum' },
   { name: 'Solana', url: 'https://solana.com/news/rss.xml', category: 'Solana' }
 ];
-const TERMS = /quantum|post.?quantum|pqc|lattice|shor|grover|error.correct|logical qubit|quantum-resistant|quantum-safe|ml-dsa|ml-kem|slh-dsa|dilithium|falcon|sphincs|quantum security/i;
+const TERMS = /quantum|post.?quantum|pqc|shor|grover|error.correct|logical qubit|lattice-based|quantum-resistant|quantum-safe|ml-dsa|ml-kem|slh-dsa|dilithium|falcon|sphincs|quantum security/i;
 const decode = s => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#x([\da-f]+);/gi, (_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g, (_,n)=>String.fromCodePoint(+n)).replace(/\s+/g,' ').trim();
 function tags(xml, tag) { return [...xml.matchAll(new RegExp('<'+tag+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+tag+'>','gi'))].map(m=>m[1]); }
 function itemFields(block) {
@@ -22,7 +22,12 @@ async function main() {
   const status = [];
   for (const source of SOURCES) {
     try {
-      const response = await fetch(source.url, { headers: { 'user-agent': 'JC-Quantum-Intelligence/1.0', 'accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml' }, signal: AbortSignal.timeout(20000) });
+      let response;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        response = await fetch(source.url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; JC-Quantum-Intelligence/1.0)', 'accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml' }, signal: AbortSignal.timeout(20000) });
+        if (response.ok || (response.status !== 429 && response.status < 500)) break;
+        if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 2000 * (attempt + 1)));
+      }
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const xml = await response.text();
       const blocks = [...xml.matchAll(/<(item|entry)\b[^>]*>[\s\S]*?<\/\1>/gi)].map(m=>m[0]);
