@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-05T16:12:54.498Z",
+  "updateFrequency": "daily",
+  "sources": [
+    {
+      "source": "NIST",
+      "ok": false,
+      "error": "First scheduled sync pending"
+    },
+    {
+      "source": "IACR Cryptology ePrint",
+      "ok": false,
+      "error": "First scheduled sync pending"
+    },
+    {
+      "source": "Bitcoin Optech",
+      "ok": false,
+      "error": "First scheduled sync pending"
+    },
+    {
+      "source": "Ethereum Blog",
+      "ok": false,
+      "error": "First scheduled sync pending"
+    },
+    {
+      "source": "Solana",
+      "ok": false,
+      "error": "First scheduled sync pending"
+    }
+  ],
+  "items": []
+}
