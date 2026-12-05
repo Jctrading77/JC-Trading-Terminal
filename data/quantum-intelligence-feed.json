@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T16:13:55.997Z",
+  "generatedAt": "2026-12-05T16:14:14.490Z",
   "updateFrequency": "daily",
   "sources": [
     {
@@ -10,17 +10,17 @@
     {
       "source": "IACR Cryptology ePrint",
       "ok": true,
-      "matched": 0
+      "matched": 36
     },
     {
       "source": "Bitcoin Optech",
-      "ok": false,
-      "error": "HTTP 404"
+      "ok": true,
+      "matched": 1
     },
     {
       "source": "Ethereum Blog",
       "ok": true,
-      "matched": 406
+      "matched": 12
     },
     {
       "source": "Solana",
@@ -30,20 +30,116 @@
   ],
   "items": [
     {
-      "title": "Glamsterdam Hoodi Testnet Reschedule",
-      "link": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
-      "date": "Tue, 01 Dec 2026 00:00:00 GMT",
-      "description": "Following its activation on Sepolia on October 6, the Glamsterdam network upgrade is now scheduled for the Hoodi testnet. Glamsterdam advances Ethereum's L1 scaling roadmap with enshrined proposer-builder separation, block-level access lists, and changes to gas pricing that better reflect the cost of execution and state growth. This upgrade...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
+      "title": "Bitcoin Optech Newsletter #434",
+      "link": "https://bitcoinops.org/en/newsletters/2026/12/04/",
+      "date": "2026-12-04T00:00:00+00:00",
+      "description": "This week’s newsletter relays a joint statement from nine developers prioritizing post-quantum signatures for Bitcoin, describes a STARK proof of the UTXO set, summarizes a census of outputs whose keys or scripts are already onchain, and examines an attack that links addresses to nodes through wallet rebroadcast. Also included are our regular sections summarizing proposals and discussion about changing Bitcoin’s consensus rules, announcing new releases and release candidates, and describing notable changes to popular Bitcoin infrastructure software.",
+      "source": "Bitcoin Optech",
+      "category": "Bitcoin"
     },
     {
-      "title": "Devcon 8 India Recap: Four Days in Mumbai, and What's Next",
-      "link": "https://blog.ethereum.org/en/2026/11/25/devcon-mumbai-wrap",
-      "date": "Wed, 25 Nov 2026 00:00:00 GMT",
-      "description": "Thousands of builders at a global gathering of Ethereum communities and allies building open, secure and verifiable technology. From November 3–6, the Ethereum community gathered at the Jio World Convention Centre (JWCC) in Mumbai for Devcon 8, bringing together developers, researchers, creators, students, and community leaders from India and...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
+      "title": "On ZLIP: Combinatorial Structures\\\\and Reduction to $\\Theta(\\sqrt{n})$-ZSVP",
+      "link": "https://eprint.iacr.org/2026/3155",
+      "date": "Tue, 01 Dec 2026 15:14:39 +0000",
+      "description": "We study the combinatorial structure of automorphism orbits in lattices isometric to the standard Euclidean lattice $Z^n$. The search problem $ZLIP$ asks for an orthonormal basis from an arbitrary input basis, whereas $ZSVP$ asks for one shortest nonzero vector. We develop two approaches to reducing $ZLIP$ to approximate $ZSVP$: a reduction through orbit sampling, and an independent reduction by dimension padding. For the first approach, we give an explicit fourth-moment criterion under which sampling uniformly from a specified orbit of polynomially bounded norm is equivalent to $ZLIP$. The pr",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Karuta: Lattice-Based Re-Encryption Mix-Nets Without Noise Flooding",
+      "link": "https://eprint.iacr.org/2026/3154",
+      "date": "Tue, 01 Dec 2026 14:58:48 +0000",
+      "description": "Mix-nets are a core component of verifiable Internet voting and one of the main mechanisms protecting vote privacy. Building efficient post-quantum mix-nets, however, remains a challenge. Previous lattice-based mix-nets, such as those of Aranha et al. (ACM CCS 2023) and Hough et al. (IACR CiC 2025), rely on noise flooding to protect the decryption key, which results in large ciphertexts and proofs. In contrast, Bootle et al. (PKC 2025) avoid noise flooding by changing from a re-encryption mix-net to a decryption mix-net, thus being more vulnerable to denial-of-service attacks and requiring a m",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "An Intuitive Guide, Formal Complexity Audit, and $\\mathrm{rank}^4$ Upper-Bound Compression for Galactic Quantum Module-Lattice Algorithms",
+      "link": "https://eprint.iacr.org/2026/3153",
+      "date": "Tue, 01 Dec 2026 14:23:25 +0000",
+      "description": "Kernel verification guarantees that a formal proof establishes its stated theorem, but it makes neither a 540-page proof accessible to human readers nor the complexity bounds extracted along the proof automatically tight. This paper provides both a self-contained exposition and a machine-checked complexity audit for the 540-page, 160,666-line Lean 4 monograph \"Galactic quasi-polynomial quantum algorithms for integral and module lattices\". First, we give an accessible geometric account of how the five stages of the quantum reduction overcome classical lattice barriers — from multi-copy subgroup",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "So You Think PC Oracle Attacks Are Already Optimized? -- Reduced Queries and More Practical Template Attacks",
+      "link": "https://eprint.iacr.org/2026/3152",
+      "date": "Tue, 01 Dec 2026 14:02:27 +0000",
+      "description": "Plaintext-Checking Oracles represent one of the most prominent attack vectors in side-channel analysis of ML-KEM, the new NIST standard for post-quantum key exchanges. Recent work shows that highly noisy side channels may be used to instantiate Plaintext-Checking Oracles that allow for key recovery in relatively few traces. Although these improvements are substantial in the case where many key coefficients are targeted at once, noisy real-world settings often drastically restrict the information capacity of the side-channel oracle and, thereby, the number of positions. Moreover, previous simul",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Ideal Lattices, Ideal Class Groups and Parameter Choices for Ring-LWE",
+      "link": "https://eprint.iacr.org/2026/3149",
+      "date": "Tue, 01 Dec 2026 09:43:29 +0000",
+      "description": "The Ring Learning with Errors (RLWE) problem is widely believed to be computationally hard and underpins many modern lattice-based cryptographic constructions. Its hardness is supported by a quantum worst-case to average-case reduction from the approximate Shortest Vector Problem (SVP) on ideal lattices to average-case instances of RLWE, established by Lyubashevsky, Peikert, and Regev. In this work we study the influence of the algebraic structure of cyclotomic fields $K$ on the hardness of Ideal-SVP. We investigate how the ideal class group of cyclotomic fields influences the algorithms that ",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Security Analysis of Badger Under the Verifier-Selectable Assurance",
+      "link": "https://eprint.iacr.org/2026/3147",
+      "date": "Tue, 01 Dec 2026 08:44:11 +0000",
+      "description": "Message Authentication Codes (MACs) hold an important position in modern cryptography and information security. This paper focuses on Badger, a universal-hash-based MAC that is specified in the international standard ISO/IEC 9797-3:2011. As the first contribution, we propose two different key recovery attacks on Badger, which can recover the keys of the universal hash function in the final step of Badger using at most $2^{34}$ and $2^{35}$ queries, respectively. With these recovered keys, the adversary can arbitrarily forge tags for short messages. Secondly, we show a forgery attack on Badger ",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Post-AI Cryptography: Is Cryptographic Security Ready for AI-Driven Cryptanalysis?",
+      "link": "https://eprint.iacr.org/2026/3141",
+      "date": "Tue, 01 Dec 2026 06:03:01 +0000",
+      "description": "Advances in artificial intelligence affect both the cost of cryptanalytic attacks and the process of discovering them. In 2026, research with frontier language models led to the withdrawal of a lattice signature candidate from the NIST process, improved an attack on seven-round AES-128, and produced quasi-polynomial quantum algorithms for small-rank module lattices over power-of-two cyclotomic rings. None of them threatens a deployed standard, yet together they show that security parameters are calibrated against the best known attacks while the rate at which better attacks are found is no lon",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Improved Column Bounds for Solving ℓ∞-SIS",
+      "link": "https://eprint.iacr.org/2026/3139",
+      "date": "Tue, 01 Dec 2026 03:15:31 +0000",
+      "description": "We sharpen the column bounds for solving the Short Integer Solution (SIS) problem in deterministic polynomial time. For an arbitrary $n$-row matrix over a prime field $F_q$, we seek a nonzero integer relation $x$ with $\\|x\\|_\\infty\\le\\lfloor q/(2k)\\rfloor$, where $k$ is an integer satisfying $2\\le k\\le(q-1)/2$. When $k$ is a power of two, performing the inner halving in successive quotient spaces gives a leading coefficient $2^{1-k/2}$ times that of the fixed-dimension halving construction of Kothari, O'Donnell, and Wu. For general $k$, we replace the coordinates indexed by ordered label tuple",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Quantitative Challenge Transfer for Split Quantum Adversaries: Explicit Soundness for Coset-State Proofs of No Intrusion",
+      "link": "https://eprint.iacr.org/2026/3137",
+      "date": "Tue, 01 Dec 2026 01:49:29 +0000",
+      "description": "Proofs of no intrusion (PoNI), introduced by Goyal and Raizes, allow a classical client to audit a remote quantum server for unauthorised copying of a protected quantum object while preserving its usability. Their soundness guarantee is asymptotic, passing through a challenge-transfer step that lacks an explicit time-success relation. In this work we establish a quantitative time-success transfer theorem for split adversaries. By conditioning on a latent context, the simultaneous success probability of the unbounded intruder and the efficient prover is captured by a challenge-independent subno",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "On Some Computational Problems in Function Fields",
+      "link": "https://eprint.iacr.org/2026/3134",
+      "date": "Tue, 01 Dec 2026 00:20:47 +0000",
+      "description": "In 1941, Kurt Mahler initiated a study of an analogue of Minkowski's ``Geometry of Numbers\" in the case that the ground field is a field of formal Laurent series. The lattice points are those points whose coordinates are in a polynomial ring. The non-Archimedean nature of the distance function plays a crucial role. In this paper, we formulate several computational problems in these polynomial lattices. The coefficient-ring of these lattices is the polynomial ring with coefficients in a finite field. These computational problems include Shortest Vector Problem (SVP), Closest Vector Problem (CVP",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "The planted vector of the improved low-density lattice is almost never shortest above density $1/c_0'$: the converse of the Coster–Joux–LaMacchia–Odlyzko–Schnorr–Stern theorem",
+      "link": "https://eprint.iacr.org/2026/3117",
+      "date": "Sun, 29 Nov 2026 20:25:09 +0000",
+      "description": "Coster, Joux, LaMacchia, Odlyzko, Schnorr and Stern (1992) replace the last basis vector of the Lagarias–Odlyzko lattice by $(\\frac12,\\dots,\\frac12,Ns)$. The resulting lattice $L'(a,N,s)$ contains the planted vector $(e-\\frac12\\mathbf{1},0)$, of squared norm $n/4$ for every $e\\in\\{0,1\\}^n$, and their Theorem 3.1 shows that a lattice oracle \"almost always\" solves subset sum of density below $1/c_0'=0.9408\\ldots$, where $c_0'=\\inf_{s>0}\\bigl(\\log_2\\theta(s)+s/(4\\ln 2)\\bigr)=1.0628\\ldots$ and $\\theta(s)=\\sum_{k\\in\\mathbb{Z}}e^{-sk^2}$. We prove the converse for their lattice, in the \"almost no\" f",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "qt-KLPT^2: Shorter Isogeny Chains in Dimension Two from Qlapoti-type Norm Equations",
+      "link": "https://eprint.iacr.org/2026/3108",
+      "date": "Sun, 29 Nov 2026 07:51:34 +0000",
+      "description": "$\\mathsf{KLPT}^2$ (Castryck, Decru, Kutas, Laval, Petit, Ti) constructs polarised isogenies of $\\ell$-power degree between principally polarised superspecial abelian surfaces. In the module formulation of Page, Robert and Soumier it consists of three steps: each surface is split into a product $E_0 \\times E_i$ of elliptic curves, and the two products are connected by a one-dimensional $\\mathsf{KLPT}$ isogeny (the middle step). The output has reduced degree $O(p^{31/2})$, which Laval recently improved to $\\tilde O(p^{14})$. We show that all three steps reduce to norm equations of the kind that ",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Generic Post-Quantum Anamorphic Signatures: Private, Broadcast, and Threshold Channels from Multi-Round Proofs",
+      "link": "https://eprint.iacr.org/2026/3103",
+      "date": "Sat, 28 Nov 2026 16:54:46 +0000",
+      "description": "An anamorphic signature scheme lets a signer embed a secret payload inside a signature on an ordinary message, so that a receiver holding a double key recovers the hidden data while a central authority (henceforth the dictator) holding the signing key cannot detect it. No existing construction is at once generic and able to carry the anamorphic message in a single signature: those that embed in one signature are tailored to a specific scheme, while the generic one spreads the message over several. We give a generic private anamorphic signature from $(2k + 1)$-message public-coin proof systems ",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
     },
     {
       "title": "PQAI #1: One hash to rule them all — Keccak-256 for Ethereum's post-quantum, post-AI era",
@@ -70,20 +166,20 @@
       "category": "Standards & research"
     },
     {
-      "title": "EIP-8037/EIP-8038 Glamsterdam",
-      "link": "https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038",
-      "date": "Fri, 06 Nov 2026 00:00:00 GMT",
-      "description": "Glamsterdam, the next update for Ethereum, is currently being tested on testnets. During these tests Chainsecurity has found a few projects that would be vulnerable after Glamsterdam since they rely on certain invariants. These invariants will be broken by EIP-8037 and EIP-8038 which rework how much gas is charged for...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
+      "title": "BMuSig-L: Blind Multi-Signature from Lattice",
+      "link": "https://eprint.iacr.org/2026/2894",
+      "date": "Sat, 14 Nov 2026 13:12:55 +0000",
+      "description": "Blind signatures and multi-signatures are two fundamental cryptographic primitives for privacy-preserving decentralized protocols. A blind signature enables a user to obtain a signature on a message from a signer while keeping the message hidden from the signer. Moreover, the signer cannot subsequently link the resulting signature to the corresponding signing session. In contrast, a multi-signature scheme allows a group of signers to jointly generate a single signature on a message. Blind multi-signatures, a primitive recently introduced by Karantaidou et al. (AsiaCCS 2024), combine the advant",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
     },
     {
-      "title": "Designing for sovereignty: Ethereum for digital public infrastructure",
-      "link": "https://blog.ethereum.org/en/2026/11/03/digital-pub-infra",
-      "date": "Tue, 03 Nov 2026 00:00:00 GMT",
-      "description": "Public services increasingly rely on digital systems that enable institutions to collaborate across organizational and national boundaries. Such cooperation may involve government agencies verifying documents issued by other authorities, or humanitarian organizations coordinating assistance while safeguarding sensitive personal information. Yet technical interoperability alone does not resolve a more fundamental question:...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
+      "title": "An improvement to the KLPT2 algorithm",
+      "link": "https://eprint.iacr.org/2026/2862",
+      "date": "Tue, 10 Nov 2026 18:47:50 +0000",
+      "description": "In this short note, we present a tweak to the KLPT2 algorithm that reduces the size of the output from $O(p^{15.5})$ to $\\tilde O(p^{14.5})$.Then, we show that the recent improvement by Nakagawa, Yoshizumi and Onuki to the KLPT algorithm is compatible with the Hermitian module splitting approach, further lowering the reduced degree bound to $\\tilde O(p^{14})$.",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
     },
     {
       "title": "NIST Report Provides Guidelines for Transition to Post-Quantum Cryptography Standards",
@@ -94,28 +190,44 @@
       "category": "Standards & research"
     },
     {
-      "title": "How native transaction assertions could enforce a transaction's final outcome",
-      "link": "https://blog.ethereum.org/en/2026/10/05/transaction-assertions",
-      "date": "Mon, 05 Oct 2026 00:00:00 GMT",
-      "description": "The Ethereum Foundation's Trillion Dollar Security initiative has identified blind signing and transaction uncertainty as a user experience risk, and is exploring native transaction assertions as a next step to enforce a transaction’s final outcome, alongside Clear Signing. This post covers why a valid signature doesn't always guarantee the...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
+      "title": "Faster and Smaller Anonymous Credentials from Standardized Signatures",
+      "link": "https://eprint.iacr.org/2026/2615",
+      "date": "Fri, 23 Oct 2026 13:11:34 +0000",
+      "description": "We present GordieHowe, a system comprising a language, a certifying compiler, and a zero-knowledge proof protocol. GordieHowe is especially suitable for building anonymous credentials on top of standardized signature schemes like ECDSA, RSA, and ML-DSA. GordieHowe is the first system to achieve the following three properties simultaneously: provable security against quantum attackers, efficiency for statements spanning multiple fields—including proving and verifying in parallel—and automatic batching of structured computations. GordieHowe is high-assurance by design. The language is designed t",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
     },
     {
-      "title": "Introducing zkAPI: private usage credits for any API",
-      "link": "https://blog.ethereum.org/en/2026/10/01/introducing-zkapi",
-      "date": "Thu, 01 Oct 2026 00:00:00 GMT",
-      "description": "tl;dr: zkAPI lets you pay for a metered API without being known. Deposit credits into an Ethereum vault once, then authorize bounded usage with zero-knowledge proofs instead of an identity. The provider sees the requests, and the payment layer sees the spend. Neither learns the link between them. The...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
+      "title": "Optimal Traitor Tracing from Lattices: Collusion-Resistant and Publicly Traceable",
+      "link": "https://eprint.iacr.org/2026/2574",
+      "date": "Wed, 21 Oct 2026 02:01:19 +0000",
+      "description": "We generically construct collusion-resistant traitor tracing with public traceability for $N$ users from attribute-based encryption with amortized ciphertext succinctness and lockable obfuscation. The parameters are optimal: keys and ciphertexts both have size $\\mathsf{poly}(\\lambda)$, independent of $N$. The building blocks can be instantiated under the LWE assumption for vanilla traitor tracing and under the decomposed LWE assumption for broadcast and trace. Previously, collusion-resistant traitor tracing with public traceability required pairing-based assumptions, positional witness encrypt",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
     },
     {
-      "title": "Glamsterdam Testnet Announcement",
-      "link": "https://blog.ethereum.org/en/2026/09/17/glamsterdam-testnet-announcement",
-      "date": "Mon, 28 Sep 2026 00:00:00 GMT",
-      "description": "Glamsterdam follows the Fusaka upgrade, advancing Ethereum's L1 scaling roadmap with enshrined proposer-builder separation, block-level access lists, and changes to gas pricing that better reflect the cost of execution and state growth. The Glamsterdam network upgrade is scheduled to activate on Sepolia at epoch 353,024, slot 11,296,768 (October 6,...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
+      "title": "Defeating Time-Average Selfish Mining Across Epoch Boundaries in Nakamoto Consensus",
+      "link": "https://eprint.iacr.org/2026/2275",
+      "date": "Wed, 30 Sep 2026 07:09:28 +0000",
+      "description": "Selfish mining profits in Nakamoto consensus because difficulty adjustment mechanisms (DAMs) misinterpret uncounted orphans as hash-rate contraction. Although orphan-aware DAMs record orphaned proof-of-work, strict same-epoch inclusion rules enable an \\emph{orphan exclusion attack} (OEA): an adversary can race private forks near epoch boundaries to permanently exclude honest tail orphans from retargeting, restoring substantial profits in short-epoch protocols. We propose the \\emph{pipelined buffer difficulty adjustment mechanism} (PB-DAM), which partitions each epoch of $L$ blocks into an acco",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Practical Group Signatures from Tag-Based NTRU Sampler",
+      "link": "https://eprint.iacr.org/2026/2077",
+      "date": "Fri, 18 Sep 2026 07:23:51 +0000",
+      "description": "The post-quantum migration for key agreements and signatures being well underway, the focus naturally shifts to other properties and primitives that still lack efficient solutions. One such area is that of privacy-enhanced primitives, with a growing number of post-quantum constructions. Among the most fundamental are group signatures, which represent an important milestone of anonymity and accountability towards more involved designs. However, despite recent progress, most compact lattice constructions are either computationally intensive or suffer large key materials, or both. In this paper, ",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Maltese: Succinct Polynomial Commitment from Lattices",
+      "link": "https://eprint.iacr.org/2026/2067",
+      "date": "Thu, 17 Sep 2026 02:35:24 +0000",
+      "description": "Succinct polynomial commitment schemes are a key building block in succinct non-interactive arguments of knowledge (SNARKs). Existing succinct lattice-based polynomial commitment schemes take a \"split-and-fold\" strategy making use of homomorphism to compress proof size to $O(\\text{polylog} N)$ for polynomials of size $N$. Prior works either (1) incur superlogarithmic verifier work (e.g., $O(\\sqrt{N})$), (2) incur concretely large proof sizes and verifier work (e.g., hundreds of MB), or (3) rely on non-standard lattice assumptions. We proprose a new succinct polynomial commitment scheme Maltese",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
     },
     {
       "title": "NIST-Developed Quantum Sensors Improve Nuclear Monitoring",
@@ -126,26 +238,10 @@
       "category": "Standards & research"
     },
     {
-      "title": "Join Us: EF Protocol Reddit AMA - September 16th, 2026",
-      "link": "https://blog.ethereum.org/en/2026/09/09/reddit-ama",
-      "date": "Wed, 09 Sep 2026 00:00:00 GMT",
-      "description": "Every year since January 2019, teams from the Ethereum Foundation have spent an afternoon or two on r/ethereum answering questions from the community. The format hasn’t really changed: one thread, technical debates, detailed explanations, and community members asking whatever is on their mind. By now it is a tradition, and...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
       "title": "EF Protocol: The Hegotá EIP Opinion Post and Tier List",
       "link": "https://blog.ethereum.org/en/2026/09/07/protocol-hegota-eips",
       "date": "Mon, 07 Sep 2026 00:00:00 GMT",
       "description": "This is the EF Protocol cluster’s tier list for Hegotá. We evaluated the 62 EIPs proposed for inclusion, each with a tier and a short note on the grade. It is the first time the cluster has published one unified view rather than per-team opinions. Geth, of course, being...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "EF Protocol: Current and Emerging Priorities",
-      "link": "https://blog.ethereum.org/en/2026/09/07/protocol-priorities",
-      "date": "Mon, 07 Sep 2026 00:00:00 GMT",
-      "description": "In May, the Protocol cluster welcomed a trio of new cluster coordinators and promised updates to follow. After months of settling in and aligning with contributors cluster-wide, across the EF and across the Ethereum ecosystem, we are now happy to share Protocol's priorities: what Protocol is for, the commitments...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
     },
@@ -158,20 +254,28 @@
       "category": "Standards & research"
     },
     {
-      "title": "Raising machine-checked security benchmarks to advance hash-based SNARKs through agentic collaboration",
-      "link": "https://blog.ethereum.org/en/2026/08/20/better-codes-challenge",
-      "date": "Thu, 20 Aug 2026 00:00:00 GMT",
-      "description": "better.codes, an open autoresearch challenge built by the Ethereum Foundation Formal Verification team in collaboration with Yukon and zkSecurity, is now live. better.codes takes a self-contained problem from the Proximity Prize research, formalized in Lean, and puts its soundness bound on a public leaderboard that anyone can push forward....",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
+      "title": "Blind Adaptor Signatures from Lattices",
+      "link": "https://eprint.iacr.org/2026/1752",
+      "date": "Thu, 20 Aug 2026 18:55:44 +0000",
+      "description": "Lattice-based blind signatures have attracted significant attention in recent years. While blind signatures provide anonymity guarantees, achieving fairness without compromising privacy to a third party remains a challenging problem. Blind adaptor signatures (BAS) address this limitation by enriching blind signatures with conditional-execution functionality, enabling fair exchange while preserving user anonymity. In particular, a BAS scheme allows a user to engage in an atomic swap with a verifier using an adapted blind signature obtained from a signer, thereby maintaining privacy against the ",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
     },
     {
-      "title": "Allocation Update - Q2 2026",
-      "link": "https://blog.ethereum.org/en/2026/08/18/allocation-q2-26",
-      "date": "Tue, 18 Aug 2026 00:00:00 GMT",
-      "description": "Q2 2026 carried forward our focus on advancing Ethereum’s resilience and capabilities, supporting key work in zero-knowledge proofs, client diversity, formal verification, and open-source tooling. See the list below of the projects and ecosystem efforts supported this quarter as builders build and strengthen the network. Explore the full list...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
+      "title": "A Descent to Hades: Attacks on PKP and PEP over Extension Fields",
+      "link": "https://eprint.iacr.org/2026/1711",
+      "date": "Mon, 17 Aug 2026 06:57:22 +0000",
+      "description": "The Permutation Code Equivalence Problem (PEP) and Permuted Kernel Problem (PKP) are two notorious computational problems over linear codes used for building post-quantum digital signature schemes. Although traditionally analyzed over prime fields, recent proposals, such as the signature schemes PERK and SETH, have considered extension fields to improve efficiency and compactness. In this work, we analyze the hardness of solving PKP and PEP when instantiated over field extensions. For binary field extensions, by exploiting a reduction to a structured variant of the Regular Syndrome Decoding Pr",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Ideal Pseudorandom Code, Revisited",
+      "link": "https://eprint.iacr.org/2026/1657",
+      "date": "Tue, 11 Aug 2026 12:03:06 +0000",
+      "description": "Pseudorandom error-correcting codes (PRCs), introduced by Christ and Gunn at CRYPTO’24, combine pseudorandomness with error correction, providing a natural abstraction for robust watermarking and steganography on generative AI models. Subsequent standalone notions, which are ideal security for secret-key PRCs and CCA-style security for public-key PRCs, are oracle-based and do not capture composable use with explicit parties, sessions, and corruption. We give a UC treatment of PRCs via corruption-aware ideal functionalities for both settings. Under non-adaptive corruption, the UC notions recove",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
     },
     {
       "title": "‘Spooky’ Particles Transit DC Suburbs, a Step Toward a Quantum Network",
@@ -182,44 +286,12 @@
       "category": "Standards & research"
     },
     {
-      "title": "Announcing a Trillion Dollar Security grant for WEBCAT",
-      "link": "https://blog.ethereum.org/en/2026/08/05/1ts-grant",
-      "date": "Wed, 05 Aug 2026 00:00:00 GMT",
-      "description": "The Ethereum Foundation’s Trillion Dollar Security (1TS) initiative is proud to announce a grant allocation to Freedom of the Press Foundation (FPF) to support the continued development of WEBCAT. WEBCAT is an open source tool that lets browsers verify that code served by an enrolled website matches what its developers...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Ethereum Foundation Board Update",
-      "link": "https://blog.ethereum.org/en/2026/07/29/ef-board-update",
-      "date": "Wed, 29 Jul 2026 00:00:00 GMT",
-      "description": "We are pleased to share that pcaversaccio (pc) has joined the Ethereum Foundation Board. pc is a long time contributor to the Ethereum ecosystem, a co-founder and lead of SEAL 911, and has been a member of the EF's Silviculture Society, which provides informal counsel to EF aimed at...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Devcon 8 Tickets Are Live: Find Your Path to Mumbai",
-      "link": "https://blog.ethereum.org/en/2026/07/14/devcon8-tickets",
-      "date": "Tue, 14 Jul 2026 00:00:00 GMT",
-      "description": "Devcon 8 tickets are live! 🇮🇳 This November, the Ethereum community will gather in Mumbai for a more focused and intimate Devcon. Devcon gathers minds from across Ethereum and beyond: builders, researchers, maintainers, organizers, and anyone curious about the future of open technology. Across four days, you can...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "The triage is the product: running AI agents against Ethereum's protocol code",
-      "link": "https://blog.ethereum.org/en/2026/07/09/triage-is-the-product",
-      "date": "Thu, 09 Jul 2026 00:00:00 GMT",
-      "description": "Notes from the Ethereum Foundation's Protocol Security team on running coordinated AI agents against real protocol code, including how we organize the work, what holds up under scrutiny, and what client teams and security researchers can take from it. This post stands on its own; later posts will go deeper...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Ethereum for Governments and Institutions: Why neutral infrastructure matters now",
-      "link": "https://blog.ethereum.org/en/2026/07/01/ethereum-for-institutions",
-      "date": "Wed, 01 Jul 2026 00:00:00 GMT",
-      "description": "Current global shifts clearly signal a critical need for shared, neutral digital public infrastructure outside the control of any single centralized actor. As a public, programmable network designed to operate without reliance on any single party, Ethereum was built to address precisely these needs. Today, the Ethereum Foundation Global...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
+      "title": "ZKPoSP: Post-Quantum Zero-Knowledge Proofs for Hierarchical Deterministic Wallets",
+      "link": "https://eprint.iacr.org/2026/1508",
+      "date": "Thu, 23 Jul 2026 19:28:41 +0000",
+      "description": "Hierarchical deterministic wallets (HDWs) derive multiple cryptographic keys from a single seed, but their elliptic-curve signatures are vulnerable to quantum adversaries. We present ZKPoSP (Zero-Knowledge Proof of Seed Provenance), a proof-based signature construction that preserves existing wallet public keys. ZKPoSP separates authentication into a reusable derivation proof and a message-dependent signing proof, making the per-signature proving cost independent of the derivation depth. We instantiate ZKPoSP for BIP32-secp256k1, BIP32-Ed25519, and SLIP-10/Ed25519, and identify conditions unde",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
     },
     {
       "title": "NIST Launches Center to Drive the Manufacture of Quantum Technologies",
@@ -230,282 +302,170 @@
       "category": "Standards & research"
     },
     {
-      "title": "Clear Signing: Making Transaction Approvals Safer on Ethereum",
-      "link": "https://blog.ethereum.org/en/2026/05/12/clear-signing-announcement",
-      "date": "Tue, 12 May 2026 00:00:00 GMT",
-      "description": "An Ethereum Working Group consisting of wallet developers, security firms and the Ethereum Foundation’s Trillion Dollar Security Initiative today launched an open standard designed to end blind signing — a structural flaw that has contributed to billions in user losses, including the Bybit hack. Ethereum Foundation’s Trillion Dollar Security Initiative...",
+      "title": "A gentle introduction to lattice-based cryptography",
+      "link": "https://eprint.iacr.org/2026/1098",
+      "date": "Fri, 29 May 2026 13:08:16 +0000",
+      "description": "We present four quantum-safe schemes: the Kyber (ML-KEM) and FrodoKEM key encapsulation mechanisms, and the Dilithium (ML-DSA) and Falcon (FN-DSA) signature schemes. We also develop the mathematical background on lattices needed to understand why Kyber, FrodoKEM, Dilithium and Falcon are regarded as lattice-based cryptosystems, and we provide insight into the computational hardness of the underlying lattice problems. The exposition is intended to be accessible to senior undergraduate students and beginning graduate students.",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Explicit cost analysis of Toom-4 multiplication for incomplete NTT in lattice-based cryptography",
+      "link": "https://eprint.iacr.org/2026/971",
+      "date": "Sat, 16 May 2026 07:18:46 +0000",
+      "description": "Polynomial multiplication is fundamental in lattice-based cryptography. While the Number Theoretic Transform (NTT) enables fast multiplication, it imposes constraints on the modulus of the coefficient field. Hafiz et al. (2025) addressed this limitation by analyzing the incomplete NTT, which combines a truncated NTT with conventional multiplication methods. In this work, we revisit Toom-4 multiplication in the context of incomplete NTT. Although Toom-4 is asymptotically faster than Karatsuba, its precise cost has not been expressed in a form compatible with the incomplete NTT framework. We pre",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Improved Quantum Attacks on Iterated Even-Mansour Ciphers with Classical Queries",
+      "link": "https://eprint.iacr.org/2026/930",
+      "date": "Mon, 11 May 2026 16:11:42 +0000",
+      "description": "The Even-Mansour cipher is a construction of a keyed pseudorandom permutation from a random unkeyed permutation. Its generalization to multiple rounds, known as iterated Even-Mansour or key-alternating cipher, is an important abstraction in block cipher design. Yet, while the security of single-round Even-Mansour is tight in the quantum setting (with attacks matching security proofs), much less is known on multi-round versions. In this paper we study the quantum security of iterated Even-Mansour ciphers with two keys (the key schedule alternates between two independent keys), which model concr",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "(Mis)using the Lattice Isomorphism Problem. Cryptanalysis of the double-LIP and Construction of LIP-Based Blind Signatures",
+      "link": "https://eprint.iacr.org/2026/722",
+      "date": "Mon, 13 Apr 2026 22:18:36 +0000",
+      "description": "We explore the design of blind schemes based on the Lattice Isomorphism Problem (LIP), a recently proposed group-action-based assumption for post-quantum cryptography. Our work highlights both the potential and the limitations of LIP-based constructions. In particular, we analyze the Abe–Okamoto framework and demonstrate that it does not yield a secure instantiation under LIP. We further present an attack on the double LIP problem, allowing from two generic distinct instances of a LIP problem to recover the secret unimodular matrix. Finally, we propose a new blind signature scheme that combine",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Rethinking r-PKP: a New Formulation for the Relaxed Permuted Kernel Problem",
+      "link": "https://eprint.iacr.org/2026/631",
+      "date": "Tue, 31 Mar 2026 14:48:22 +0000",
+      "description": "The Permuted Kernel Problem (PKP) asks, on input three matrices $\\mathbf H,\\mathbf X,\\mathbf Y$, to find a permutation matrix $\\mathbf P$ such that $\\mathbf H \\mathbf P \\mathbf X = \\mathbf Y$. It underlies several post-quantum signature schemes, most notably PERK, a former candidate in the second round of NIST's additional call for digital signatures. To achieve better performance and smaller signatures, the first version of PERK based its security on a relaxed assumption: given a PKP instance, $\\mathbf P$ only has to satisfy $(\\mathbf H \\mathbf P \\mathbf X)\\mathbf v = \\mathbf Y \\mathbf v$ for",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Descent into Broken Trust: Uncovering ML-DSA Subkeys with Scarce Leakage and Local Optimization",
+      "link": "https://eprint.iacr.org/2026/472",
+      "date": "Fri, 06 Mar 2026 22:03:15 +0000",
+      "description": "ML-DSA (formerly CRYSTALS-Dilithium), the primary NIST post-quantum signature standard, relies on rejection sampling to ensure that released signatures are statistically independent of the secret key. Recent work by Liu et al. and Damm et al. showed that this protection breaks down as soon as an attacker obtains even a single bit of the generated masking randomness per signature, enabling key recovery via linear regression over the resulting noisy linear system. However, this regression approach requires the attacker to collect a large number of such leaky signatures—up to 2.4 million so-calle",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Ultra short signatures with Dragon $HFE_{LL'}$",
+      "link": "https://eprint.iacr.org/2026/404",
+      "date": "Fri, 27 Feb 2026 09:50:30 +0000",
+      "description": "We study HFE-based multivariate signatures with an \\(LL'\\) perturbation. The resulting scheme \\(HFE_{LL'}\\) gives short signatures, and its Dragon variant \\(D\\text{-}HFE_{LL'}\\) gives ultra-short signatures by separating the hash length from the number of signature variables. We discuss the relation with \\(\\mathrm{HFE}^{\\widehat{+}}\\), the applicability of known attacks, and propose explicit parameter sets.",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Quantum Authentication: Security against Authentication and Verification Queries",
+      "link": "https://eprint.iacr.org/2025/2233",
+      "date": "Thu, 11 Dec 2025 17:01:11 +0000",
+      "description": "Quantum authentication is a procedure that sends a quantum message to a receiver without being imperceptibly changed in the channel. How to formalize a proper authentication model is a highly non-trivial task. Existing models have various flaws: they either do not capture serious concerns or are over restricted. Most importantly, none of them have addressed the threat from the verification queries. We show that there is a quantum authentication scheme that is secure when no verification query is allowed while it is completely insecure when verification queries are additionally permitted. The t",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Differential Fault Attacks on MQOM, Breaking the Heart of Multivariate Evaluation",
+      "link": "https://eprint.iacr.org/2025/1895",
+      "date": "Fri, 10 Oct 2025 13:30:47 +0000",
+      "description": "MQOM is one of the fourteen remaining candidates in the second round of the NIST post-quantum signature standardization process. Introduced in 2023, MQOM instantiates the Multi-Party Computation in the Head (MPCitH) paradigm over the well-established hard problem of solving Multivariate Quadratic (MQ) equations. In this paper, we present the first fault attacks on MQOM targeting the MQ evaluation phase, which is a central component of the algorithm. We introduce four differential fault attacks and demonstrate their effectiveness against both unprotected and masked implementations. The first tw",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Holešky Testnet Shutdown Announcement",
+      "link": "https://blog.ethereum.org/en/2025/09/01/holesky-shutdown-announcement",
+      "date": "Mon, 01 Sep 2025 00:00:00 GMT",
+      "description": "As previously announced, the Holešky testnet has reached its planned end-of-life date and will be sunset shortly. The vast majority of remaining validator nodes will be shut down 2 weeks after the Fusaka upgrade has finalized on Holešky. After this, Holešky will no longer be supported by client, testing or...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
     },
     {
-      "title": "Protocol Cluster Updates: May 2026",
-      "link": "https://blog.ethereum.org/en/2026/05/11/protocol-update-may-26",
-      "date": "Mon, 11 May 2026 00:00:00 GMT",
-      "description": "A semi-regular gathering of Ethereum core devs from various client teams, or interop, recently took place in Svalbard, Norway. Over the week-long event, teams focused on hardening and preparation for the next upgrade, Glamsterdam. Several important milestones came out of the week, including: 200M gas limit floor established:...",
+      "title": "lean Ethereum",
+      "link": "https://blog.ethereum.org/en/2025/07/31/lean-ethereum",
+      "date": "Thu, 31 Jul 2025 00:00:00 GMT",
+      "description": "Yesterday Ethereum turned 10. Today, lean Ethereum is unveiled as a vision—and personal mission—for the next 10 years. We stand at the dawn of a new era. Millions of TPS. Quantum adversaries. How does Ethereum marry extreme performance with uncompromising security and decentralization? TLDR: next-generation cryptography is central...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
     },
     {
-      "title": "Soldøgn Interop Recap ☀️",
-      "link": "https://blog.ethereum.org/en/2026/05/02/soldogn-interop-recap",
-      "date": "Sat, 02 May 2026 00:00:00 GMT",
-      "description": "This past week, just over 100 Ethereum core contributors gathered above the Arctic Circle — in Longyearbyen, Svalbard — for the Soldøgn Interop: a week of intense work on the Glamsterdam network upgrade. Soldøgn followed last year's Berlinterop, but returned to the format used by Amphora 🏺, [Edelweiss 🏔️](https://blog.ethereum.org/2023/02/07/edelweiss-interop-recap...",
+      "title": "Announcing Protocol",
+      "link": "https://blog.ethereum.org/en/2025/06/02/announcing-protocol",
+      "date": "Mon, 02 Jun 2025 00:00:00 GMT",
+      "description": "Ethereum stands at the edge of major breakthroughs. zkEVMs have rapidly accelerated, enabling us to rearchitect L1 to simultaneously support scale, verifiability, security and censorship-resistance. L2s are hardening, meeting users where they are, and eager to double down on using Ethereum as their root of trust. In short, the world...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
     },
     {
-      "title": "Announcing Cohort 7 of the Ethereum Protocol Fellowship",
-      "link": "https://blog.ethereum.org/en/2026/04/30/epf-7",
-      "date": "Thu, 30 Apr 2026 00:00:00 GMT",
-      "description": "TL;DR: 📝 Applications for EPF7 are open until May 13 🔎 Review the program details for EPF7 🎙️ An introductory town hall will be held on May 6 at 1500 UTC We are excited to announce that applications are now open for the seventh cohort of the [Ethereum...",
+      "title": "SPECK: Signatures from Permutation Equivalence of Codes and Kernels",
+      "link": "https://eprint.iacr.org/2025/923",
+      "date": "Thu, 22 May 2025 05:51:28 +0000",
+      "description": "The ongoing search for secure post-quantum cryptographic primitives has led to the development of numerous novel digital signature schemes. In this paper we introduce $\\mathsf{SPECK}$, a new signature protocol based on the similarities between the Permuted Kernel Problem ($\\mathsf{PKP}$) and the Permutation Code Equivalence Problem ($\\mathsf{PEP}$). At its core, $\\mathsf{SPECK}$ is built on the permutation version of LESS, but introduces a key modification to the commitment step. Indeed, instead of committing to an entire permuted code, the prover commits to a random relaxed $\\mathsf{PKP}$ (th",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Mekong Testnet Announcement",
+      "link": "https://blog.ethereum.org/en/2024/11/07/introducing-mekong-testnet",
+      "date": "Thu, 07 Nov 2024 00:00:00 GMT",
+      "description": "After scoping the Pectra fork, a successful interop event and four devnets, we're now launching the first short-lived Pectra testnet: Mekong! The Mekong testnet includes all the EIPs proposed for the upcoming Pectra fork on Ethereum. These changes include UX changes via EIP-7702, Staking changes via [EIP-72...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
     },
     {
-      "title": "Allocation Update - Q1 2026",
-      "link": "https://blog.ethereum.org/en/2026/04/29/allocation-q1-26",
-      "date": "Wed, 29 Apr 2026 00:00:00 GMT",
-      "description": "Q1 2026 continued our focus on strengthening Ethereum’s foundations, with sustained investment in core domains like cryptography, zero-knowledge proofs, security, and protocol research. See the list below of the projects and ecosystem efforts we supported this quarter as builders advance critical infrastructure, tools, and research across the network. Explore...",
+      "title": "Ropsten, Rinkeby & Kiln Deprecation Announcement",
+      "link": "https://blog.ethereum.org/en/2022/06/21/testnet-deprecation",
+      "date": "Tue, 21 Jun 2022 00:00:00 GMT",
+      "description": "Reminder: the Gray Glacier upgrade is scheduled for block 15,050,000, expected June 29, 2022 The Kiln Merge testnet, launched earlier this year, will be shut down shortly after the Ethereum mainnet's transition to proof-of-stake. Ropsten, Ethereum's longest-lived proof-of-work testnet, has transitionned to proof-of-stake. It will be shut down in Q4...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
     },
     {
-      "title": "ETH Rangers Program Recap",
-      "link": "https://blog.ethereum.org/en/2026/04/16/eth-rangers-recap",
-      "date": "Thu, 16 Apr 2026 00:00:00 GMT",
-      "description": "In late 2024, the Ethereum Foundation, together with Secureum, The Red Guild, and Security Alliance (SEAL), launched the ETH Rangers Program, an initiative to provide stipends for individuals doing public goods security work in the Ethereum ecosystem. The goal of the program was straightforward: to fund independent efforts that...",
+      "title": "Rolling up some cryptography constants again",
+      "link": "https://eprint.iacr.org/2022/329",
+      "date": "Mon, 14 Mar 2022 11:48:40 +0000",
+      "description": "The roll language is meant to be a tool to objectively estimate the descriptive complexity of cryptographic non-negative integer constants (as a keep-it-simple heuristic factor to assess whether the constants might have been rigged with some type of backdoor). This reports lists consistently shorter roll programs than those found previously. Greater objectivity was obtained by asking Claude to find the programs and spend roughly comparable effort per constant.",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Medalla data challenge results",
+      "link": "https://blog.ethereum.org/en/2020/11/17/medalla-data-challenge-results",
+      "date": "Tue, 17 Nov 2020 00:00:00 GMT",
+      "description": "The EF is excited to announce the results of the Medalla data challenge, a data hackathon focused on the Medalla testnet ✨ The prompt was open-ended: we asked for data tools, visualizations, and analyses of testnet data; in short, anything that would help the community make sense of all...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
     },
     {
-      "title": "Checkpoint #9: Apr 2026",
-      "link": "https://blog.ethereum.org/en/2026/04/10/checkpoint-9",
-      "date": "Fri, 10 Apr 2026 00:00:00 GMT",
-      "description": "Ethereum's All Core Developer calls can be a lot to keep up with, so this \"Checkpoint\" series aims for periodic high-level updates, depending on what's happening in core development. See the previous update here. !image...",
+      "title": "Update on the Vyper Compiler",
+      "link": "https://blog.ethereum.org/en/2020/01/08/update-on-the-vyper-compiler",
+      "date": "Wed, 08 Jan 2020 00:00:00 GMT",
+      "description": "The idea behind the Vyper Project was to develop something that was designed at the language level to naturally exhibit a high degree of safety. The project was originally authored by Vitalik as a proof-of-concept replacement for Serpent, its predecessor, but shortly after its creation Vyper found itself without a...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
     },
     {
-      "title": "How L1 and L2s can build the strongest possible Ethereum",
-      "link": "https://blog.ethereum.org/en/2026/03/23/l1-l2-ethereum",
-      "date": "Mon, 23 Mar 2026 00:00:00 GMT",
-      "description": "*The North Star of the Platform team is for Ethereum to scale as a cohesive system and enable confident adoption by all users. This post is intended to share our perspective on the L1 \\ L2 relationship, the roles of each layer, and how we (as an ecosystem) are leveraging...",
+      "title": "An LLL Algorithm for Module Lattices",
+      "link": "https://eprint.iacr.org/2019/1035",
+      "date": "Mon, 16 Sep 2019 09:41:51 +0000",
+      "description": "The LLL algorithm takes as input a basis of a Euclidean lattice, and, within a polynomial number of operations, it outputs another basis of the same lattice but consisting of rather short vectors. We provide a generalization to R-modules contained in K^n for arbitrary number fields K and dimension n, with R denoting the ring of integers of K. Concretely, we introduce an algorithm that efficiently finds short vectors in rank-n modules when given access to an oracle that finds short vectors in rank-2 modules, and an algorithm that efficiently finds short vectors in rank-2 modules given access to",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "On Bitcoin Maximalism, and Currency and Platform Network Effects",
+      "link": "https://blog.ethereum.org/en/2014/11/20/bitcoin-maximalism-currency-platform-network-effects",
+      "date": "Thu, 20 Nov 2014 00:09:21 GMT",
+      "description": "One of the latest ideas that has come to recently achieve some prominence in parts of the Bitcoin community is the line of thinking that has been described by both myself and others as \"Bitcoin dominance maximalism\" or just \"Bitcoin maximalism\" for short - essentially, the idea that an environment...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
     },
     {
-      "title": "The Promise of Ethereum: Introducing the EF Mandate",
-      "link": "https://blog.ethereum.org/en/2026/03/13/ef-mandate",
-      "date": "Fri, 13 Mar 2026 00:00:00 GMT",
-      "description": "Dearest Friends, Today we are publishing the EF Mandate, a document that serves as part constitution, part manifesto, and part guide for the Ethereum Foundation. It is written primarily for the EF itself: to be clear about what we are here to do, the principles by which we...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "This Is Fine (Until the Grant Runs Out)",
-      "link": "https://blog.ethereum.org/en/2026/02/27/project-odin",
-      "date": "Fri, 27 Feb 2026 00:00:00 GMT",
-      "description": "The commons called. It wants a runway. Every so often, in the blockchain world’s usual cycle of funding scares, a team maintaining a widely used open source public good declares mayday. Libp2p is a core infrastructure stack that powers multiple Ethereum clients (among others) and a large part of...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Treasury Staking Initiative",
-      "link": "https://blog.ethereum.org/en/2026/02/24/staking",
-      "date": "Tue, 24 Feb 2026 00:00:00 GMT",
-      "description": "The Ethereum Foundation has begun staking a portion of its treasury, in line with its Treasury Policy announced last year. Approximately 70,000 ETH is being staked with rewards directed back to the EF treasury....",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "The Ethereum Foundation's Commitment to DeFi",
-      "link": "https://blog.ethereum.org/en/2026/02/23/commitment-to-defi",
-      "date": "Mon, 23 Feb 2026 00:00:00 GMT",
-      "description": "DeFi isn't a speculative bet on the future. It's the inevitable evolution of finance, driven by a fundamental truth: financial autonomy is a right, not a privilege. And it's been a critical driver of Ethereum's growth and adoption. We want to see DeFi thrive, but we're opinionated about what...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Announcing the Platform Team at EF",
-      "link": "https://blog.ethereum.org/en/2026/02/17/platform",
-      "date": "Tue, 17 Feb 2026 00:00:00 GMT",
-      "description": "Platform is a new team inside the EF with one goal: Deliver the strongest possible Ethereum platform, where L1 and L2s are best positioned to support users, apps, and all organizations building on Ethereum. This requires improving the L1 \\ L2 relationship, so that we grow as a mutually...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Ethereum Protocol Studies 2026",
-      "link": "https://blog.ethereum.org/en/2026/02/17/ethereum-protocol-studies-26",
-      "date": "Tue, 17 Feb 2026 00:00:00 GMT",
-      "description": "tl;dr: Ethereum Protocol Studies returns for 2026 with new content tracks in cryptography, lean consensus and zkEVM, plus a new self-paced learning platform. The program kicks off February 23rd. Visit epf.wiki to get started. Ethereum Protocol Studies (EPS) is back. Since launching as a 10-week study group ahead of...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Executive Leadership Update",
-      "link": "https://blog.ethereum.org/en/2026/02/13/leadership-update",
-      "date": "Fri, 13 Feb 2026 00:00:00 GMT",
-      "description": "Today, we are announcing a transition in the executive leadership team at the Ethereum Foundation. After extensive contributions to the Foundation’s mission and operations, Tomasz Stańczak has decided to step down from his role as Co-Executive Director. The Foundation’s Board has appointed Bastian Aue to serve as interim Co-Executive Director,...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "An update from Tomasz",
-      "link": "https://blog.ethereum.org/en/2026/02/13/tomasz-update",
-      "date": "Fri, 13 Feb 2026 00:00:00 GMT",
-      "description": "tl;dr I am stepping down from my co-ED role at the EF at the end of February 2026. Bastian Aue is taking over the co-ED role alongside Hsiao-Wei. The future is bright for builders, for Ethereum, for the EF, and for me....",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Introducing the EF Academic Secretariat 2026 PhD Fellowship",
-      "link": "https://blog.ethereum.org/en/2026/02/05/phd-fellowship",
-      "date": "Thu, 05 Feb 2026 00:00:00 GMT",
-      "description": "The EF's Academic Secretariat team is proud to announce the launch of the inaugural PhD Fellowship Program, a pioneering initiative aimed at empowering and expanding the frontiers of Ethereum-related academic research, by supporting Ethereum-related academic work led by PhD students....",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Trillion Dollar Security Day at Devconnect",
-      "link": "https://blog.ethereum.org/en/2026/02/03/1ts-day-devconnect-ba",
-      "date": "Tue, 03 Feb 2026 00:00:00 GMT",
-      "description": "During Devconnect Buenos Aires, the Ethereum Foundation and Secureum TrustX brought together Ethereum security practitioners for Trillion Dollar Security Day, a focused event exploring what it would take to securely support a trillion-dollar Ethereum economy. The event brought together around eighty participants from across the Ethereum Security Ecosystem—spanning Infrastructure,...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Checkpoint #8: Jan 2026",
-      "link": "https://blog.ethereum.org/en/2026/01/20/checkpoint-8",
-      "date": "Tue, 20 Jan 2026 00:00:00 GMT",
-      "description": "Ethereum’s All Core Developer calls are a lot to keep up with, so this \"Checkpoint\" series aims for high-level updates roughly every 4-8 weeks, depending on what’s happening in core development. See the previous update here. If you enjoy reading core development updates, you may also be...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Devcon 8 is coming to Mumbai, India in November 2026",
-      "link": "https://blog.ethereum.org/en/2025/12/23/devcon-mumbai",
-      "date": "Tue, 23 Dec 2025 00:00:00 GMT",
-      "description": "Devcon, the Ethereum community’s annual global gathering for builders, will take place from 3-6 November 2026 at the JIO World Center in Mumbai, India. This Devcon 8 update is not a full vision, but will help organizers and the wider ecosystem plan. More details on programming, tracks, and participation...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Shipping an L1 zkEVM #2: The Security Foundations",
-      "link": "https://blog.ethereum.org/en/2025/12/18/zkevm-security-foundations",
-      "date": "Thu, 18 Dec 2025 00:00:00 GMT",
-      "description": "Thanks to Arantxa Zapico, Benedikt Wagner, and Dmitry Khovratovich from the EF cryptography team for their contributions, and to Ladislaus, Kev, Alex, and Marius for the careful review and feedback. The zkEVM ecosystem has been sprinting for a year. And it worked! We crossed the finish line for real-time...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "The Future of Ethereum’s State",
-      "link": "https://blog.ethereum.org/en/2025/12/16/future-of-state",
-      "date": "Tue, 16 Dec 2025 00:00:00 GMT",
-      "description": "Disclaimer: The following blog is a proposal from the Stateless Consensus team. Content may not imply consensus views, and the EF is a broad organization that includes a healthy diversity of opinion across Protocol and beyond that together strengthen Ethereum. Special thanks to Ladislaus von Daniels and Marius van der...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Devconnect Argentina Recap",
-      "link": "https://blog.ethereum.org/en/2025/12/04/devconnect-arg-wrap",
-      "date": "Thu, 04 Dec 2025 00:00:00 GMT",
-      "description": "Devconnect Buenos Aires wrapped up as the largest Ethereum Foundation event yet, bringing together a global mix of developers, founders, creators, and curious newcomers....",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Making Ethereum Feel Like One Chain Again",
-      "link": "https://blog.ethereum.org/en/2025/11/18/eil",
-      "date": "Tue, 18 Nov 2025 00:00:00 GMT",
-      "description": "Disclaimer: The following blog is a proposal from the Account Abstraction team. Content may not imply consensus views, and the EF is a broad organization that includes a healthy diversity of opinion across Protocol and beyond that together strengthen Ethereum. Since the early days of Ethereum, the promise has...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Checkpoint #7: Nov 2025",
-      "link": "https://blog.ethereum.org/en/2025/11/15/checkpoint-7",
-      "date": "Sat, 15 Nov 2025 00:00:00 GMT",
-      "description": "Ethereum’s weekly All Core Developer calls are a lot to keep up with, so this \"Checkpoint\" series aims for high-level updates roughly every 4-6 weeks, depending on what’s happening in core development. See the previous update here. If you enjoy reading core development updates, y...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Fusaka Mainnet Announcement",
-      "link": "https://blog.ethereum.org/en/2025/11/06/fusaka-mainnet-announcement",
-      "date": "Thu, 06 Nov 2025 00:00:00 GMT",
-      "description": "Fusaka follows this year's Pectra upgrade, representing a major step forward in Ethereum's scaling roadmap that improves L1 performance, increases blob throughput, and enhances user experience. The Fusaka network upgrade is scheduled to activate on the Ethereum mainnet at slot 13,164,544 (December 3, 2025, 21:49:11 UTC). Fusaka also introduces...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "2 weeks to Devconnect: Everything you need to know",
-      "link": "https://blog.ethereum.org/en/2025/11/04/devconnect-arg",
-      "date": "Tue, 04 Nov 2025 00:00:00 GMT",
-      "description": "In two weeks, we open the doors to the first-ever Ethereum World’s Fair at La Rural in Buenos Aires. This year isn’t about someday. It’s about now. On Ethereum today you can pay, play, vote, save, borrow, lend, and chat, all onchain — and at Devconnect you’ll experience that...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Unveiling ESP's New Grants Program",
-      "link": "https://blog.ethereum.org/en/2025/11/03/new-esp-grants",
-      "date": "Mon, 03 Nov 2025 00:00:00 GMT",
-      "description": "Over the past few years, the Ethereum ecosystem has grown in depth, diversity, and maturity. Builders and communities worldwide have pushed the boundaries of what’s possible, creating new tools, protocols, and public goods that strengthen the network as a whole. As the ecosystem grows, our approach to supporting it must...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Announcing the 2026 EF Internship",
-      "link": "https://blog.ethereum.org/en/2025/10/14/internship-2026",
-      "date": "Tue, 14 Oct 2025 00:00:00 GMT",
-      "description": "The Ethereum Foundation has opened applications for the 2026 Internship Program: a paid, full-time opportunity to work directly with teams advancing the Ethereum protocol and ecosystem. Interns will join EF teams for 12 weeks over the summer, contributing to active R&D and ecosystem-oriented projects across a wide range of...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Supporting privacy with new funding mechanisms",
-      "link": "https://blog.ethereum.org/en/2025/10/09/new-funding-mechanisms",
-      "date": "Thu, 09 Oct 2025 00:00:00 GMT",
-      "description": "The Funding Coordination team is excited to announce a joint initiative with Keyring Network that introduces a new approach to impact funding in the Ethereum ecosystem....",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "The Ethereum Foundation’s Commitment to Privacy",
-      "link": "https://blog.ethereum.org/en/2025/10/08/privacy-commitment",
-      "date": "Wed, 08 Oct 2025 00:00:00 GMT",
-      "description": "Privacy is the freedom to choose what you share, when you share it, and who you share it with. We all take this for granted in daily life: closing the door to a room, casting a secret ballot, or speaking privately with a friend. But online and onchain, these protections...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Checkpoint #6: Oct 2025",
-      "link": "https://blog.ethereum.org/en/2025/10/01/checkpoint-6",
-      "date": "Wed, 01 Oct 2025 00:00:00 GMT",
-      "description": "Ethereum’s weekly All Core Developer calls are a lot to keep up with, so this \"Checkpoint\" series aims for high-level updates roughly every 4-5 weeks, depending on what’s happening in core development. See the previous update here....",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Privacy Cluster Leadership Announcement",
-      "link": "https://blog.ethereum.org/en/2025/10/01/privacy-cluster-leads",
-      "date": "Wed, 01 Oct 2025 00:00:00 GMT",
-      "description": "Today we are proud to announce a new leadership structure for privacy-related efforts at the Ethereum Foundation: Igor Barinov joins as coordinator of Privacy @ EF, guiding strategy and alignment across privacy-focused efforts including PSE and more. Igor has over a decade of experience in the Ethereum ecosystem as...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Fusaka Testnet Announcement",
-      "link": "https://blog.ethereum.org/en/2025/09/26/fusaka-testnet-announcement",
-      "date": "Fri, 26 Sep 2025 00:00:00 GMT",
-      "description": "Fusaka follows this year's Pectra upgrade, representing a major step forward in Ethereum's scaling roadmap by introducing PeerDAS and key improvements that enhance blob throughput, L1 performance, and user experience. This post announces the testnet activation schedule for the first three testnets, beginning with Holesky at slot 5,283,840 (October...",
-      "source": "Ethereum Blog",
-      "category": "Ethereum"
-    },
-    {
-      "title": "Announcing the districts of the Ethereum World’s Fair",
-      "link": "https://blog.ethereum.org/en/2025/09/18/ethereum-worlds-fair",
-      "date": "Thu, 18 Sep 2025 00:00:00 GMT",
-      "description": "World’s Fairs have historically showcased the biggest innovations of their time like telephones, televisions, photography, and light bulbs. In this spirit, Ethereum gets its own World’s Fair this November in Buenos Aires. A week where the ecosystem doesn’t just talk about innovation, but showcases what’s being built now, and what’s...",
+      "title": "Ethereum: Now Going Public",
+      "link": "https://blog.ethereum.org/en/2014/01/23/ethereum-now-going-public",
+      "date": "Thu, 23 Jan 2014 10:12:18 GMT",
+      "description": "I first wrote the initial draft of the Ethereum whitepaper on a cold day in San Francisco in November, as a culmination of months of thought and often frustrating work into an area that we have come to call “cryptocurrency 2.0″ – in short, using the Bitcoin blockchain for more...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
     }
