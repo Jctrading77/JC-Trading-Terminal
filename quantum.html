@@ -79,7 +79,7 @@ function apply(){document.documentElement.lang=lang==='en'?'en':'pt-PT';walk(doc
 function choose(next){lang=next;localStorage.setItem('jc-terminal-language',lang);apply();}
 const header=document.querySelector('header.top');if(header){const b=document.createElement('button');b.id='jc-language-toggle';b.type='button';b.style.cssText='margin-left:8px;padding:7px 10px;border:1px solid #285246;border-radius:7px;background:#123b35;color:#16d6a0;font-weight:700;cursor:pointer;white-space:nowrap';b.addEventListener('click',()=>choose(lang==='pt'?'en':'pt'));header.appendChild(b);}
 const observer=new MutationObserver(records=>{for(const r of records){if(r.type==='characterData'){if(!originals.has(r.target))originals.set(r.target,r.target.nodeValue);r.target.nodeValue=translate(originals.get(r.target));}else r.addedNodes.forEach(n=>{if(n.nodeType===3){originals.set(n,n.nodeValue);n.nodeValue=translate(n.nodeValue);}else if(n.nodeType===1)walk(n);});}});
-observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+observer.observe(document.body,{subtree:true,childList:true});
 apply();
 })();
 </script></body></html>
