@@ -2,12 +2,12 @@ const fs = require('node:fs');
 
 const SOURCES = [
   { name: 'NIST', url: 'https://www.nist.gov/news-events/news/rss.xml', category: 'Standards & research' },
-  { name: 'IACR Cryptology ePrint', url: 'https://eprint.iacr.org/rss', category: 'Cryptographic research' },
-  { name: 'Bitcoin Optech', url: 'https://bitcoinops.org/en/rss.xml', category: 'Bitcoin' },
+  { name: 'IACR Cryptology ePrint', url: 'https://eprint.iacr.org/rss/rss.xml', category: 'Cryptographic research' },
+  { name: 'Bitcoin Optech', url: 'https://bitcoinops.org/feed.xml', category: 'Bitcoin' },
   { name: 'Ethereum Blog', url: 'https://blog.ethereum.org/feed.xml', category: 'Ethereum' },
   { name: 'Solana', url: 'https://solana.com/news/rss.xml', category: 'Solana' }
 ];
-const TERMS = /quantum|post.?quantum|pqc|cryptograph|lattice|signature|ecdsa|ed25519|schnorr|shor|grover|error.correct|logical qubit|bitcoin|ethereum|solana/i;
+const TERMS = /quantum|post.?quantum|pqc|lattice|shor|grover|error.correct|logical qubit|quantum-resistant|quantum-safe|ml-dsa|ml-kem|slh-dsa|dilithium|falcon|sphincs|quantum security/i;
 const decode = s => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#x([\da-f]+);/gi, (_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g, (_,n)=>String.fromCodePoint(+n)).replace(/\s+/g,' ').trim();
 function tags(xml, tag) { return [...xml.matchAll(new RegExp('<'+tag+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+tag+'>','gi'))].map(m=>m[1]); }
 function itemFields(block) {
