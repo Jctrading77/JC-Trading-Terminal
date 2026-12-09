@@ -99,7 +99,40 @@ function rsi(vals,p=14){let out=vals.map(()=>null),g=0,l=0;for(let i=1;i<vals.le
 function init(){chart=makeChart('chart',430);mainSeries=chart.addCandlestickSeries({upColor:'#16d6a0',downColor:'#ff6577',borderVisible:false,wickUpColor:'#16d6a0',wickDownColor:'#ff6577'});[7,20,50,200].forEach((p,i)=>emaSeries.push(chart.addLineSeries({color:['#f6c744','#38a7ff','#b35cff','#ff596b'][i],lineWidth:2,lastValueVisible:false,priceLineVisible:false})));rsiChart=makeChart('rsi',115);rsiChart.addLineSeries({color:'#b35cff',lineWidth:2}).setData([]);macdChart=makeChart('macd',115);window.addEventListener('resize',()=>{chart.applyOptions({width:document.getElementById('chart').clientWidth});rsiChart.applyOptions({width:document.getElementById('rsi').clientWidth});macdChart.applyOptions({width:document.getElementById('macd').clientWidth})})}
 let historyCache=new Map();
 async function fetchCandleRange(startTime,endTime){return post({type:'candleSnapshot',req:{coin,interval,startTime,endTime}})}
-async function load(){try{let now=Date.now(),dur={ '15m':15*60e3,'1h':3600e3,'4h':4*3600e3,'1d':86400e3,'1w':7*86400e3,'1M':30*86400e3}[interval],key=coin+'|'+interval,candles=historyCache.get(key);if(!candles){let end=now,start=end-5000*dur,parts=[],reachedStart=false;for(let page=0;page<20;page++){let batch=await fetchCandleRange(start,end);if(!Array.isArray(batch)||!batch.length){reachedStart=true;break;}parts.unshift(...batch);if(batch.length<5000){reachedStart=true;break;}end=Number(batch[0].t)-1;start=end-5000*dur;if(start<=0){reachedStart=true;break;}}candles=parts;historyCache.set(key,candles);window.__jcHistoryStatus={key,reachedStart,pages:Math.ceil(parts.length/5000)};}else{let latest=await fetchCandleRange(now-5*dur,now);if(Array.isArray(latest)&&latest.length){const byTime=new Map(candles.map(c=>[c.t,c]));latest.forEach(c=>byTime.set(c.t,c));candles=[...byTime.values()].sort((x,y)=>x.t-y.t);historyCache.set(key,candles);}}if(!Array.isArray(candles)||!candles.length)throw Error('Sem velas devolvidas');let data=candles.map(c=>({time:Math.floor(c.t/1000),open:+c.o,high:+c.h,low:+c.l,close:+c.c}));mainSeries.setData(data);let closes=data.map(x=>x.close),times=data.map(x=>x.time);[7,20,50,200].forEach((p,i)=>emaSeries[i].setData(ema(closes,p).map((v,j)=>({time:times[j],value:v}))));if(document.getElementById('ind').value==='off')emaSeries.forEach(s=>s.applyOptions({visible:false}));else emaSeries.forEach(s=>s.applyOptions({visible:true}));let rv=rsi(closes);rsiChart.remove();rsiChart=makeChart('rsi',115);let rs=rsiChart.addLineSeries({color:'#b35cff',lineWidth:2});rs.setData(rv.map((v,i)=>v===null?null:{time:times[i],value:v}).filter(Boolean));let e12=ema(closes,12),e26=ema(closes,26),m=e12.map((v,i)=>v-e26[i]),sig=ema(m,9);macdChart.remove();macdChart=makeChart('macd',115);macdChart.addLineSeries({color:'#38a7ff',lineWidth:2}).setData(m.map((v,i)=>({time:times[i],value:v})));macdChart.addLineSeries({color:'#f6a13b',lineWidth:2}).setData(sig.map((v,i)=>({time:times[i],value:v})));chart.timeScale().fitContent();document.getElementById('connection').textContent='API ligada';document.getElementById('connection').style.color='var(--green)';document.getElementById('updated').textContent='Histórico: '+data.length.toLocaleString('pt-PT')+' velas · '+(window.__jcHistoryStatus?.reachedStart?'primeiro registo disponível':'limite de pesquisa atingido')+' · Atualizado '+new Date().toLocaleTimeString('pt-PT');}catch(e){document.getElementById('connection').textContent='Ligação indisponível';document.getElementById('connection').style.color='var(--red)';document.getElementById('updated').textContent=e.message+' — confirma a ligação à internet/API.'}}
+async function load(){try{
+ let now=Date.now(),dur={'15m':15*60e3,'1h':3600e3,'4h':4*3600e3,'1d':86400e3,'1w':7*86400e3,'1M':30*86400e3}[interval];
+ if(!dur)throw Error('Intervalo não suportado: '+interval);
+ const key=coin+'|'+interval;
+ let candles=historyCache.get(key);
+ if(!candles){
+  const earliest=Date.UTC(2023,2,30);
+  const start=Math.max(earliest,now-5000*dur);
+  candles=await fetchCandleRange(start,now);
+  if(!Array.isArray(candles))throw Error('Resposta inválida da API Hyperliquid');
+  historyCache.set(key,candles);
+  window.__jcHistoryStatus={key,reachedStart:start===earliest,pages:1};
+ }else{
+  const latest=await fetchCandleRange(Math.max(Date.UTC(2023,2,30),now-5*dur),now);
+  if(Array.isArray(latest)&&latest.length){
+   const byTime=new Map(candles.map(c=>[c.t,c]));
+   latest.forEach(c=>byTime.set(c.t,c));
+   candles=[...byTime.values()].sort((x,y)=>x.t-y.t);
+   historyCache.set(key,candles);
+  }
+ }
+ if(!Array.isArray(candles)||!candles.length)throw Error('A Hyperliquid não devolveu velas para '+interval);
+ const data=candles.map(c=>({time:Math.floor(c.t/1000),open:+c.o,high:+c.h,low:+c.l,close:+c.c})).filter(c=>Number.isFinite(c.time)&&Number.isFinite(c.close));
+ if(!data.length)throw Error('Dados OHLC inválidos para '+interval);
+ mainSeries.setData(data);
+ let closes=data.map(x=>x.close),times=data.map(x=>x.time);
+ [7,20,50,200].forEach((p,i)=>emaSeries[i].setData(ema(closes,p).map((v,j)=>({time:times[j],value:v}))));
+ if(document.getElementById('ind').value==='off')emaSeries.forEach(s=>s.applyOptions({visible:false}));else emaSeries.forEach(s=>s.applyOptions({visible:true}));
+ let rv=rsi(closes);rsiChart.remove();rsiChart=makeChart('rsi',115);let rs=rsiChart.addLineSeries({color:'#b35cff',lineWidth:2});rs.setData(rv.map((v,i)=>v===null?null:{time:times[i],value:v}).filter(Boolean));
+ let e12=ema(closes,12),e26=ema(closes,26),m=e12.map((v,i)=>v-e26[i]),sig=ema(m,9);macdChart.remove();macdChart=makeChart('macd',115);macdChart.addLineSeries({color:'#38a7ff',lineWidth:2}).setData(m.map((v,i)=>({time:times[i],value:v})));macdChart.addLineSeries({color:'#f6a13b',lineWidth:2}).setData(sig.map((v,i)=>({time:times[i],value:v})));
+ chart.timeScale().fitContent();
+ document.getElementById('connection').textContent='API ligada · '+interval;document.getElementById('connection').style.color='var(--green)';
+ document.getElementById('updated').textContent='Histórico: '+data.length.toLocaleString('pt-PT')+' velas · '+(window.__jcHistoryStatus?.reachedStart?'desde março de 2023':'limite disponível da API')+' · Atualizado '+new Date().toLocaleTimeString('pt-PT');
+ }catch(e){document.getElementById('connection').textContent='Erro: '+e.message;document.getElementById('connection').style.color='var(--red)';document.getElementById('updated').textContent='Falha ao carregar '+interval+': '+e.message;}}
 async function metrics(){try{let [meta,ctx]=await post({type:'metaAndAssetCtxs'});let idx=meta.universe.findIndex(x=>x.name===coin);if(idx<0)throw Error('Ativo não encontrado');let c=ctx[idx],px=+c.markPx,vol=+c.dayNtlVlm,oi=+c.openInterest,fund=+c.funding;document.getElementById('price').textContent=fmt(px)+' USDC';document.getElementById('mark').textContent=fmt(px)+' USDC';document.getElementById('volume').textContent=fmt(vol/1e6,2)+' M';document.getElementById('vol2').textContent=fmt(vol/1e6,2)+' M USDC';document.getElementById('funding').textContent=(fund*100).toFixed(4)+'%';document.getElementById('funding2').textContent=(fund*100).toFixed(4)+'%';document.getElementById('oi').textContent=fmt(oi*px/1e6,2)+' M';document.getElementById('oi2').textContent=fmt(oi*px/1e6,2)+' M USDC';}catch(e){}}
 document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{interval=b.dataset.i;document.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('active',x===b));load()});document.getElementById('ind').onchange=()=>load();document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter'){let v=e.target.value.trim().toUpperCase();if(v){coin=v;document.getElementById('pair').textContent=v+' / USDC';load();metrics()}}});init();load();metrics();setInterval(metrics,15000);setInterval(load,60000);
 // Liquidity & Order Flow v2: notional depth, time-series heatmap and taker-side CVD.
