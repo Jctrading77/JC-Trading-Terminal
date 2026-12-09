@@ -11,40 +11,43 @@
 <div class="stat"><div class="label">MERCADO</div><div class="value" id="pair">BTC / USDC</div><div class="label">Hyperliquid Perpetuals</div></div>
 <div class="stat"><div class="label">PREÇO / MARK</div><div class="value" id="price">—</div></div><div class="stat"><div class="label">VARIAÇÃO 24H</div><div class="value up" id="change">—</div></div><div class="stat"><div class="label">VOLUME 24H</div><div class="value" id="volume">—</div></div><div class="stat"><div class="label">FUNDING RATE</div><div class="value" id="funding">—</div></div><div class="stat"><div class="label">OPEN INTEREST</div><div class="value" id="oi">—</div></div></section>
 <section class="panel" id="vixPanel" style="margin-bottom:14px">
- <div class="toolbar"><strong>VIX · EXPECTED VOLATILITY</strong><span class="pill">CBOE · TradingView</span><span class="muted" style="margin-left:auto;font-size:12px">Volatilidade implícita esperada a 30 dias no S&amp;P 500</span></div>
+ <div class="toolbar"><strong>VIX · EXPECTED VOLATILITY</strong><span class="pill">CBOE · Dados diretos</span><span class="muted" id="vixStatus" style="margin-left:auto;font-size:12px">A carregar histórico…</span></div>
  <div style="display:grid;grid-template-columns:minmax(0,1.8fr) minmax(230px,1fr);gap:12px;padding:12px">
-  <div class="tradingview-widget-container" style="height:300px;width:100%;min-width:0">
-   <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
-   <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-   {
-    "autosize": true,
-    "symbol": "TVC:VIX",
-    "interval": "D",
-    "timezone": "Europe/Lisbon",
-    "theme": "dark",
-    "style": "1",
-    "locale": "pt",
-    "allow_symbol_change": false,
-    "calendar": false,
-    "details": false,
-    "hide_side_toolbar": true,
-    "hide_top_toolbar": false,
-    "hide_legend": false,
-    "hide_volume": false,
-    "hotlist": false,
-    "save_image": false,
-    "withdateranges": true,
-    "support_host": "https://www.tradingview.com"
-   }
-   </script>
+  <div style="min-width:0">
+   <div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin:0 0 8px"><div><small class="muted">ÚLTIMO FECHO</small><div id="vixLast" style="font-size:27px;font-weight:800">—</div></div><div><small class="muted">VARIAÇÃO DIÁRIA</small><div id="vixChange" style="font-size:17px;font-weight:700">—</div></div></div>
+   <div id="vixNativeChart" style="height:260px;width:100%"></div>
+   <div class="muted" id="vixUpdated" style="font-size:10px;padding-top:5px">Fonte: Cboe Global Markets · Série diária</div>
   </div>
   <div style="display:flex;flex-direction:column;gap:8px;justify-content:center">
    <div class="liq-card"><small>COMO LER O VIX</small><b style="font-size:15px">Medida de risco esperado</b><div class="muted">Não indica a direção do mercado. Mede a volatilidade implícita nas opções do S&amp;P 500 para aproximadamente 30 dias.</div></div>
    <div class="liq-card"><small>ZONAS DE REFERÊNCIA · HEURÍSTICA</small><div class="flow-row"><span style="color:var(--green)">Abaixo de 15</span><b>Baixa</b></div><div class="flow-row"><span style="color:#a7d66d">15–20</span><b>Moderada</b></div><div class="flow-row"><span style="color:#f6c744">20–30</span><b>Elevada</b></div><div class="flow-row"><span style="color:var(--red)">Acima de 30</span><b>Stress</b></div></div>
-   <div class="muted" style="font-size:10px;line-height:1.45">Gráfico incorporado da TradingView (TVC:VIX). As zonas são referências de leitura, não sinais automáticos de compra ou venda.</div>
+   <div class="muted" style="font-size:10px;line-height:1.45">Dados diários oficiais da Cboe, apresentados num gráfico nativo do JC Trading Terminal. As zonas são referências de leitura, não sinais automáticos de compra ou venda.</div>
   </div>
  </div>
 </section>
+<style>@media(max-width:760px){#vixPanel>div:nth-child(2){grid-template-columns:1fr!important}#vixNativeChart{height:250px!important}}</style>
+<script>
+(async function initNativeVix(){
+ const status=document.getElementById('vixStatus'),host=document.getElementById('vixNativeChart');
+ try{
+  if(!window.LightweightCharts) throw new Error('Biblioteca de gráficos indisponível');
+  const response=await fetch('/api/vix',{cache:'no-store'});
+  if(!response.ok) throw new Error('Fonte Cboe indisponível ('+response.status+')');
+  const payload=await response.json();
+  if(!Array.isArray(payload.data)||payload.data.length<2) throw new Error('A fonte não devolveu histórico suficiente');
+  const chart=LightweightCharts.createChart(host,{height:260,layout:{background:{color:'#0c1927'},textColor:'#91a4b8',attributionLogo:false},grid:{vertLines:{color:'#17283a'},horzLines:{color:'#17283a'}},rightPriceScale:{borderColor:'#203246'},timeScale:{borderColor:'#203246',timeVisible:false},crosshair:{mode:1}});
+  const line=chart.addAreaSeries({lineColor:'#16d6a0',topColor:'rgba(22,214,160,.28)',bottomColor:'rgba(22,214,160,.015)',lineWidth:2,priceLineVisible:true,lastValueVisible:true});
+  line.setData(payload.data);
+  chart.timeScale().fitContent();
+  const last=payload.data[payload.data.length-1],prev=payload.data[payload.data.length-2],delta=last.value-prev.value,pct=delta/prev.value*100;
+  document.getElementById('vixLast').textContent=last.value.toFixed(2);
+  const change=document.getElementById('vixChange');change.textContent=(delta>0?'+':'')+delta.toFixed(2)+' ('+(pct>0?'+':'')+pct.toFixed(2)+'%)';change.style.color=delta>0?'var(--red)':'var(--green)';
+  document.getElementById('vixUpdated').textContent='Última observação: '+last.time+' · Fonte: Cboe Global Markets · Frequência diária';
+  status.textContent='Dados recebidos · Cboe';status.style.color='var(--green)';
+  window.addEventListener('resize',()=>chart.applyOptions({width:host.clientWidth}));
+ }catch(error){status.textContent='Dados indisponíveis';status.style.color='var(--red)';host.innerHTML='<div style="padding:24px;color:#91a4b8">Não foi possível carregar o histórico do VIX. '+error.message+'</div>';}
+})();
+</script>
 <style>@media(max-width:760px){#vixPanel>div:nth-child(2){grid-template-columns:1fr!important}#vixPanel iframe{height:260px!important}}</style>
 <div class="layout"><section class="panel"><div class="toolbar"><strong>Gráfico</strong><button data-i="15m">15m</button><button data-i="1h">1H</button><button class="active" data-i="4h">4H</button><button data-i="1d">1D</button><button data-i="1w">1S</button><button data-i="1M">1M</button><select id="ind"><option value="all">EMA 7 · 20 · 50 · 200</option><option value="off">Ocultar EMAs</option></select><span class="pill" id="connection">A ligar à Hyperliquid…</span></div><div class="ema-legend" aria-label="EMA color legend"><span class="ema-key"><i class="ema-swatch ema-7"></i>EMA 7</span><span class="ema-key"><i class="ema-swatch ema-20"></i>EMA 20</span><span class="ema-key"><i class="ema-swatch ema-50"></i>EMA 50</span><span class="ema-key"><i class="ema-swatch ema-200"></i>EMA 200</span></div><div id="chart"></div><div class="subcharts"><div class="sub"><h4>RSI (14)</h4><div id="rsi"></div></div><div class="sub"><h4>MACD (12, 26, 9)</h4><div id="macd"></div></div></div><div class="foot">Dados recebidos diretamente da API pública Hyperliquid · <span id="updated">À espera de dados</span><span style="float:right">Gráficos: Lightweight Charts · <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">TradingView</a></span></div></section>
 <aside class="side"><section class="panel"><h3>Lista de mercados</h3><div class="row"><span class="coin">BTC</span><span class="up">Selecionado</span></div><div class="row"><span class="coin">ETH</span><span class="muted">Disponível na pesquisa</span></div><div class="row"><span class="coin">SOL</span><span class="muted">Disponível na pesquisa</span></div><div class="row"><span class="coin">HYPE</span><span class="muted">Disponível na pesquisa</span></div></section><section class="panel"><h3>Métricas BTC</h3><div class="row"><span class="muted">Mark price</span><b id="mark">—</b></div><div class="row"><span class="muted">Funding</span><b id="funding2">—</b></div><div class="row"><span class="muted">Open Interest</span><b id="oi2">—</b></div><div class="row"><span class="muted">Volume 24h</span><b id="vol2">—</b></div></section><section class="panel"><h3>As minhas posições</h3><div class="empty">Sem posições ligadas.<br><small>Este protótipo não acede à tua carteira nem executa ordens.</small></div></section></aside></div>
