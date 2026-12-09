@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T16:38:45.601Z",
+  "generatedAt": "2026-12-09T22:47:53.204Z",
   "updateFrequency": "daily",
   "sources": [
     {
@@ -10,7 +10,7 @@
     {
       "source": "IACR Cryptology ePrint",
       "ok": true,
-      "matched": 34
+      "matched": 31
     },
     {
       "source": "Bitcoin Optech",
@@ -20,7 +20,7 @@
     {
       "source": "Ethereum Blog",
       "ok": true,
-      "matched": 12
+      "matched": 14
     },
     {
       "source": "Solana",
@@ -30,6 +30,78 @@
   ],
   "items": [
     {
+      "title": "PQAI #2: Cryptographic War Mode",
+      "link": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
+      "date": "Tue, 08 Dec 2026 00:00:00 GMT",
+      "description": "Recent cryptanalysis and frontier AI capability developments have substantially increased the urgency of Ethereum reaching post-quantum and post-AI security (PQAI). New information is emerging daily, and EF priorities have shifted accordingly. The direction of travel is clear even if the precise forms of the threats have not emerged. The actions...",
+      "source": "Ethereum Blog",
+      "category": "Ethereum"
+    },
+    {
+      "title": "A security warning about the BN254 curve",
+      "link": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
+      "date": "Sun, 06 Dec 2026 00:00:00 GMT",
+      "description": "This is a security warning about BN254, a curve relied upon by Tornado Cash and other SNARK-based systems across Ethereum and other networks. BN254 should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 is not at risk. ETH and tokens held in ordinary wallets are...",
+      "source": "Ethereum Blog",
+      "category": "Ethereum"
+    },
+    {
+      "title": "AESOP: Post-Quantum Oblivious PRFs from NIST Assumptions",
+      "link": "https://eprint.iacr.org/2026/3223",
+      "date": "Sat, 05 Dec 2026 15:31:08 +0000",
+      "description": "An oblivious pseudo-random function (OPRF) is an important building block in various applications, notably Privacy Pass. However, existing actively secure, post-quantum (PQ) OPRFs all require non-standardized assumptions to achieve practical efficiency. In this paper, we present an actively secure PQ OPRF protocol, using only hardness assumptions and parameters underlying NIST-standardized primitives, i.e., AES, SHA256, and ML-KEM. Our protocol is based on authenticated garbling for AES evaluation, but we propose new optimization techniques at every level of the protocol to achieve better effi",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Don’t Prove ML-DSA, Rerandomize It: Device Binding for Post-Quantum Anonymous Credentials",
+      "link": "https://eprint.iacr.org/2026/3219",
+      "date": "Sat, 05 Dec 2026 10:30:11 +0000",
+      "description": "Anonymous credentials enable privacy-preserving authentication, in which users disclose only the minimal information necessary and presentations are unlinkable. To make credentials non-transferable, digital identity systems rely on device binding: the credential is bound to a key in a secure element (SE) on the holder’s device, and each presentation includes a fresh signature under that key, called a proof of possession (PoP). For anonymous credentials, this PoP must not break unlinkability. The post-quantum interfaces for SEs are being specified today and will determine for years what digital",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "SRD-HIBE: Hierarchical Identity-Based Encryption from Single NTRU Relations",
+      "link": "https://eprint.iacr.org/2026/3215",
+      "date": "Sat, 05 Dec 2026 06:38:15 +0000",
+      "description": "Trapdoor delegation is a fundamental technique for constructing lattice-based hierarchical identity-based encryption (HIBE). Existing lattice basis delegation techniques require the storage and manipulation of a short lattice basis at each level of the hierarchy, incurring substantial storage and computational costs. Gadget trapdoor delegation avoids lattice basis manipulation but still requires delegating short preimages of all columns of the gadget matrix. In both approaches, the size of a delegatable secret key is inherently tied to the representation of a complete sampling trapdoor. In thi",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "On the Computational Feasibility of Quasi-Polynomial Quantum Algorithms for Integral and Module Lattices: A Reproducibility and Resource Analysis",
+      "link": "https://eprint.iacr.org/2026/3212",
+      "date": "Fri, 04 Dec 2026 19:31:29 +0000",
+      "description": "Anthropic published a paper entitled $\\textit{Galactic quasi-polynomial quantum algorithms for integral and module lattices}$, presenting new theoretical results for structured lattice problems. Motivated by this work, we ask a fundamental question: can the proposed general quantum-assisted algorithm be implemented even for the elementary learning-with-errors (LWE) example presented in the paper itself? To investigate this question, we reconstruct the general decoding route, establish a specialised classical certificate-based reference, and experimentally evaluate selected quantum components o",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "CALLA: Confidential Assets from Lattice Lookup Arguments",
+      "link": "https://eprint.iacr.org/2026/3211",
+      "date": "Fri, 04 Dec 2026 19:01:00 +0000",
+      "description": "Confidential Transactions and Confidential Assets schemes allow users to hide the amounts and asset types used in transactions while still letting anyone verify that the transfer is valid. Many deployed constructions, such as those in Liquid, Monero, or MWEB, rely on Pedersen commitments, Bulletproofs range proofs and/or asset surjection proofs, and therefore, a quantum adversary that breaks the discrete logarithm problem can open a commitment to a different amount and silently inflate the supply. Lattice-based alternatives exist, but their transactions take tens of kilobytes already for one i",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Quasi-polynomial Quantum Attack on RLWE over Subfields of Smooth-Degree Cyclotomic Fields",
+      "link": "https://eprint.iacr.org/2026/3208",
+      "date": "Fri, 04 Dec 2026 10:50:28 +0000",
+      "description": "We extend Anthropic's quasi-polynomial-time quantum algorithm for search Ring-LWE from power-of-two cyclotomic rings to the rings of integers of every subfield of \\(\\mathbb{Q}(\\zeta_M)\\) when the degree \\(\\varphi(M)\\) is smooth. Here smooth means that every prime factor is bounded by a fixed power of \\(\\log(2M)\\). This covers both smooth cyclotomic indices \\(M\\) and prime indices \\(M=p\\) with smooth \\(p-1\\). Given two scalar samples with bounded coefficient errors and a sufficiently large prime modulus, the algorithm computes one canonical filtration and recovers the secret with constant proba",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Low-memory and Faster SNOVA on ARM Cortex-M4",
+      "link": "https://eprint.iacr.org/2026/3207",
+      "date": "Fri, 04 Dec 2026 06:30:05 +0000",
+      "description": "SNOVA is a multivariate signature scheme in the third round of the NIST process for additional post-quantum signatures, and its public key has only 376 bytes at security level I. But signing and verification regenerate public matrices of up to 144 KB from a short seed. The official low-memory implementations therefore stream these matrices: they generate one block at a time and discard it after use. In this work, we present an optimized implementation of SNOVA for the ARM Cortex-M4 that is low-memory and fast at the same time. The main contribution of our work is to show that streaming is comp",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
       "title": "Bitcoin Optech Newsletter #434",
       "link": "https://bitcoinops.org/en/newsletters/2026/12/04/",
       "date": "2026-12-04T00:00:00+00:00",
@@ -38,106 +110,42 @@
       "category": "Bitcoin"
     },
     {
-      "title": "On ZLIP: Combinatorial Structures\\\\and Reduction to $\\Theta(\\sqrt{n})$-ZSVP",
-      "link": "https://eprint.iacr.org/2026/3155",
-      "date": "Tue, 01 Dec 2026 15:14:39 +0000",
-      "description": "We study the combinatorial structure of automorphism orbits in lattices isometric to the standard Euclidean lattice $Z^n$. The search problem $ZLIP$ asks for an orthonormal basis from an arbitrary input basis, whereas $ZSVP$ asks for one shortest nonzero vector. We develop two approaches to reducing $ZLIP$ to approximate $ZSVP$: a reduction through orbit sampling, and an independent reduction by dimension padding. For the first approach, we give an explicit fourth-moment criterion under which sampling uniformly from a specified orbit of polynomially bounded norm is equivalent to $ZLIP$. The pr",
+      "title": "Improved quantum algorithm for factoring integers with Jacobi symbol",
+      "link": "https://eprint.iacr.org/2026/3200",
+      "date": "Thu, 03 Dec 2026 21:22:34 +0000",
+      "description": "Integer factorization is a central example of the computational advantage offered by quantum algorithms. This motivates the study of opportunities for resource reduction in structured factoring problems that retain a demanding classical computational task. One such problem is the square-free decomposition of integers, which has received much attention in computational number theory and cryptography literature. Building on earlier works by Li et al. (2012) and Kahanamoku-Meyer et al. (2025) we have designed an improved factoring algorithm with half as many qubits and half as many Toffoli gates.",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
     {
-      "title": "Karuta: Lattice-Based Re-Encryption Mix-Nets Without Noise Flooding",
-      "link": "https://eprint.iacr.org/2026/3154",
-      "date": "Tue, 01 Dec 2026 14:58:48 +0000",
-      "description": "Mix-nets are a core component of verifiable Internet voting and one of the main mechanisms protecting vote privacy. Building efficient post-quantum mix-nets, however, remains a challenge. Previous lattice-based mix-nets, such as those of Aranha et al. (ACM CCS 2023) and Hough et al. (IACR CiC 2025), rely on noise flooding to protect the decryption key, which results in large ciphertexts and proofs. In contrast, Bootle et al. (PKC 2025) avoid noise flooding by changing from a re-encryption mix-net to a decryption mix-net, thus being more vulnerable to denial-of-service attacks and requiring a m",
+      "title": "Aggregate Hash-Based Signatures via Deterministic QUASI",
+      "link": "https://eprint.iacr.org/2026/3199",
+      "date": "Thu, 03 Dec 2026 21:02:08 +0000",
+      "description": "We present deterministic constructions of QUASI, a hash-based, post-quantum aggregate signature primitive over pre-validated statements. Surprisingly, each party can authenticate as few as one byte while a group attests to the whole input statement. Combining error-correcting codes with deterministic coordinate assignments, we obtain a range of tradeoffs between the number of participants, contribution size, and computational effort. For a $32$-byte statement, our constructions require only two authenticated bytes per party with $70$ parties, or one byte with $94$ parties or more. A complement",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
     {
-      "title": "An Intuitive Guide, Formal Complexity Audit, and $\\mathrm{rank}^4$ Upper-Bound Compression for Galactic Quantum Module-Lattice Algorithms",
-      "link": "https://eprint.iacr.org/2026/3153",
-      "date": "Tue, 01 Dec 2026 14:23:25 +0000",
-      "description": "Kernel verification guarantees that a formal proof establishes its stated theorem, but it makes neither a 540-page proof accessible to human readers nor the complexity bounds extracted along the proof automatically tight. This paper provides both a self-contained exposition and a machine-checked complexity audit for the 540-page, 160,666-line Lean 4 monograph \"Galactic quasi-polynomial quantum algorithms for integral and module lattices\". First, we give an accessible geometric account of how the five stages of the quantum reduction overcome classical lattice barriers — from multi-copy subgroup",
+      "title": "Impossibility of PKE from Quantum Random Oracles via a Strong Aaronson-Ambainis Simulation Theorem",
+      "link": "https://eprint.iacr.org/2026/3196",
+      "date": "Thu, 03 Dec 2026 18:18:21 +0000",
+      "description": "We prove that public-key encryption (PKE) with classical keys cannot exist in the quantum-accessible random oracle model (QROM), even with imperfect correctness, even if all algorithms make quantum queries and ciphertexts are quantum. Prior barriers to PKE in the QROM either only applied to restricted settings where certain honest parties make classical queries, or only applied to schemes with perfect correctness, leaving open the possibility of realizing PKE with (even negligible) correctness errors in the QROM. We rule out this possibility. To prove this impossibility, we establish a stronge",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
     {
-      "title": "So You Think PC Oracle Attacks Are Already Optimized? -- Reduced Queries and More Practical Template Attacks",
-      "link": "https://eprint.iacr.org/2026/3152",
-      "date": "Tue, 01 Dec 2026 14:02:27 +0000",
-      "description": "Plaintext-Checking Oracles represent one of the most prominent attack vectors in side-channel analysis of ML-KEM, the new NIST standard for post-quantum key exchanges. Recent work shows that highly noisy side channels may be used to instantiate Plaintext-Checking Oracles that allow for key recovery in relatively few traces. Although these improvements are substantial in the case where many key coefficients are targeted at once, noisy real-world settings often drastically restrict the information capacity of the side-channel oracle and, thereby, the number of positions. Moreover, previous simul",
+      "title": "Enriching Standardized Lattice Signatures, Generically",
+      "link": "https://eprint.iacr.org/2026/3195",
+      "date": "Thu, 03 Dec 2026 17:14:19 +0000",
+      "description": "Rich authentication primitives, such as ring signatures and anonymous credentials, offer more privacy and functionality than ordinary digital signatures. A very attractive property for such primitives is legacy compatibility: the ability to \"post-process\" ordinary signatures into rich ones, without knowing any secret keys. There has been exciting recent progress in using zero-knowledge proofs (ZKPs) to generically enrich pre-quantum signatures. However, this toolkit has been far from practical for the recent post-quantum lattice-based standards ML-DSA and Falcon. Our work significantly narrows",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
     {
-      "title": "Ideal Lattices, Ideal Class Groups and Parameter Choices for Ring-LWE",
-      "link": "https://eprint.iacr.org/2026/3149",
-      "date": "Tue, 01 Dec 2026 09:43:29 +0000",
-      "description": "The Ring Learning with Errors (RLWE) problem is widely believed to be computationally hard and underpins many modern lattice-based cryptographic constructions. Its hardness is supported by a quantum worst-case to average-case reduction from the approximate Shortest Vector Problem (SVP) on ideal lattices to average-case instances of RLWE, established by Lyubashevsky, Peikert, and Regev. In this work we study the influence of the algebraic structure of cyclotomic fields $K$ on the hardness of Ideal-SVP. We investigate how the ideal class group of cyclotomic fields influences the algorithms that ",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Security Analysis of Badger Under the Verifier-Selectable Assurance",
-      "link": "https://eprint.iacr.org/2026/3147",
-      "date": "Tue, 01 Dec 2026 08:44:11 +0000",
-      "description": "Message Authentication Codes (MACs) hold an important position in modern cryptography and information security. This paper focuses on Badger, a universal-hash-based MAC that is specified in the international standard ISO/IEC 9797-3:2011. As the first contribution, we propose two different key recovery attacks on Badger, which can recover the keys of the universal hash function in the final step of Badger using at most $2^{34}$ and $2^{35}$ queries, respectively. With these recovered keys, the adversary can arbitrarily forge tags for short messages. Secondly, we show a forgery attack on Badger ",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Post-AI Cryptography: Is Cryptographic Security Ready for AI-Driven Cryptanalysis?",
-      "link": "https://eprint.iacr.org/2026/3141",
-      "date": "Tue, 01 Dec 2026 06:03:01 +0000",
-      "description": "Advances in artificial intelligence affect both the cost of cryptanalytic attacks and the process of discovering them. In 2026, research with frontier language models led to the withdrawal of a lattice signature candidate from the NIST process, improved an attack on seven-round AES-128, and produced quasi-polynomial quantum algorithms for small-rank module lattices over power-of-two cyclotomic rings. None of them threatens a deployed standard, yet together they show that security parameters are calibrated against the best known attacks while the rate at which better attacks are found is no lon",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Improved Column Bounds for Solving ℓ∞-SIS",
-      "link": "https://eprint.iacr.org/2026/3139",
-      "date": "Tue, 01 Dec 2026 03:15:31 +0000",
-      "description": "We sharpen the column bounds for solving the Short Integer Solution (SIS) problem in deterministic polynomial time. For an arbitrary $n$-row matrix over a prime field $F_q$, we seek a nonzero integer relation $x$ with $\\|x\\|_\\infty\\le\\lfloor q/(2k)\\rfloor$, where $k$ is an integer satisfying $2\\le k\\le(q-1)/2$. When $k$ is a power of two, performing the inner halving in successive quotient spaces gives a leading coefficient $2^{1-k/2}$ times that of the fixed-dimension halving construction of Kothari, O'Donnell, and Wu. For general $k$, we replace the coordinates indexed by ordered label tuple",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Quantitative Challenge Transfer for Split Quantum Adversaries: Explicit Soundness for Coset-State Proofs of No Intrusion",
-      "link": "https://eprint.iacr.org/2026/3137",
-      "date": "Tue, 01 Dec 2026 01:49:29 +0000",
-      "description": "Proofs of no intrusion (PoNI), introduced by Goyal and Raizes, allow a classical client to audit a remote quantum server for unauthorised copying of a protected quantum object while preserving its usability. Their soundness guarantee is asymptotic, passing through a challenge-transfer step that lacks an explicit time-success relation. In this work we establish a quantitative time-success transfer theorem for split adversaries. By conditioning on a latent context, the simultaneous success probability of the unbounded intruder and the efficient prover is captured by a challenge-independent subno",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "On Some Computational Problems in Function Fields",
-      "link": "https://eprint.iacr.org/2026/3134",
-      "date": "Tue, 01 Dec 2026 00:20:47 +0000",
-      "description": "In 1941, Kurt Mahler initiated a study of an analogue of Minkowski's ``Geometry of Numbers\" in the case that the ground field is a field of formal Laurent series. The lattice points are those points whose coordinates are in a polynomial ring. The non-Archimedean nature of the distance function plays a crucial role. In this paper, we formulate several computational problems in these polynomial lattices. The coefficient-ring of these lattices is the polynomial ring with coefficients in a finite field. These computational problems include Shortest Vector Problem (SVP), Closest Vector Problem (CVP",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "The planted vector of the improved low-density lattice is almost never shortest above density $1/c_0'$: the converse of the Coster–Joux–LaMacchia–Odlyzko–Schnorr–Stern theorem",
-      "link": "https://eprint.iacr.org/2026/3117",
-      "date": "Sun, 29 Nov 2026 20:25:09 +0000",
-      "description": "Coster, Joux, LaMacchia, Odlyzko, Schnorr and Stern (1992) replace the last basis vector of the Lagarias–Odlyzko lattice by $(\\frac12,\\dots,\\frac12,Ns)$. The resulting lattice $L'(a,N,s)$ contains the planted vector $(e-\\frac12\\mathbf{1},0)$, of squared norm $n/4$ for every $e\\in\\{0,1\\}^n$, and their Theorem 3.1 shows that a lattice oracle \"almost always\" solves subset sum of density below $1/c_0'=0.9408\\ldots$, where $c_0'=\\inf_{s>0}\\bigl(\\log_2\\theta(s)+s/(4\\ln 2)\\bigr)=1.0628\\ldots$ and $\\theta(s)=\\sum_{k\\in\\mathbb{Z}}e^{-sk^2}$. We prove the converse for their lattice, in the \"almost no\" f",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "qt-KLPT^2: Shorter Isogeny Chains in Dimension Two from Qlapoti-type Norm Equations",
-      "link": "https://eprint.iacr.org/2026/3108",
-      "date": "Sun, 29 Nov 2026 07:51:34 +0000",
-      "description": "$\\mathsf{KLPT}^2$ (Castryck, Decru, Kutas, Laval, Petit, Ti) constructs polarised isogenies of $\\ell$-power degree between principally polarised superspecial abelian surfaces. In the module formulation of Page, Robert and Soumier it consists of three steps: each surface is split into a product $E_0 \\times E_i$ of elliptic curves, and the two products are connected by a one-dimensional $\\mathsf{KLPT}$ isogeny (the middle step). The output has reduced degree $O(p^{31/2})$, which Laval recently improved to $\\tilde O(p^{14})$. We show that all three steps reduce to norm equations of the kind that ",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Generic Post-Quantum Anamorphic Signatures: Private, Broadcast, and Threshold Channels from Multi-Round Proofs",
-      "link": "https://eprint.iacr.org/2026/3103",
-      "date": "Sat, 28 Nov 2026 16:54:46 +0000",
-      "description": "An anamorphic signature scheme lets a signer embed a secret payload inside a signature on an ordinary message, so that a receiver holding a double key recovers the hidden data while a central authority (henceforth the dictator) holding the signing key cannot detect it. No existing construction is at once generic and able to carry the anamorphic message in a single signature: those that embed in one signature are tailored to a specific scheme, while the generic one spreads the message over several. We give a generic private anamorphic signature from $(2k + 1)$-message public-coin proof systems ",
+      "title": "Fixed-Point Antrag Signatures and Their Application to Compact Identity-Based Signatures",
+      "link": "https://eprint.iacr.org/2026/3112",
+      "date": "Sun, 29 Nov 2026 14:10:04 +0000",
+      "description": "We give concrete security bounds and a complete fixed-point implementation of Antrag [ENS+23], a compact NTRU signature scheme with annular trapdoors. The implementation covers key generation, key preparation, and randomized ordinary and message-recovery signing at degrees 512, 768, and 1024. We prove unforgeability in the classical random-oracle model under a multi-target short-preimage assumption for the accepted-key distribution. Certified transfers to the finite implementations account for preparation errors, finite sampling, observable retries, and failures at $2^{64}$ signing queries. We",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
@@ -182,26 +190,10 @@
       "category": "Standards & research"
     },
     {
-      "title": "Faster and Smaller Anonymous Credentials from Standardized Signatures",
-      "link": "https://eprint.iacr.org/2026/2615",
-      "date": "Fri, 23 Oct 2026 13:11:34 +0000",
-      "description": "We present GordieHowe, a system comprising a language, a certifying compiler, and a zero-knowledge proof protocol. GordieHowe is especially suitable for building anonymous credentials on top of standardized signature schemes like ECDSA, RSA, and ML-DSA. GordieHowe is the first system to achieve the following three properties simultaneously: provable security against quantum attackers, efficiency for statements spanning multiple fields—including proving and verifying in parallel—and automatic batching of structured computations. GordieHowe is high-assurance by design. The language is designed t",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
       "title": "Defeating Time-Average Selfish Mining Across Epoch Boundaries in Nakamoto Consensus",
       "link": "https://eprint.iacr.org/2026/2275",
       "date": "Wed, 30 Sep 2026 07:09:28 +0000",
       "description": "Selfish mining profits in Nakamoto consensus because difficulty adjustment mechanisms (DAMs) misinterpret uncounted orphans as hash-rate contraction. Although orphan-aware DAMs record orphaned proof-of-work, strict same-epoch inclusion rules enable an \\emph{orphan exclusion attack} (OEA): an adversary can race private forks near epoch boundaries to permanently exclude honest tail orphans from retargeting, restoring substantial profits in short-epoch protocols. We propose the \\emph{pipelined buffer difficulty adjustment mechanism} (PB-DAM), which partitions each epoch of $L$ blocks into an acco",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Practical Group Signatures from Tag-Based NTRU Sampler",
-      "link": "https://eprint.iacr.org/2026/2077",
-      "date": "Fri, 18 Sep 2026 07:23:51 +0000",
-      "description": "The post-quantum migration for key agreements and signatures being well underway, the focus naturally shifts to other properties and primitives that still lack efficient solutions. One such area is that of privacy-enhanced primitives, with a growing number of post-quantum constructions. Among the most fundamental are group signatures, which represent an important milestone of anonymity and accountability towards more involved designs. However, despite recent progress, most compact lattice constructions are either computationally intensive or suffer large key materials, or both. In this paper, ",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
@@ -246,18 +238,18 @@
       "category": "Cryptographic research"
     },
     {
-      "title": "A Descent to Hades: Attacks on PKP and PEP over Extension Fields",
-      "link": "https://eprint.iacr.org/2026/1711",
-      "date": "Mon, 17 Aug 2026 06:57:22 +0000",
-      "description": "The Permutation Code Equivalence Problem (PEP) and Permuted Kernel Problem (PKP) are two notorious computational problems over linear codes used for building post-quantum digital signature schemes. Although traditionally analyzed over prime fields, recent proposals, such as the signature schemes PERK and SETH, have considered extension fields to improve efficiency and compactness. In this work, we analyze the hardness of solving PKP and PEP when instantiated over field extensions. For binary field extensions, by exploiting a reduction to a structured variant of the Regular Syndrome Decoding Pr",
+      "title": "Improved Polynomial-Memory Algorithms via Nested Collision Search: Applications to Small Max-Norm LWE and Subset-Sum",
+      "link": "https://eprint.iacr.org/2026/1720",
+      "date": "Tue, 18 Aug 2026 09:29:00 +0000",
+      "description": "The Learning With Errors (LWE) problem with small max-norm secrets and errors forms the foundation of several practical lattice-based cryptographic schemes, including NTRU-based constructions and the recently standardized CRYSTALS-Kyber and CRYSTALS-Dilithium. While recent combinatorial attacks have significantly improved the asymptotic complexity of solving small max-norm LWE, the fastest known methods require prohibitively large memory, often comparable to their runtime. To address this issue, Esser et al. (ASIACRYPT~2023) introduced the first substantially improved polynomial-memory algorit",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
     {
-      "title": "Ideal Pseudorandom Code, Revisited",
-      "link": "https://eprint.iacr.org/2026/1657",
-      "date": "Tue, 11 Aug 2026 12:03:06 +0000",
-      "description": "Pseudorandom error-correcting codes (PRCs), introduced by Christ and Gunn at CRYPTO’24, combine pseudorandomness with error correction, providing a natural abstraction for robust watermarking and steganography on generative AI models. Subsequent standalone notions, which are ideal security for secret-key PRCs and CCA-style security for public-key PRCs, are oracle-based and do not capture composable use with explicit parties, sessions, and corruption. We give a UC treatment of PRCs via corruption-aware ideal functionalities for both settings. Under non-adaptive corruption, the UC notions recove",
+      "title": "A Hybrid Post-Quantum Encryption Architecture with Self-Hosted Key Management for SME Cloud Data Protection",
+      "link": "https://eprint.iacr.org/2026/1689",
+      "date": "Fri, 14 Aug 2026 10:11:37 +0000",
+      "description": "Small and medium-sized enterprises (SMEs) keep long-lived data with public cloud providers under classical public-key protection, and few employ anyone able to migrate it before harvested ciphertext becomes readable. Quantum Cloud Guard (QCG) is a software-only architecture that separates key custody from data custody. Files are encrypted on the client with AES-256-GCM in authenticated 1 MiB chunks, under a data key derived with HKDF-SHA256 from an ML-KEM-1024 shared secret that a key service on the enterprise's own server produces. Every returned key record carries an ML-DSA-87 signature chec",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
@@ -294,18 +286,10 @@
       "category": "Cryptographic research"
     },
     {
-      "title": "Explicit cost analysis of Toom-4 multiplication for incomplete NTT in lattice-based cryptography",
-      "link": "https://eprint.iacr.org/2026/971",
-      "date": "Sat, 16 May 2026 07:18:46 +0000",
-      "description": "Polynomial multiplication is fundamental in lattice-based cryptography. While the Number Theoretic Transform (NTT) enables fast multiplication, it imposes constraints on the modulus of the coefficient field. Hafiz et al. (2025) addressed this limitation by analyzing the incomplete NTT, which combines a truncated NTT with conventional multiplication methods. In this work, we revisit Toom-4 multiplication in the context of incomplete NTT. Although Toom-4 is asymptotically faster than Karatsuba, its precise cost has not been expressed in a form compatible with the incomplete NTT framework. We pre",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Improved Quantum Attacks on Iterated Even-Mansour Ciphers with Classical Queries",
-      "link": "https://eprint.iacr.org/2026/930",
-      "date": "Mon, 11 May 2026 16:11:42 +0000",
-      "description": "The Even-Mansour cipher is a construction of a keyed pseudorandom permutation from a random unkeyed permutation. Its generalization to multiple rounds, known as iterated Even-Mansour or key-alternating cipher, is an important abstraction in block cipher design. Yet, while the security of single-round Even-Mansour is tight in the quantum setting (with attacks matching security proofs), much less is known on multi-round versions. In this paper we study the quantum security of iterated Even-Mansour ciphers with two keys (the key schedule alternates between two independent keys), which model concr",
+      "title": "Lattice Group Signatures, Revisited",
+      "link": "https://eprint.iacr.org/2026/847",
+      "date": "Thu, 30 Apr 2026 12:12:33 +0000",
+      "description": "Group signatures are one of the central privacy-preserving authentication mechanisms, offering an interesting trade-off between accountability and anonymity. Their versatility has led to many applications and even standardization at ISO/IEC. Unfortunately, they lack so far efficient quantum-safe constructions, despite several works implementing the seminal framework by Bellare, Micciancio and Warinschi (BMW) in the lattice setting. In this work, we propose an alternative lattice-based construction that departs from the BMW blueprint by trying to minimize the number of elements to conceal in ze",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
@@ -318,10 +302,10 @@
       "category": "Cryptographic research"
     },
     {
-      "title": "Rethinking r-PKP: a New Formulation for the Relaxed Permuted Kernel Problem",
-      "link": "https://eprint.iacr.org/2026/631",
-      "date": "Tue, 31 Mar 2026 14:48:22 +0000",
-      "description": "The Permuted Kernel Problem (PKP) asks, on input three matrices $\\mathbf H,\\mathbf X,\\mathbf Y$, to find a permutation matrix $\\mathbf P$ such that $\\mathbf H \\mathbf P \\mathbf X = \\mathbf Y$. It underlies several post-quantum signature schemes, most notably PERK, a former candidate in the second round of NIST's additional call for digital signatures. To achieve better performance and smaller signatures, the first version of PERK based its security on a relaxed assumption: given a PKP instance, $\\mathbf P$ only has to satisfy $(\\mathbf H \\mathbf P \\mathbf X)\\mathbf v = \\mathbf Y \\mathbf v$ for",
+      "title": "RoKoko: Lattice-based Succinct Arguments, a Committed Refinement",
+      "link": "https://eprint.iacr.org/2026/575",
+      "date": "Mon, 23 Mar 2026 07:53:09 +0000",
+      "description": "We present RoKoko, a new lattice-based succinct argument system that achieves a linear-time prover alongside polylogarithmic communication and verifier complexity. Asymptotically, our construction improves upon RoK and Roll (ASIACRYPT 2025), the first post-quantum SNARK with $\\tilde{O}(\\lambda)$ proof size, by a multiplicative factor of $\\Theta(\\log \\lambda)$. Practically, our system yields proofs of roughly $110$KB, while outperforming the state-of-the-art polynomial commitment scheme Greyhound (CRYPTO 2024) with a $140\\times$ faster verification time, $2.4\\times$ faster proving, and competit",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
@@ -334,18 +318,18 @@
       "category": "Cryptographic research"
     },
     {
-      "title": "Ultra short signatures with Dragon $HFE_{LL'}$",
-      "link": "https://eprint.iacr.org/2026/404",
-      "date": "Fri, 27 Feb 2026 09:50:30 +0000",
-      "description": "We study HFE-based multivariate signatures with an \\(LL'\\) perturbation. The resulting scheme \\(HFE_{LL'}\\) gives short signatures, and its Dragon variant \\(D\\text{-}HFE_{LL'}\\) gives ultra-short signatures by separating the hash length from the number of signature variables. We discuss the relation with \\(\\mathrm{HFE}^{\\widehat{+}}\\), the applicability of known attacks, and propose explicit parameter sets.",
+      "title": "New Quantum Circuits for ECDLP: Breaking Prime Elliptic Curve Cryptography",
+      "link": "https://eprint.iacr.org/2026/106",
+      "date": "Fri, 23 Jan 2026 04:43:20 +0000",
+      "description": "This paper presents new quantum point addition circuits for Shor's algorithm on elliptic curves, focusing on reducing circuit depth at the cost of more qubits. While recent works minimize the qubit count or the product of the qubit and Toffoli counts, we target a low Toffoli depth, which can largely determine the runtime of Shor's algorithm. Our implementation includes in-place and out-of-place point additions in affine and projective coordinates, respectively. We estimate the logical resources for Shor's algorithm on the NIST P-curves and Ed25519. Compared with Schrottenloher and Luo et al., ",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
     {
-      "title": "Quantum Authentication: Security against Authentication and Verification Queries",
-      "link": "https://eprint.iacr.org/2025/2233",
-      "date": "Thu, 11 Dec 2025 17:01:11 +0000",
-      "description": "Quantum authentication is a procedure that sends a quantum message to a receiver without being imperceptibly changed in the channel. How to formalize a proper authentication model is a highly non-trivial task. Existing models have various flaws: they either do not capture serious concerns or are over restricted. Most importantly, none of them have addressed the threat from the verification queries. We show that there is a quantum authentication scheme that is secure when no verification query is allowed while it is completely insecure when verification queries are additionally permitted. The t",
+      "title": "Tag-Friendly Lattice Sampler and Applications",
+      "link": "https://eprint.iacr.org/2026/083",
+      "date": "Mon, 19 Jan 2026 10:23:12 +0000",
+      "description": "The NIST lattice-based cryptographic standards are set to be widely adopted, offering solutions to the most common cryptographic needs, namely key establishment and authentication (signature). This shifted the attention to more advanced primitives such as threshold cryptography as well as privacy-enhanced technologies, where the transition is expected to be more complex. This is particularly true in the context of post-quantum anonymous authentication where the existing mechanisms may not match the performance requirements of industrial applications. An important avenue for improvement of said",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
@@ -382,10 +366,18 @@
       "category": "Ethereum"
     },
     {
-      "title": "SPECK: Signatures from Permutation Equivalence of Codes and Kernels",
-      "link": "https://eprint.iacr.org/2025/923",
-      "date": "Thu, 22 May 2025 05:51:28 +0000",
-      "description": "The ongoing search for secure post-quantum cryptographic primitives has led to the development of numerous novel digital signature schemes. In this paper we introduce $\\mathsf{SPECK}$, a new signature protocol based on the similarities between the Permuted Kernel Problem ($\\mathsf{PKP}$) and the Permutation Code Equivalence Problem ($\\mathsf{PEP}$). At its core, $\\mathsf{SPECK}$ is built on the permutation version of LESS, but introduces a key modification to the commitment step. Indeed, instead of committing to an entire permuted code, the prover commits to a random relaxed $\\mathsf{PKP}$ (th",
+      "title": "A proof of P≠NP (New symmetric encryption algorithm against any linear attacks and differential attacks)",
+      "link": "https://eprint.iacr.org/2025/445",
+      "date": "Sat, 08 Mar 2025 18:06:39 +0000",
+      "description": "P vs NP problem is the most important unresolved problem in the field of computational complexity. Its impact has penetrated into all aspects of algorithm design, especially in the field of cryptography. The security of cryptographic algorithms based on short keys depends on whether P is equal to NP. In fact, the security requirements for cryptographic keys are much stricter than those for P$\\neq$NP, the security of the key must ensure not only a sufficiently high computational complexity to crack it, but also consider the security of each bit of the key, while fully avoiding the effectiveness",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "The Algebraic One-More MISIS Problem and Applications to Threshold Signatures",
+      "link": "https://eprint.iacr.org/2025/436",
+      "date": "Thu, 06 Mar 2025 19:14:21 +0000",
+      "description": "This paper introduces a new one-more computational problem for lattice-based cryptography, which we refer to as the Algebraic One-More MISIS problem, or AOM-MISIS for short. It is a modification of the AOM-MLWE problem recently introduced by Espitau et al. (CRYPTO '24) to prove security of new two-round threshold signatures. Our first main result establishes that the hardness of AOM-MISIS is implied by the hardness of MSIS and MLWE (with suitable parameters), both of which are standard assumptions for efficient lattice-based cryptography. We prove this result via a new generalization of a tech",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
@@ -396,6 +388,14 @@
       "description": "After scoping the Pectra fork, a successful interop event and four devnets, we're now launching the first short-lived Pectra testnet: Mekong! The Mekong testnet includes all the EIPs proposed for the upcoming Pectra fork on Ethereum. These changes include UX changes via EIP-7702, Staking changes via [EIP-72...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
+    },
+    {
+      "title": "LeOPaRd: Towards Practical Post-Quantum Oblivious PRFs via 2HashDH Paradigm",
+      "link": "https://eprint.iacr.org/2024/1615",
+      "date": "Thu, 10 Oct 2024 08:12:56 +0000",
+      "description": "In this work, we introduce a more efficient post-quantum oblivious PRF (OPRF) design, called LeOPaRd. Our proposal is round-optimal and supports verifiability and partial obliviousness, all of which are important for practical applications. The main technical novelty of our work is a new method for computing samples of MLWE (Module Learning With Errors) in a two-party setting. To do this, we introduce a new family of (interactive) lattice problems, called MLWE-PRF with re-use (MLWE-PRF-RU). Here, the adversary is given a mix of MLWE and PRF samples where each PRF error is dependent on an adver",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
     },
     {
       "title": "Ropsten, Rinkeby & Kiln Deprecation Announcement",
@@ -428,14 +428,6 @@
       "description": "The idea behind the Vyper Project was to develop something that was designed at the language level to naturally exhibit a high degree of safety. The project was originally authored by Vitalik as a proof-of-concept replacement for Serpent, its predecessor, but shortly after its creation Vyper found itself without a...",
       "source": "Ethereum Blog",
       "category": "Ethereum"
-    },
-    {
-      "title": "An LLL Algorithm for Module Lattices",
-      "link": "https://eprint.iacr.org/2019/1035",
-      "date": "Mon, 16 Sep 2019 09:41:51 +0000",
-      "description": "The LLL algorithm takes as input a basis of a Euclidean lattice, and, within a polynomial number of operations, it outputs another basis of the same lattice but consisting of rather short vectors. We provide a generalization to R-modules contained in K^n for arbitrary number fields K and dimension n, with R denoting the ring of integers of K. Concretely, we introduce an algorithm that efficiently finds short vectors in rank-n modules when given access to an oracle that finds short vectors in rank-2 modules, and an algorithm that efficiently finds short vectors in rank-2 modules given access to",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
     },
     {
       "title": "On Bitcoin Maximalism, and Currency and Platform Network Effects",
