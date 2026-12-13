@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T22:59:49.890Z",
+  "generatedAt": "2026-12-13T23:00:11.716Z",
   "updateFrequency": "daily",
   "sources": [
     {
@@ -10,7 +10,7 @@
     {
       "source": "IACR Cryptology ePrint",
       "ok": true,
-      "matched": 24
+      "matched": 0
     },
     {
       "source": "Bitcoin Optech",
@@ -29,118 +29,6 @@
     }
   ],
   "items": [
-    {
-      "title": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
-      "link": "https://eprint.iacr.org/2026/3348",
-      "date": "Sun, 13 Dec 2026 12:54:18 +0000",
-      "description": "We study $\\ell_\\infty$ short integer solution (SIS) problem $\\mathrm{SIS}^\\infty_{n,m,q,\\beta}$. Recently, there has been a sequence of progress on efficient SIS$^\\infty$ algorithms in quantum (Chen-Liu-Zhandry EUROCRYPT '22) and classical (Kothari-O'Donnell-Wu STOC '26) settings. Their algorithms require $m = O_q(n^{q/2\\beta})$ column vectors. We present efficient classical deterministic algorithms for SIS$^\\infty$ and its variants, which require fewer columns. - For the worst-case SIS$^\\infty$ problem and a prime modulus, our algorithm requires $m = 1+n(n\\log q)^{\\lceil\\log(q/2\\beta)\\rceil}$",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Related-Key Boomerang Attacks on Full HIGHT",
-      "link": "https://eprint.iacr.org/2026/3341",
-      "date": "Sun, 13 Dec 2026 03:27:49 +0000",
-      "description": "HIGHT is a lightweight block cipher standardized in ISO/IEC 18033-3 and TTAS.KO-12.0040/R1 and deployed in KCMVP-validated modules. It has a 64-bit block and a 128-bit key. The best previous full-round attack, the four-related-key rectangle of Koo, Hong, and Kwon at ICISC 2010, requires $2^{123}$ encryptions on a class of $2^{126}$ keys. We construct 29-round related-key boomerang distinguishers from a periodicity in HIGHT's additive key schedule. Three master-key bytes sustain a short pulse of state difference that disappears every four rounds. The two legs constrain disjoint triples of key b",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "A Simple Fallback for Public-Key Cryptography",
-      "link": "https://eprint.iacr.org/2026/3336",
-      "date": "Sat, 12 Dec 2026 18:07:49 +0000",
-      "description": "Public-key cryptography enables two strangers to have a private conversation in full public view, without having agreed on a secret beforehand. It secures nearly every data connection made today. But its security rests on the computational intractability of a small set of structured mathematical problems. However, recent advances in AI-assisted cryptanalysis, together with progress towards scalable quantum computers, have shaken confidence in these assumptions and led some to question whether public-key cryptography can survive at all. In this note, we consider a world without public-key crypt",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "DECaMeL: Divisible E-Cash from Module Lattices",
-      "link": "https://eprint.iacr.org/2026/3329",
-      "date": "Sat, 12 Dec 2026 09:50:38 +0000",
-      "description": "E-cash reproduces physical cash in the digital world, allowing users to withdraw digital money and pay with it anonymously. Practical e-cash schemes extend it with offline merchant support, divisible wallets from which one payment spends several units, and compact wallet representations. We present DECaMeL (Divisible E-Cash from Module Lattices), the first post-quantum divisible e-cash scheme. At its core is a new pseudorandom function, the CRoCoDiLe PRF. To our knowledge, CRoCoDiLe is the first lattice-based delegatable constrained PRF to achieve both collision resistance and strong key pseud",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Flipping CRYSTALS: Generic Key Recovery via Rowhammer in Kyber and Dilithium",
-      "link": "https://eprint.iacr.org/2026/3328",
-      "date": "Sat, 12 Dec 2026 09:10:02 +0000",
-      "description": "The CRYSTALS suite, standardized by NIST as FIPS 203 and FIPS 204, comprises the Kyber key encapsulation mechanism and the Dilithium digital signature algorithm. Both schemes share closely related polynomial sampling procedures. In this paper, we present the first unified Rowhammer fault injection attack targeting this shared sampling logic in standard implementations. We demonstrate that a single-bit flip enables full secret key recovery for both schemes, revealing a previously unexplored vulnerability in this fundamental building block. Specifically, for Kyber, a single fault injected during",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "From Floating-Point to Full-Integer Arithmetic in SOLMAE-512: Implementation and Experimental Evaluation",
-      "link": "https://eprint.iacr.org/2026/3323",
-      "date": "Sat, 12 Dec 2026 00:35:18 +0000",
-      "description": "SOLMAE is an NTRU lattice-based post-quantum digital signature scheme that relies on floating-point arithmetic for FFT operations and Gaussian sampling. This paper investigates three Python implementations of SOLMAE-512: the original floating-point (FP) implementation, a strict Type-2 fixed-point implementation (v4), and its optimized full-integer successor (v5). Both v4 and v5 eliminate floating-point operations from the numerical signing path. All 74,096 differential arithmetic comparisons between v4 and v5 passed, and all three implementations generated valid signatures in 1,000 trials with",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Hybrid Post-Quantum Key Establishment: From Robust Combiners to End-to-End Security",
-      "link": "https://eprint.iacr.org/2026/3320",
-      "date": "Fri, 11 Dec 2026 18:08:23 +0000",
-      "description": "The transition to post-quantum cryptography has shifted from the selection of isolated primitives to their composition in interoperable communication protocols. Hybrid key establishment, in which traditional and post-quantum contributions protect a shared session secret, offers an attractive hedge against both future quantum cryptanalysis and unexpected weaknesses in new algorithms. Yet the security of an ingredient key encapsulation mechanism (KEM) does not automatically imply the security of a hybrid KEM, and neither result alone establishes authenticated, forward-secure communication. This ",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Hardness of Approximating the Shortest Vector in Cyclotomic Modules",
-      "link": "https://eprint.iacr.org/2026/3308",
-      "date": "Fri, 11 Dec 2026 07:38:27 +0000",
-      "description": "We prove that Euclidean $\\mathsf{GapSVP}$ is deterministically $\\mathsf{NP}$-hard on free modules of any fixed rank $r\\ge 2$ over the prime-conductor cyclotomic rings $\\mathbb{Z}[\\zeta_q]$ within length factor $1+c/\\log^2 n$, where $n=q-1$ is the degree of the ring and $c>0$ is absolute. This gives the first hardness of approximation for Euclidean Module-$\\mathsf{GapSVP}$ over a fixed standard cyclotomic ring family. Previously, only exact hardness was known. The same reduction yields the corresponding approximation hardness for $\\mathsf{GapCVP}$ on principal ideals of $\\mathbb{Z}[\\zeta_q]$. O",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Localizing Post-Quantum TLS Authentication Overhead in TLS 1.3: An Empirical Study for Migration Readiness",
-      "link": "https://eprint.iacr.org/2026/3300",
-      "date": "Thu, 10 Dec 2026 23:36:37 +0000",
-      "description": "Over the past few years, post-quantum cryptography has moved from a research agenda into a standardization reality, and the discussion has shifted from whether migration is necessary to how deployed systems will absorb it. Because the replacement signatures are larger by orders of magnitude, migrating TLS authentication is widely assumed to be expensive. But where does that expense actually fall, on cryptographic computation, on baseline network latency, or on carrying the enlarged material across a constrained link? To answer this, this paper presents a measurement study spanning seven signat",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "T-LeOPaRd: Efficient Threshold Oblivious PRFs from Lattices",
-      "link": "https://eprint.iacr.org/2026/3292",
-      "date": "Thu, 10 Dec 2026 01:09:39 +0000",
-      "description": "In this work, we introduce a threshold oblivious PRF (OPRF) scheme, called T-LeOPaRd, based on (post-quantum) lattice assumptions. Our design achieves a number of attractive features: (i) round-optimal (i.e., 2 moves), (ii) support for partial obliviousness and verifiability, and (iii) follows the versatile 2HashDH OPRF paradigm. T-LeOPaRd builds on LeOPaRd (CRYPTO’26) to extend it into the threshold setting while solving a number of technical challenges along the way. For this extension, we present (i) an extended game-based security model fitting the threshold OPRF setting, (ii) rigorous sec",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Lattice-based Accumulation Scheme from Akita Polynomial Commitment Scheme",
-      "link": "https://eprint.iacr.org/2026/3289",
-      "date": "Wed, 09 Dec 2026 19:21:17 +0000",
-      "description": "A proof of computation is a certificate that lets a verifier check a program's result without running the program again. In recursive proof composition, a prover can certify two or more results together by showing that the verifier accepted each certificate, so the verifier's own work becomes part of the computation being proved. We introduce setup deferral to reduce repeated work on the public setup, the data fixed in advance that the verifier reuses when checking different proofs. We develop our method for Akita, a lattice-based polynomial commitment scheme that lets a prover fix a polynomia",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Olive: A Hash-Based Successor Chain for Bitcoin Holders",
-      "link": "https://eprint.iacr.org/2026/3287",
-      "date": "Wed, 09 Dec 2026 18:37:24 +0000",
-      "description": "Bitcoin’s signatures rest on the discrete logarithm problem on secp256k1, which Shor’s algorithm solves; resource estimates published in 2026 put the attack at fewer than half a million physical qubits and minutes of run time. The post-quantum signature most systems are adopting, ML-DSA, rests on structured lattices, and in 2026 AI systems contributed cryptanalytic results on lattice schemes, among them an asymptotic quantum algorithm for module lattices. None of these results breaks ML-DSA, but they bear on the question a store of value has to answer: on which assumption should coins rest for",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Where the Cycles Go: SLH-DSA Verification on the ESP32-C3 and the Cost of the Hash Driver",
-      "link": "https://eprint.iacr.org/2026/3265",
-      "date": "Tue, 08 Dec 2026 22:44:29 +0000",
-      "description": "Hardware SHA-256 engines are common on microcontrollers, and the SHA2 instantiation of SLH-DSA (FIPS 205) is built from SHA-256, so one would expect them to make signature verification fast. A recent study on the ESP32-C6 found a speed-up of only 1.16x for SLH-DSA-SHA2-128s. We measure SLH-DSA verification on the ESP32-C3 (RV32IMC, 160 MHz) and propose an explanation: verification is thousands of one-block hashes, and the cost of a call to the vendor hash driver (about 3000 cycles through mbedTLS) dwarfs the cost of the compression in hardware (at most about 150 cycles). Holding the peripheral",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Breaking LBSP, a Lattice-Based Batch-Verifiable Signature Scheme for VANETs",
-      "link": "https://eprint.iacr.org/2026/3257",
-      "date": "Tue, 08 Dec 2026 09:08:08 +0000",
-      "description": "LBSP is a lattice-based certificateless signature scheme proposed for vehicular networks. It supports individual signature verification, randomized batch verification, and localization of invalid signatures using a quadtree. We show that LBSP admits a deterministic universal forgery without knowledge of any signing secret, signing queries, or public-key replacement. The verifier checks the norm of only one signature component, while neither component appears in the challenge computation. Consequently, the verification equation can be satisfied using public information alone. We also show that ",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
     {
       "title": "PQAI #2: Cryptographic War Mode",
       "link": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
@@ -164,22 +52,6 @@
       "description": "This week’s newsletter relays a joint statement from nine developers prioritizing post-quantum signatures for Bitcoin, describes a STARK proof of the UTXO set, summarizes a census of outputs whose keys or scripts are already onchain, and examines an attack that links addresses to nodes through wallet rebroadcast. Also included are our regular sections summarizing proposals and discussion about changing Bitcoin’s consensus rules, announcing new releases and release candidates, and describing notable changes to popular Bitcoin infrastructure software.",
       "source": "Bitcoin Optech",
       "category": "Bitcoin"
-    },
-    {
-      "title": "Exact Post-Quantum Security Analysis of Ascon Authenticated Encryption under Nonce Misuse",
-      "link": "https://eprint.iacr.org/2026/3076",
-      "date": "Fri, 27 Nov 2026 05:44:13 +0000",
-      "description": "Ascon AEAD is a lightweight authenticated encryption algorithm recently standardized by NIST as SP 800-232, and is expected to be deployed in a wide range of resource-constrained applications. In this paper, we study its post-quantum security under nonce reuse in the quantum random permutation model. We assume that the adversary makes classical queries to the keyed construction and quantum queries to the public permutation and its inverse. We prove the security up to $\\min\\{2^{\\kappa/2},2^{c/3}\\}$ quantum and classical query complexities for nonce-misuse resilience confidentiality and authenti",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Quorus 2.0: Practical and Scalable Threshold Signature Scheme for NIST-Standardized ML-DSA",
-      "link": "https://eprint.iacr.org/2026/3044",
-      "date": "Wed, 25 Nov 2026 11:02:41 +0000",
-      "description": "ML-DSA is a widely adopted post-quantum signature algorithm, standardized by NIST as FIPS 204. A threshold signature scheme for ML-DSA lets a group of signers, none of whom holds the key, produce signatures that verify under the unmodified, standardized verification. Existing approaches are limited in different ways: they are bound to at most 6 parties, require threshold fully homomorphic encryption, or scale to many parties but spend tens of online rounds and a heavy preprocessing phase involving mixed arithmetic--Boolean computation. Moreover, to avoid evaluating a cryptographic hash functio",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
     },
     {
       "title": "PQAI #1: One hash to rule them all — Keccak-256 for Ethereum's post-quantum, post-AI era",
@@ -222,22 +94,6 @@
       "category": "Standards & research"
     },
     {
-      "title": "Improved Multi-Party Distributed Point Functions from Oblivious Tensor Evaluation",
-      "link": "https://eprint.iacr.org/2026/1942",
-      "date": "Wed, 09 Sep 2026 04:54:15 +0000",
-      "description": "A multi-party distributed point function (DPF) compresses a point function instance $f_{\\alpha,\\beta}$, i.e., $f$ evaluates to $\\beta$ at $\\alpha$ and to $0$ otherwise, into short keys that are distributed to $N$ parties. Each key allows a party to locally derive an additive share of the point function evaluation. DPFs have become a widespread building block for cryptographic protocols and sometimes rely on a distributed setup. In this work, we present an $N$-party, full-threshold DPF for full-domain evaluation making black-box use of oblivious tensor evaluation. Let $L$ denote the domain size",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "A RAM-Efficient Implementation of Falcon",
-      "link": "https://eprint.iacr.org/2026/1915",
-      "date": "Mon, 07 Sep 2026 18:57:43 +0000",
-      "description": "We present a RAM-efficient implementation of Falcon: RAM usage has shrunk to about 11 kB, down from about 31 kB in the previous implementation of Falcon-512. This code is furthermore faster on Arm Cortex M4, with average signature generation cost down to 13.45 million cycles. Optimization techniques include a novel variant of the FFT, replacement of some floating-point operations with modular integer computations, delayed addition of input within the Fast Fourier sampling process, and an alternate signature reassembly process. More than half of the floating-point operations have been removed. ",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
       "title": "EF Protocol: The Hegotá EIP Opinion Post and Tier List",
       "link": "https://blog.ethereum.org/en/2026/09/07/protocol-hegota-eips",
       "date": "Mon, 07 Sep 2026 00:00:00 GMT",
@@ -254,22 +110,6 @@
       "category": "Standards & research"
     },
     {
-      "title": "Ideal Pseudorandom Code, Revisited",
-      "link": "https://eprint.iacr.org/2026/1657",
-      "date": "Tue, 11 Aug 2026 12:03:06 +0000",
-      "description": "Pseudorandom error-correcting codes (PRCs), introduced by Christ and Gunn at CRYPTO’24, combine pseudorandomness with error correction, providing a natural abstraction for robust watermarking and steganography on generative AI models. Subsequent standalone notions, which are ideal security for secret-key PRCs and CCA-style security for public-key PRCs, are oracle-based and do not capture composable use with explicit parties, sessions, and corruption. We give a UC treatment of PRCs via corruption-aware ideal functionalities for both settings. Under non-adaptive corruption, the UC notions recove",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Code Generation of Faster Formally Verified NTT with Plantard Reduction",
-      "link": "https://eprint.iacr.org/2026/1624",
-      "date": "Thu, 06 Aug 2026 05:37:52 +0000",
-      "description": "We present a formally verified implementation of the ML-KEM Number-Theoretic Transform (NTT) based on Plantard arithmetic, produced via a code generator that targets ML-KEM, ML-DSA, and FN-DSA from a single parameter triple. The generator embeds a static bound analyzer that places modular reductions at code-generation time without runtime branching, eliminating per-scheme manual tuning while preserving constant-time guarantees. Each generation produces structurally identical implementations in two backends: portable C, and Jasmin for formal verification. To establish end-to-end correctness, we",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
       "title": "‘Spooky’ Particles Transit DC Suburbs, a Step Toward a Quantum Network",
       "link": "https://www.nist.gov/news-events/news/2026/08/spooky-particles-transit-dc-suburbs-step-toward-quantum-network",
       "date": "Wed, 05 Aug 2026 12:00:00 +0000",
@@ -284,38 +124,6 @@
       "description": "NIST has announced an agreement with SRI International to establish the Quantum Manufacturing Engineering Center (QMEC).",
       "source": "NIST",
       "category": "Standards & research"
-    },
-    {
-      "title": "ProtogaLattice: Lattice-based Algebraic Folding",
-      "link": "https://eprint.iacr.org/2026/1317",
-      "date": "Thu, 25 Jun 2026 14:59:16 +0000",
-      "description": "Folding schemes are gaining traction recently as they are suited to prove streaming computations with low memory footprint. In particular, there has been a growing interest in post-quantum folding schemes for more expressive relations, and with improved proof sizes. While the landscape is vast, every lattice-based construction, such as Latticefold+, (Super)Neo, and Cyclo, heavily rely on the sumcheck protocol. Sumcheck gives efficient proving times, but the verifier circuits become very large, partially because of the many random oracle invocations required. When folding sequential computation",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "A Dual-Enhanced Two-Stage Algebraic Algorithm for LWE: New Polynomial Construction and Resultant-Based Solving",
-      "link": "https://eprint.iacr.org/2026/688",
-      "date": "Wed, 08 Apr 2026 07:27:14 +0000",
-      "description": "The Learning with Errors (LWE) problem underpins numerous post-quantum cryptographic schemes, including the NIST-selected CRYSTALS-KYBER and CRYSTALS-DILITHIUM. Traditional algebraic attacks on LWE typically construct an Arora-Ge polynomial system and solve it using Gr\\\"obner bases. However, these approaches are far from satisfactory when only a limited number of samples is available. We observe that dual lattice reduction, a key technique underlying modern dual attacks, can substantially reduce the number of variables, which is particularly advantageous for algebraic solving. This observation",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "A tight security analysis of the FIPS-205 standard (SLH-DSA)",
-      "link": "https://eprint.iacr.org/2026/632",
-      "date": "Wed, 01 Apr 2026 02:02:09 +0000",
-      "description": "The SPHINCS+ framework, recently standardized by NIST as SLH-DSA (FIPS 205), is a leading stateless hash-based signature scheme for the post-quantum era. Concrete-security evaluation of SPHINCS+ faces a trade-off: tight bounds require a conjectural multi-target decisional second-preimage resistance (SM-DSPR), while fully proven bounds incur substantial looseness. In this paper, we refine the concrete security analysis of SPHINCS+ by eliminating this heuristic reliance. In our approach, we analyze the SM-openPRE and SM-PRE properties instead of relying on SM-DSPR. By utilizing a precise probabi",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Ultra short signatures with Dragon $HFE_{LL'}$",
-      "link": "https://eprint.iacr.org/2026/404",
-      "date": "Fri, 27 Feb 2026 09:50:30 +0000",
-      "description": "We study HFE-based multivariate signatures with an \\(LL'\\) perturbation. The resulting scheme \\(HFE_{LL'}\\) gives short signatures, and its Dragon variant \\(D\\text{-}HFE_{LL'}\\) gives ultra-short signatures by separating the hash length from the number of signature variables. We discuss the relation with \\(\\mathrm{HFE}^{\\widehat{+}}\\), the applicability of known attacks, and propose explicit parameter sets.",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
     },
     {
       "title": "Holešky Testnet Shutdown Announcement",
