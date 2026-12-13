@@ -90,9 +90,9 @@
 </style>
 
 <script>
-const API='https://api.hyperliquid.xyz/info';let interval='4h',coin='BTC',chartType='candles',priceScaleMode='normal';let chart,mainSeries,emaSeries=[],rsiChart,macdChart;
+const API='/api/hyperliquid';let interval='4h',coin='BTC',chartType='candles',priceScaleMode='normal';let chart,mainSeries,emaSeries=[],rsiChart,macdChart;
 const fmt=(n,d=2)=>Number(n).toLocaleString('pt-PT',{maximumFractionDigits:d});
-async function post(body){let r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+async function post(body){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{let r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller.signal,cache:'no-store'});let payload=await r.json().catch(()=>({error:'Resposta inválida do servidor'}));if(!r.ok)throw Error(payload.detail||payload.error||('HTTP '+r.status));return payload;}catch(e){if(e.name==='AbortError')throw Error('Tempo esgotado ao consultar a Hyperliquid (15 s)');throw e;}finally{clearTimeout(timer)}}
 function makeChart(id,height){return LightweightCharts.createChart(document.getElementById(id),{height,layout:{background:{color:'#0c1927'},textColor:'#91a4b8',attributionLogo:false},grid:{vertLines:{color:'#17283a'},horzLines:{color:'#17283a'}},rightPriceScale:{borderColor:'#203246'},timeScale:{borderColor:'#203246',timeVisible:true},crosshair:{mode:1}})}
 function ema(vals,p){let k=2/(p+1),out=[];vals.forEach((v,i)=>out.push(i===0?v:v*k+out[i-1]*(1-k)));return out}
 function rsi(vals,p=14){let out=vals.map(()=>null),g=0,l=0;for(let i=1;i<vals.length;i++){let diff=vals[i]-vals[i-1];g=(g*(p-1)+Math.max(diff,0))/p;l=(l*(p-1)+Math.max(-diff,0))/p;if(i>=p)out[i]=l===0?100:100-100/(1+g/l)}return out}
@@ -100,6 +100,7 @@ function buildMainSeries(){if(mainSeries)chart.removeSeries(mainSeries);const co
 let historyCache=new Map();
 async function fetchCandleRange(startTime,endTime){return post({type:'candleSnapshot',req:{coin,interval,startTime,endTime}})}
 async function load(){try{
+ const connection=document.getElementById('connection');connection.textContent='A pedir velas à Hyperliquid…';connection.style.color='var(--muted)';
  let now=Date.now(),dur={'15m':15*60e3,'1h':3600e3,'4h':4*3600e3,'1d':86400e3,'1w':7*86400e3,'1M':30*86400e3}[interval];
  if(!dur)throw Error('Intervalo não suportado: '+interval);
  const key=coin+'|'+interval;
