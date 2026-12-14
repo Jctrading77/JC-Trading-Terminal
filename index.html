@@ -49,6 +49,65 @@
 })();
 </script>
 <style>@media(max-width:760px){#vixPanel>div:nth-child(2){grid-template-columns:1fr!important}#vixPanel iframe{height:260px!important}}</style>
+<section class="panel" id="usSentimentPanel" style="margin-bottom:14px">
+ <div class="toolbar"><strong>SENTIMENTO · AÇÕES AMERICANAS</strong><span class="pill" id="usSentimentState" style="margin-left:auto">A consultar mercado…</span></div>
+ <div class="us-sentiment-wrap">
+  <div class="us-sentiment-score"><small>REGIME DE MERCADO</small><b id="usSentimentLabel">—</b><strong id="usSentimentScore">—</strong><div class="us-sentiment-meter"><i id="usSentimentMeter"></i></div><span class="muted" id="usSentimentBreadth">A aguardar dados dos índices</span></div>
+  <div class="us-index-grid">
+   <article class="us-index-card"><small>S&amp;P 500</small><b id="usSpPrice">—</b><strong id="usSpChange">—</strong><span id="usSpFive" class="muted">5D: —</span></article>
+   <article class="us-index-card"><small>NASDAQ COMPOSITE</small><b id="usNqPrice">—</b><strong id="usNqChange">—</strong><span id="usNqFive" class="muted">5D: —</span></article>
+   <article class="us-index-card"><small>RUSSELL 2000</small><b id="usRuPrice">—</b><strong id="usRuChange">—</strong><span id="usRuFive" class="muted">5D: —</span></article>
+  </div>
+ </div>
+ <div class="foot">Fonte: Yahoo Finance · Atualização automática a cada 3 minutos. Risk-On/Risk-Off é uma leitura heurística baseada na variação diária dos três índices e do VIX; não é uma medida oficial nem a amplitude completa de todas as ações. <span id="usSentimentUpdated"></span></div>
+</section>
+<style>
+.us-sentiment-wrap{display:grid;grid-template-columns:minmax(190px,.75fr) minmax(0,2fr);gap:12px;padding:12px}
+.us-sentiment-score,.us-index-card{background:#091522;border:1px solid var(--line);border-radius:9px;padding:13px;min-width:0}
+.us-sentiment-score small,.us-index-card small{display:block;color:var(--muted);font-size:10px;letter-spacing:.7px}
+.us-sentiment-score>b{display:block;font-size:19px;margin:8px 0 2px}
+.us-sentiment-score>strong{font-size:28px}
+.us-sentiment-meter{height:7px;background:#1a2b3d;border-radius:10px;overflow:hidden;margin:9px 0}
+.us-sentiment-meter i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+.us-index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.us-index-card>b{display:block;font-size:19px;margin:9px 0 5px;overflow-wrap:anywhere}
+.us-index-card>strong{display:block;font-size:14px}
+.us-index-card>span{display:block;font-size:11px;margin-top:5px}
+@media(max-width:700px){.us-sentiment-wrap{grid-template-columns:1fr;padding:9px}.us-index-grid{gap:6px}.us-index-card{padding:9px}.us-index-card>b{font-size:15px}.us-index-card>strong{font-size:12px}.us-sentiment-score{padding:11px}}
+</style>
+<script>
+(async function initUSMarketSentiment(){
+ const $=id=>document.getElementById(id);
+ const money=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+ const pct=n=>(n>0?'+':'')+Number(n).toFixed(2)+'%';
+ function paintChange(id,value){const el=$(id);el.textContent=pct(value);el.style.color=value>0?'var(--green)':value<0?'var(--red)':'var(--muted)';}
+ function renderIndex(prefix,item){
+  if(!item)throw new Error('Dados incompletos de um índice');
+  $(prefix+'Price').textContent=money(item.price);
+  paintChange(prefix+'Change',item.changePct);
+  const five=$(prefix+'Five');five.textContent='5D: '+pct(item.fiveDayPct);five.style.color=item.fiveDayPct>0?'var(--green)':item.fiveDayPct<0?'var(--red)':'var(--muted)';
+ }
+ async function refresh(){
+  const status=$('usSentimentState');status.textContent='A atualizar…';
+  try{
+   const response=await fetch('/api/us-market-sentiment',{cache:'no-store'});
+   const payload=await response.json();
+   if(!response.ok)throw new Error(payload.detail||payload.error||'Fonte indisponível');
+   renderIndex('usSp',payload.indices.find(x=>x.key==='sp500'));
+   renderIndex('usNq',payload.indices.find(x=>x.key==='nasdaq'));
+   renderIndex('usRu',payload.indices.find(x=>x.key==='russell'));
+   const s=payload.sentiment,score=$('usSentimentScore'),label=$('usSentimentLabel'),meter=$('usSentimentMeter');
+   score.textContent=s.score+'/100';label.textContent=s.label;
+   meter.style.width=s.score+'%';meter.style.background=s.score>=65?'var(--green)':s.score<=35?'var(--red)':'#f6c744';
+   label.style.color=s.score>=65?'var(--green)':s.score<=35?'var(--red)':'#f6c744';
+   $('usSentimentBreadth').textContent=s.advancing+' de 3 índices em alta · VIX '+pct(s.vixChange);
+   $('usSentimentUpdated').textContent=' · Atualizado '+new Date(payload.updatedAt).toLocaleTimeString('pt-PT');
+   status.textContent='Dados recebidos';status.style.color='var(--green)';
+  }catch(error){status.textContent='Dados indisponíveis';status.style.color='var(--red)';$('usSentimentBreadth').textContent='Não foi possível obter dados: '+error.message;}
+ }
+ await refresh();setInterval(refresh,180000);
+})();
+</script>
 <div class="layout"><section class="panel"><div class="toolbar"><strong>Gráfico</strong><select id="chartType" aria-label="Tipo de gráfico"><option value="candles">Velas</option><option value="line">Linha</option><option value="area">Área</option></select><select id="priceScaleMode" aria-label="Escala de preço"><option value="normal">Linear</option><option value="log">Logarítmica</option></select><button type="button" id="chartFit">Ajustar gráfico</button><button data-i="15m">15m</button><button data-i="1h">1H</button><button class="active" data-i="4h">4H</button><button data-i="1d">1D</button><button data-i="1w">1S</button><button data-i="1M">1M</button><select id="ind"><option value="all">EMA 7 · 20 · 50 · 200</option><option value="off">Ocultar EMAs</option></select><span class="pill" id="connection">A ligar à Hyperliquid…</span></div><div class="ema-legend" aria-label="EMA color legend"><span class="ema-key"><i class="ema-swatch ema-7"></i>EMA 7</span><span class="ema-key"><i class="ema-swatch ema-20"></i>EMA 20</span><span class="ema-key"><i class="ema-swatch ema-50"></i>EMA 50</span><span class="ema-key"><i class="ema-swatch ema-200"></i>EMA 200</span></div><div id="chart"></div><div class="subcharts"><div class="sub"><h4>RSI (14)</h4><div id="rsi"></div></div><div class="sub"><h4>MACD (12, 26, 9)</h4><div id="macd"></div></div></div><div class="foot">Dados recebidos diretamente da API pública Hyperliquid · <span id="updated">À espera de dados</span><span style="float:right">Gráficos: Lightweight Charts · <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">TradingView</a></span></div></section>
 <aside class="side"><section class="panel"><h3>Lista de mercados</h3><div class="row"><span class="coin">BTC</span><span class="up">Selecionado</span></div><div class="row"><span class="coin">ETH</span><span class="muted">Disponível na pesquisa</span></div><div class="row"><span class="coin">SOL</span><span class="muted">Disponível na pesquisa</span></div><div class="row"><span class="coin">HYPE</span><span class="muted">Disponível na pesquisa</span></div></section><section class="panel"><h3>Métricas BTC</h3><div class="row"><span class="muted">Mark price</span><b id="mark">—</b></div><div class="row"><span class="muted">Funding</span><b id="funding2">—</b></div><div class="row"><span class="muted">Open Interest</span><b id="oi2">—</b></div><div class="row"><span class="muted">Volume 24h</span><b id="vol2">—</b></div></section><section class="panel"><h3>As minhas posições</h3><div class="empty">Sem posições ligadas.<br><small>Este protótipo não acede à tua carteira nem executa ordens.</small></div></section></aside></div>
 <section class="panel" id="liquidityPanel" style="margin-top:14px">
