@@ -4,8 +4,25 @@
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js'"></script>
 <style>
 :root{color-scheme:dark;--bg:#07111d;--panel:#0c1927;--line:#203246;--muted:#91a4b8;--green:#16d6a0;--red:#ff6577;--blue:#38a7ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf2fb;font:14px Inter,system-ui,Arial}.top{height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:25px;padding:0 22px;background:#081522;position:sticky;top:0;z-index:5}.brand{font-size:20px;font-weight:800;white-space:nowrap}.brand b{color:var(--green)}nav{display:flex;gap:18px;color:#b6c5d4}.navactive{color:var(--green)}.quantum-nav{color:#c5a5ff;text-decoration:none;border:1px solid #554276;background:#211b30;padding:7px 10px;border-radius:7px;font-weight:650}.quantum-nav:hover{background:#302746}.search{margin-left:auto;background:#101f30;border:1px solid var(--line);border-radius:9px;padding:10px 14px;color:#b6c5d4;min-width:230px}.wrap{padding:14px;max-width:1600px;margin:auto}.stats{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}.stat{background:var(--panel);padding:13px 15px}.label{color:var(--muted);font-size:12px}.value{font-size:20px;font-weight:750;margin-top:5px}.up{color:var(--green)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.toolbar{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.toolbar button{background:transparent;border:0;color:#b8c8d8;padding:7px 9px;border-radius:6px;cursor:pointer}.toolbar button.active{background:#193653;color:var(--green)}select{background:#132438;color:#eaf2fb;border:1px solid var(--line);padding:7px;border-radius:6px}#chart{height:430px;width:100%}.subcharts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.sub{background:var(--panel);padding:10px}.sub h4{margin:0 0 7px;color:var(--muted);font-size:12px}#rsi,#macd{height:115px}.side{display:flex;flex-direction:column;gap:14px}.side .panel{padding:14px}.side h3{font-size:15px;margin:0 0 12px}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1b2b3d}.row:last-child{border:0}.coin{font-weight:650}.muted{color:var(--muted)}.status{font-size:12px;color:var(--muted);margin-top:10px}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#123b35;color:var(--green);font-size:11px}.foot{padding:10px 14px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.empty{padding:25px;text-align:center;color:var(--muted)}@media(max-width:900px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.top{gap:12px;padding:0 12px}.top nav{display:none}.search{min-width:0;width:40%}.side{display:grid;grid-template-columns:1fr 1fr}}@media(max-width:560px){.wrap{padding:8px}.stats{grid-template-columns:repeat(2,1fr)}.stat:first-child{grid-column:span 2}.value{font-size:17px}#chart{height:340px}.subcharts{grid-template-columns:1fr}.side{grid-template-columns:1fr}.brand{font-size:17px}.search{width:auto;flex:1}.top{height:54px}}
-.ema-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 12px;border-bottom:1px solid var(--line);background:#0a1724}.ema-key{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#c5d2df;white-space:nowrap}.ema-swatch{display:inline-block;width:17px;height:3px;border-radius:3px}.ema-7{background:#f6c744}.ema-20{background:#38a7ff}.ema-50{background:#b35cff}.ema-200{background:#ff596b}@media(max-width:560px){.ema-legend{gap:8px;padding:7px 10px}.ema-key{font-size:10px}}/* All three intelligence modules remain visible on desktop and mobile. */.module-dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:10px 18px;background:#091522;border-bottom:1px solid var(--line)}.module-link{display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s}.module-link span{font-size:17px}.module-link b{font-size:12px;opacity:.8}.module-onchain{color:#16d6a0;border-color:#285246;background:#123b35}.module-quantum{color:#d0b6ff;border-color:#554276;background:#211b30}.module-bitcoin{color:#f6c744;border-color:#66552b;background:#292313}.module-link:hover{filter:brightness(1.18)}@media(max-width:1000px){.module-dock{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.module-dock{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}.module-link{white-space:normal;text-align:center;flex-direction:column;gap:3px;min-height:64px;padding:7px 4px;font-size:11px;line-height:1.2}.module-link span{font-size:16px}.module-link b{display:none}}</style></head><body>
-<header class="top"><div class="brand"><b>↗</b> JC Trading Terminal</div><nav class="main-nav"><button type="button" data-main-menu="markets" class="navactive">Mercados</button><button type="button" data-main-menu="analysis">Análise</button><button type="button" data-main-menu="alerts">Alertas</button><button type="button" data-main-menu="portfolio">Portefólio</button><button type="button" data-main-menu="reports">Relatórios</button></nav><input class="search" id="search" placeholder="Procurar ativo (HYPE, BTC…)" value="BTC"><span>⚙</span></header>
+.ema-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 12px;border-bottom:1px solid var(--line);background:#0a1724}.ema-key{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#c5d2df;white-space:nowrap}.ema-swatch{display:inline-block;width:17px;height:3px;border-radius:3px}.ema-7{background:#f6c744}.ema-20{background:#38a7ff}.ema-50{background:#b35cff}.ema-200{background:#ff596b}@media(max-width:560px){.ema-legend{gap:8px;padding:7px 10px}.ema-key{font-size:10px}}/* All three intelligence modules remain visible on desktop and mobile. */.module-dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:10px 18px;background:#091522;border-bottom:1px solid var(--line)}.module-link{display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s}.module-link span{font-size:17px}.module-link b{font-size:12px;opacity:.8}.module-onchain{color:#16d6a0;border-color:#285246;background:#123b35}.module-quantum{color:#d0b6ff;border-color:#554276;background:#211b30}.module-bitcoin{color:#f6c744;border-color:#66552b;background:#292313}.module-link:hover{filter:brightness(1.18)}@media(max-width:1000px){.module-dock{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.module-dock{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}.module-link{white-space:normal;text-align:center;flex-direction:column;gap:3px;min-height:64px;padding:7px 4px;font-size:11px;line-height:1.2}.module-link span{font-size:16px}.module-link b{display:none}}
+.mobile-main-nav{display:none;position:sticky;top:60px;z-index:4;gap:6px;overflow-x:auto;padding:8px 10px;background:#0b1724;border-bottom:1px solid var(--line);scrollbar-width:none}
+.mobile-main-nav button{flex:0 0 auto;background:transparent;border:1px solid transparent;color:#b6c5d4;padding:8px 11px;border-radius:8px;font:inherit;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+.mobile-main-nav button.navactive{color:var(--green);border-color:#285246;background:#123b35}
+.mobile-main-nav button:focus-visible,.main-nav button:focus-visible,#terminal-settings:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.jc-menu button{cursor:pointer}
+.jc-menu .jc-action{background:#123b35;color:#16d6a0;border:1px solid #285246;border-radius:8px;padding:10px 13px;font-weight:700}
+.jc-menu .jc-secondary{background:#172a3d;color:#d7e3ef;border-color:var(--line)}
+.jc-menu .jc-danger{background:#351c29;color:#ff8795;border:1px solid #653345;border-radius:7px;padding:6px 9px}
+.jc-menu .jc-muted{color:#91a4b8;font-size:12px;line-height:1.5}
+.jc-menu .jc-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jc-menu .jc-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #203246}
+.jc-menu .jc-list{margin-top:12px;border-top:1px solid #203246}
+.jc-menu label{display:block;color:#91a4b8;font-size:12px;margin:10px 0 5px}
+.jc-menu input,.jc-menu select{width:100%;background:#101f30;color:#eaf2fb;border:1px solid #294158;border-radius:7px;padding:10px}
+@media(max-width:900px){.main-nav{display:none!important}.mobile-main-nav{display:flex}}
+@media(max-width:560px){.mobile-main-nav{top:54px}.jc-menu-backdrop{padding:5vh 8px}.jc-menu{padding:14px}.jc-menu .jc-row{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="brand"><b>↗</b> JC Trading Terminal</div><nav class="main-nav"><button type="button" data-main-menu="markets" class="navactive">Mercados</button><button type="button" data-main-menu="analysis">Análise</button><button type="button" data-main-menu="alerts">Alertas</button><button type="button" data-main-menu="portfolio">Portefólio</button><button type="button" data-main-menu="reports">Relatórios</button></nav><input class="search" id="search" placeholder="Procurar ativo (HYPE, BTC…)" value="BTC"><button type="button" id="terminal-settings" aria-label="Definições" title="Definições" style="border:1px solid var(--line);background:#101f30;color:#dce8f4;border-radius:8px;padding:8px 10px;cursor:pointer">⚙</button></header>
 <nav class="module-dock" aria-label="Módulos de inteligência"><a class="module-link module-onchain" href="onchain.html"><span>◈</span> On-Chain Analysis <b>↗</b></a><a class="module-link module-quantum" href="quantum.html"><span>✧</span> Quantum Intelligence <b>↗</b></a><a class="module-link module-bitcoin" href="bitcoin-cycle.html"><span>₿</span> Bitcoin Cycle Intelligence <b>↗</b></a><a class="module-link" href="market-cycle.html" style="color:#16d6a0;border-color:#285246;background:#123b35"><span>◉</span> Market Cycle Intelligence <b>↗</b></a><a class="module-link" href="network-adoption.html" style="color:#75c8ff;border-color:#28506b;background:#122b3b"><span>⇄</span> Network Adoption <b>↗</b></a></nav>
 <main class="wrap"><section class="stats">
 <div class="stat"><div class="label">MERCADO</div><div class="value" id="pair">BTC / USDC</div><div class="label">Hyperliquid Perpetuals</div></div>
@@ -194,7 +211,7 @@ async function load(){try{
  document.getElementById('connection').textContent='API ligada · '+interval;document.getElementById('connection').style.color='var(--green)';
  document.getElementById('updated').textContent='Histórico: '+data.length.toLocaleString('pt-PT')+' velas · '+(window.__jcHistoryStatus?.reachedStart?'desde março de 2023':'limite disponível da API')+' · Atualizado '+new Date().toLocaleTimeString('pt-PT');
  }catch(e){document.getElementById('connection').textContent='Erro: '+e.message;document.getElementById('connection').style.color='var(--red)';document.getElementById('updated').textContent='Falha ao carregar '+interval+': '+e.message;}}
-async function metrics(){try{let [meta,ctx]=await post({type:'metaAndAssetCtxs'});let idx=meta.universe.findIndex(x=>x.name===coin);if(idx<0)throw Error('Ativo não encontrado');let c=ctx[idx],px=+c.markPx,vol=+c.dayNtlVlm,oi=+c.openInterest,fund=+c.funding;document.getElementById('price').textContent=fmt(px)+' USDC';document.getElementById('mark').textContent=fmt(px)+' USDC';document.getElementById('volume').textContent=fmt(vol/1e6,2)+' M';document.getElementById('vol2').textContent=fmt(vol/1e6,2)+' M USDC';document.getElementById('funding').textContent=(fund*100).toFixed(4)+'%';document.getElementById('funding2').textContent=(fund*100).toFixed(4)+'%';document.getElementById('oi').textContent=fmt(oi*px/1e6,2)+' M';document.getElementById('oi2').textContent=fmt(oi*px/1e6,2)+' M USDC';}catch(e){}}
+async function metrics(){try{let [meta,ctx]=await post({type:'metaAndAssetCtxs'});let idx=meta.universe.findIndex(x=>x.name===coin);if(idx<0)throw Error('Ativo não encontrado');let c=ctx[idx],px=+c.markPx,vol=+c.dayNtlVlm,oi=+c.openInterest,fund=+c.funding;document.getElementById('price').textContent=fmt(px)+' USDC';const prevDay=Number(c.prevDayPx),dayChange=prevDay>0?(px/prevDay-1)*100:null;const changeEl=document.getElementById('change');if(changeEl){changeEl.textContent=dayChange===null?'—':(dayChange>0?'+':'')+dayChange.toFixed(2)+'%';changeEl.style.color=dayChange===null?'var(--muted)':dayChange>=0?'var(--green)':'var(--red)';}document.getElementById('mark').textContent=fmt(px)+' USDC';document.getElementById('volume').textContent=fmt(vol/1e6,2)+' M';document.getElementById('vol2').textContent=fmt(vol/1e6,2)+' M USDC';document.getElementById('funding').textContent=(fund*100).toFixed(4)+'%';document.getElementById('funding2').textContent=(fund*100).toFixed(4)+'%';document.getElementById('oi').textContent=fmt(oi*px/1e6,2)+' M';document.getElementById('oi2').textContent=fmt(oi*px/1e6,2)+' M USDC';}catch(e){}}
 document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{interval=b.dataset.i;document.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('active',x===b));load()});document.getElementById('ind').onchange=()=>load();document.getElementById('chartType').addEventListener('change',e=>{chartType=e.target.value;buildMainSeries();load()});document.getElementById('priceScaleMode').addEventListener('change',e=>{priceScaleMode=e.target.value;chart.applyOptions({rightPriceScale:{mode:priceScaleMode==='log'?1:0}})});document.getElementById('chartFit').addEventListener('click',()=>chart.timeScale().fitContent());document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter'){let v=e.target.value.trim().toUpperCase();if(v){coin=v;document.getElementById('pair').textContent=v+' / USDC';load();metrics()}}});try{if(!window.LightweightCharts)throw Error('Biblioteca de gráficos indisponível nos CDNs principais');init();load();metrics();setInterval(metrics,15000);setInterval(load,60000);}catch(e){const c=document.getElementById('connection');if(c){c.textContent='Erro ao iniciar gráfico: '+e.message;c.style.color='var(--red)';}const u=document.getElementById('updated');if(u)u.textContent='Falha de inicialização: '+e.message;console.error('[JC Chart init]',e);}
 // Liquidity & Order Flow v2: notional depth, time-series heatmap and taker-side CVD.
 let liqCoin='BTC',liqWs=null,liqReconnect=null,liqBuy=0,liqSell=0,liqCvd=0,liqTrades=0;
@@ -294,40 +311,146 @@ connectLiquidity();
 <div class="jc-menu-backdrop" id="jc-menu-backdrop"><section class="jc-menu" role="dialog" aria-modal="true" aria-labelledby="jc-menu-title"><div class="jc-menu-head"><h2 id="jc-menu-title">Menu</h2><button type="button" id="jc-menu-close">Fechar ✕</button></div><div id="jc-menu-content"></div></section></div>
 <script id="jc-main-menus">
 (()=>{'use strict';
-const $=id=>document.getElementById(id),back=$('jc-menu-backdrop'),content=$('jc-menu-content'),title=$('jc-menu-title');
-let portfolio=JSON.parse(localStorage.getItem('jc-portfolio')||'[]'),alerts=JSON.parse(localStorage.getItem('jc-alerts')||'[]');
+const $=id=>document.getElementById(id);
+const back=$('jc-menu-backdrop'),content=$('jc-menu-content'),title=$('jc-menu-title');
+const read=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||'null');return value===null?fallback:value}catch(_){return fallback}};
+const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+let portfolio=read('jc-portfolio',[]),alerts=read('jc-alerts',[]);
+if(!Array.isArray(portfolio))portfolio=[];
+if(!Array.isArray(alerts))alerts=[];alerts=alerts.map((alert,index)=>({...alert,id:alert.id||('legacy-'+index+'-'+Date.now())}));
 const fmt=n=>Number(n).toLocaleString('pt-PT',{maximumFractionDigits:6});
+const money=n=>Number(n).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' USD';
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const symbol=()=>((($('pair')?.textContent||'BTC').split('/')[0])||'BTC').trim().toUpperCase();
+function currentPrice(){
+ const raw=$('price')?.textContent||'';
+ if(!raw||raw==='—')return null;
+ const normalized=raw.replace(/[^0-9,.-]/g,'').replace(/\./g,'').replace(',','.');
+ const value=Number(normalized);
+ return Number.isFinite(value)&&value>0?value:null;
+}
+const mobile=document.createElement('nav');
+mobile.className='mobile-main-nav';
+mobile.setAttribute('aria-label','Navegação principal móvel');
+mobile.innerHTML='<button type="button" data-main-menu="markets" class="navactive">Mercados</button><button type="button" data-main-menu="analysis">Análise</button><button type="button" data-main-menu="alerts">Alertas</button><button type="button" data-main-menu="portfolio">Portefólio</button><button type="button" data-main-menu="reports">Relatórios</button>';
+document.querySelector('header.top').insertAdjacentElement('afterend',mobile);
+
+function setActive(name){
+ document.querySelectorAll('[data-main-menu]').forEach(button=>button.classList.toggle('navactive',button.dataset.mainMenu===name));
+}
 function open(name){
- if(name==='markets'){document.getElementById('search').focus();return}
- if(name==='analysis'){document.getElementById('chart').scrollIntoView({behavior:'smooth'});return}
- back.classList.add('open');document.querySelectorAll('[data-main-menu]').forEach(b=>b.classList.toggle('navactive',b.dataset.mainMenu===name));
+ setActive(name);
+ if(name==='markets'){
+  back.classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  $('search')?.focus({preventScroll:true});
+  return;
+ }
+ if(name==='analysis'){
+  back.classList.remove('open');
+  $('chart')?.scrollIntoView({behavior:'smooth',block:'start'});
+  return;
+ }
+ back.classList.add('open');
  if(name==='alerts'){
- title.textContent='Alertas de preço';
- content.innerHTML='<div class="jc-muted">Alertas guardados neste browser. Não dependem de notificações push e só podem ser verificados enquanto o terminal estiver aberto.</div><div class="jc-row"><div><label>Ativo</label><input id="jc-alert-coin" value="'+(document.getElementById('search').value||'BTC')+'"></div><div><label>Condição</label><select id="jc-alert-dir"><option value="above">Preço acima de</option><option value="below">Preço abaixo de</option></select></div></div><label>Preço-alvo (USD)</label><input id="jc-alert-price" type="number" min="0" step="any"><button class="jc-action" id="jc-add-alert">Criar alerta</button><div class="jc-list" id="jc-alert-list"></div>';renderAlerts();
+  title.textContent='Alertas de preço';
+  content.innerHTML='<p class="jc-muted">Os alertas são guardados neste dispositivo e avaliados enquanto o terminal está aberto. A avaliação automática só ocorre para o ativo atualmente selecionado no gráfico. Não são ordens de negociação.</p><div class="jc-row"><div><label for="jc-alert-coin">Ativo</label><input id="jc-alert-coin" value="'+esc(symbol())+'" maxlength="20"></div><div><label for="jc-alert-dir">Condição</label><select id="jc-alert-dir"><option value="above">Preço acima de</option><option value="below">Preço abaixo de</option></select></div></div><label for="jc-alert-price">Preço-alvo (USD)</label><input id="jc-alert-price" type="number" min="0.00000001" step="any" placeholder="Ex.: 100000"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="jc-action" id="jc-add-alert" type="button">Criar alerta</button><button class="jc-action jc-secondary" id="jc-enable-notifications" type="button">Ativar notificações</button></div><div class="jc-muted" id="jc-alert-status" aria-live="polite" style="margin-top:8px"></div><div class="jc-list" id="jc-alert-list"></div>';
+  renderAlerts();
  }else if(name==='portfolio'){
- title.textContent='Portefólio';
- content.innerHTML='<div class="jc-muted">Registo manual local. Não liga à carteira nem executa ordens.</div><div class="jc-row"><div><label>Ativo</label><input id="jc-p-coin" placeholder="BTC, ETH, SOL"></div><div><label>Quantidade</label><input id="jc-p-qty" type="number" min="0" step="any"></div></div><div class="jc-row"><div><label>Preço médio de entrada (USD)</label><input id="jc-p-entry" type="number" min="0" step="any"></div><div><label>Notas</label><input id="jc-p-note" placeholder="Exchange / carteira / estratégia"></div></div><button class="jc-action" id="jc-add-position">Adicionar posição</button><div class="jc-list" id="jc-portfolio-list"></div>';renderPortfolio();
+  title.textContent='Portefólio';
+  content.innerHTML='<p class="jc-muted">Registo manual guardado neste browser. Não liga à Phantom, exchanges ou carteiras e não executa ordens. A avaliação em tempo real só é possível para o ativo selecionado no gráfico.</p><div class="jc-row"><div><label for="jc-p-coin">Ativo</label><input id="jc-p-coin" placeholder="BTC, ETH, SOL" maxlength="20"></div><div><label for="jc-p-qty">Quantidade</label><input id="jc-p-qty" type="number" min="0.00000001" step="any"></div></div><div class="jc-row"><div><label for="jc-p-entry">Preço médio de entrada (USD)</label><input id="jc-p-entry" type="number" min="0.00000001" step="any"></div><div><label for="jc-p-note">Notas (opcional)</label><input id="jc-p-note" maxlength="120" placeholder="Exchange / carteira / estratégia"></div></div><button class="jc-action" id="jc-add-position" type="button" style="margin-top:12px">Adicionar posição</button><div class="jc-muted" id="jc-portfolio-status" aria-live="polite" style="margin-top:8px"></div><div class="jc-list" id="jc-portfolio-list"></div>';
+  renderPortfolio();
  }else if(name==='reports'){
- title.textContent='Relatórios';
- content.innerHTML='<p class="jc-muted">Exporta os teus registos locais. Os dados de mercado não são guardados como histórico.</p><button id="jc-export-csv">Exportar portefólio CSV</button> <button id="jc-export-json">Exportar dados JSON</button><div class="jc-list"><div class="jc-item"><span>Posições</span><b>'+portfolio.length+'</b></div><div class="jc-item"><span>Alertas</span><b>'+alerts.length+'</b></div></div>';
+  title.textContent='Relatórios';
+  content.innerHTML='<p class="jc-muted">Resumo e exportação dos registos locais deste dispositivo. Não inclui histórico integral de preços nem execuções de ordens.</p><div class="jc-list"><div class="jc-item"><span>Posições registadas</span><b id="jc-report-positions">0</b></div><div class="jc-item"><span>Alertas ativos</span><b id="jc-report-alerts">0</b></div><div class="jc-item"><span>Alertas disparados</span><b id="jc-report-triggered">0</b></div><div class="jc-item"><span>Ativo selecionado</span><b id="jc-report-symbol">—</b></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="jc-action" id="jc-export-csv" type="button">Exportar CSV</button><button class="jc-action jc-secondary" id="jc-export-json" type="button">Exportar JSON</button></div><div class="jc-muted" id="jc-report-status" aria-live="polite" style="margin-top:8px"></div>';
+  refreshReports();
+ }else if(name==='settings'){
+  title.textContent='Definições';
+  content.innerHTML='<p class="jc-muted">Preferências guardadas neste dispositivo.</p><div class="jc-item"><span>Idioma da interface</span><button class="jc-action jc-secondary" id="jc-change-language" type="button">Alterar PT / EN</button></div><div class="jc-item"><span>Notificações do browser</span><button class="jc-action jc-secondary" id="jc-settings-notifications" type="button">Ativar notificações</button></div><div class="jc-item"><span>Armazenamento</span><b>Local neste browser</b></div><p class="jc-muted">Alertas e posições não são sincronizados entre dispositivos. Não guardamos chaves privadas, seed phrases ou credenciais.</p><div class="jc-muted" id="jc-settings-status" aria-live="polite"></div>';
  }
 }
 function renderAlerts(){
- const el=$('jc-alert-list');if(!el)return;
- el.innerHTML=alerts.length?alerts.map((a,i)=>'<div class="jc-item"><span>'+a.coin+' · '+(a.dir==='above'?'acima de':'abaixo de')+' '+fmt(a.price)+' USD</span><button class="jc-danger" data-del-alert="'+i+'">Remover</button></div>').join(''):'<p class="jc-muted">Ainda não existem alertas.</p>';
- el.querySelectorAll('[data-del-alert]').forEach(b=>b.onclick=()=>{alerts.splice(+b.dataset.delAlert,1);localStorage.setItem('jc-alerts',JSON.stringify(alerts));renderAlerts()});
- $('jc-add-alert')?.addEventListener('click',()=>{const coin=$('jc-alert-coin').value.trim().toUpperCase(),price=Number($('jc-alert-price').value);if(!coin||!(price>0))return alert('Indica ativo e preço válido.');alerts.push({coin,dir:$('jc-alert-dir').value,price});localStorage.setItem('jc-alerts',JSON.stringify(alerts));renderAlerts()});
+ const host=$('jc-alert-list');if(!host)return;
+ host.innerHTML=alerts.length?alerts.map(a=>'<div class="jc-item"><span><b>'+esc(a.coin)+'</b> · '+(a.dir==='above'?'acima de':'abaixo de')+' '+money(a.price)+' <small class="jc-muted">· '+(a.triggered?'Disparado':'Ativo')+'</small></span><button class="jc-danger" type="button" data-del-alert="'+esc(a.id)+'">Remover</button></div>').join(''):'<p class="jc-muted">Ainda não existem alertas.</p>';
+ host.querySelectorAll('[data-del-alert]').forEach(button=>button.addEventListener('click',()=>{alerts=alerts.filter(a=>String(a.id)!==button.dataset.delAlert);write('jc-alerts',alerts);renderAlerts();refreshReports()}));
+ $('jc-add-alert')?.addEventListener('click',()=>{
+  const coin=$('jc-alert-coin').value.trim().toUpperCase(),price=Number($('jc-alert-price').value),dir=$('jc-alert-dir').value;
+  if(!/^[A-Z0-9._-]{1,20}$/.test(coin)||!Number.isFinite(price)||price<=0){$('jc-alert-status').textContent='Indica um ativo válido e um preço-alvo superior a zero.';return}
+  alerts.push({id:String(Date.now())+Math.random().toString(16).slice(2,7),coin,dir,price,triggered:false,createdAt:new Date().toISOString()});
+  write('jc-alerts',alerts);$('jc-alert-price').value='';$('jc-alert-status').textContent='Alerta guardado. Será avaliado quando este ativo estiver selecionado e o preço estiver atualizado.';renderAlerts();refreshReports();
+ });
+ $('jc-enable-notifications')?.addEventListener('click',async()=>{
+  if(!('Notification'in window)){$('jc-alert-status').textContent='Este browser não suporta notificações.';return}
+  const permission=await Notification.requestPermission();
+  $('jc-alert-status').textContent=permission==='granted'?'Notificações ativadas.':permission==='denied'?'Notificações bloqueadas nas definições do browser.':'Permissão não concedida.';
+ });
 }
 function renderPortfolio(){
- const el=$('jc-portfolio-list');if(!el)return;
- el.innerHTML=portfolio.length?portfolio.map((p,i)=>'<div class="jc-item"><span><b>'+p.coin+'</b> · '+fmt(p.qty)+' unidades · entrada '+fmt(p.entry)+' USD <small class="jc-muted">'+(p.note||'')+'</small></span><button class="jc-danger" data-del-pos="'+i+'">Remover</button></div>').join(''):'<p class="jc-muted">Ainda não existem posições registadas.</p>';
- el.querySelectorAll('[data-del-pos]').forEach(b=>b.onclick=()=>{portfolio.splice(+b.dataset.delPos,1);localStorage.setItem('jc-portfolio',JSON.stringify(portfolio));renderPortfolio()});
- $('jc-add-position')?.addEventListener('click',()=>{const coin=$('jc-p-coin').value.trim().toUpperCase(),qty=Number($('jc-p-qty').value),entry=Number($('jc-p-entry').value);if(!coin||!(qty>0)||!(entry>0))return alert('Preenche ativo, quantidade e preço médio.');portfolio.push({coin,qty,entry,note:$('jc-p-note').value});localStorage.setItem('jc-portfolio',JSON.stringify(portfolio));renderPortfolio()});
+ const host=$('jc-portfolio-list');if(!host)return;
+ const totalCost=portfolio.reduce((sum,p)=>sum+(Number(p.qty)||0)*(Number(p.entry)||0),0);
+ const selected=symbol(),price=currentPrice();
+ const matching=portfolio.filter(p=>p.coin===selected);
+ const marketValue=price===null?null:matching.reduce((sum,p)=>sum+(Number(p.qty)||0)*price,0);
+ const basis=matching.reduce((sum,p)=>sum+(Number(p.qty)||0)*(Number(p.entry)||0),0);
+ host.innerHTML='<div class="jc-item"><span>Custo total registado</span><b>'+money(totalCost)+'</b></div><div class="jc-item"><span>Valor atual de '+esc(selected)+'</span><b>'+(price===null||!matching.length?'—':money(marketValue)+' · P/L '+(marketValue-basis>=0?'+':'')+money(marketValue-basis))+'</b></div>'+ (portfolio.length?portfolio.map((p,i)=>'<div class="jc-item"><span><b>'+esc(p.coin)+'</b> · '+fmt(p.qty)+' unidades · entrada '+money(p.entry)+' <small class="jc-muted">'+esc(p.note||'')+'</small></span><button class="jc-danger" type="button" data-del-pos="'+i+'">Remover</button></div>').join(''):'<p class="jc-muted">Ainda não existem posições registadas.</p>');
+ host.querySelectorAll('[data-del-pos]').forEach(button=>button.addEventListener('click',()=>{portfolio.splice(Number(button.dataset.delPos),1);write('jc-portfolio',portfolio);renderPortfolio();refreshReports()}));
+ $('jc-add-position')?.addEventListener('click',()=>{
+  const coin=$('jc-p-coin').value.trim().toUpperCase(),qty=Number($('jc-p-qty').value),entry=Number($('jc-p-entry').value),note=$('jc-p-note').value.trim();
+  if(!/^[A-Z0-9._-]{1,20}$/.test(coin)||!Number.isFinite(qty)||qty<=0||!Number.isFinite(entry)||entry<=0){$('jc-portfolio-status').textContent='Confirma o ativo, a quantidade e o preço médio.';return}
+  portfolio.push({coin,qty,entry,note,createdAt:new Date().toISOString()});write('jc-portfolio',portfolio);
+  $('jc-portfolio-status').textContent='Posição adicionada e guardada neste dispositivo.';$('jc-p-qty').value='';$('jc-p-entry').value='';renderPortfolio();refreshReports();
+ });
 }
-function download(name,data,type){const blob=new Blob([data],{type:type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-document.querySelectorAll('[data-main-menu]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.mainMenu)));
-$('jc-menu-close').onclick=()=>back.classList.remove('open');back.addEventListener('click',e=>{if(e.target===back)back.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')back.classList.remove('open')});
-content.addEventListener('click',e=>{if(e.target.id==='jc-export-json')download('jc-trading-data.json',JSON.stringify({portfolio,alerts,exportedAt:new Date().toISOString()},null,2),'application/json');if(e.target.id==='jc-export-csv'){const rows=[['Asset','Quantity','Average entry USD','Notes'],...portfolio.map(p=>[p.coin,p.qty,p.entry,p.note||''])];download('jc-portfolio.csv',rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}});
+function refreshReports(){
+ if(!$('jc-report-positions'))return;
+ $('jc-report-positions').textContent=portfolio.length;
+ $('jc-report-alerts').textContent=alerts.filter(a=>!a.triggered).length;
+ $('jc-report-triggered').textContent=alerts.filter(a=>a.triggered).length;
+ $('jc-report-symbol').textContent=symbol();
+}
+function evaluateAlerts(){
+ const active=symbol(),price=currentPrice();if(price===null)return;
+ let changed=false;
+ alerts.forEach(a=>{
+  if(a.triggered||String(a.coin).toUpperCase()!==active)return;
+  const hit=a.dir==='above'?price>=Number(a.price):price<=Number(a.price);
+  if(hit){
+   a.triggered=true;a.triggeredAt=new Date().toISOString();changed=true;
+   if('Notification'in window&&Notification.permission==='granted')new Notification('JC Trading Terminal',{body:a.coin+' atingiu '+money(price)});
+  }
+ });
+ if(changed){write('jc-alerts',alerts);if(back.classList.contains('open')&&$('jc-alert-list'))renderAlerts();refreshReports();}
+}
+function download(name,data,type){
+ const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function csvCell(value){return '"'+String(value??'').replace(/"/g,'""')+'"'}
+document.querySelectorAll('[data-main-menu]').forEach(button=>button.addEventListener('click',()=>open(button.dataset.mainMenu)));
+$('terminal-settings')?.addEventListener('click',()=>open('settings'));
+$('jc-menu-close').addEventListener('click',()=>back.classList.remove('open'));
+back.addEventListener('click',event=>{if(event.target===back)back.classList.remove('open')});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')back.classList.remove('open')});
+content.addEventListener('click',event=>{
+ if(event.target.id==='jc-export-json'){
+  download('jc-trading-terminal-dados.json',JSON.stringify({portfolio,alerts,exportedAt:new Date().toISOString()},null,2),'application/json;charset=utf-8');
+  $('jc-report-status').textContent='Ficheiro JSON exportado.';
+ }
+ if(event.target.id==='jc-export-csv'){
+  const rows=[['Tipo','Ativo','Quantidade','Preço médio USD','Preço alvo USD','Condição','Estado','Criado em']];
+  portfolio.forEach(p=>rows.push(['Posição',p.coin,p.qty,p.entry,'','','Registada',p.createdAt||'']));
+  alerts.forEach(a=>rows.push(['Alerta',a.coin,'','',a.price,a.dir,a.triggered?'Disparado':'Ativo',a.createdAt||'']));
+  download('jc-trading-terminal-relatorio.csv','\uFEFF'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+  $('jc-report-status').textContent='Relatório CSV exportado.';
+ }
+ if(event.target.id==='jc-change-language'){$('jc-language-toggle')?.click();event.target.textContent='Idioma alterado';}
+ if(event.target.id==='jc-settings-notifications'){
+  if(!('Notification'in window)){const status=$('jc-alert-status');if(status)status.textContent='Este browser não suporta notificações.';return}
+  Notification.requestPermission().then(permission=>{const status=$('jc-settings-status');if(status)status.textContent=permission==='granted'?'Notificações ativadas.':'Permissão não concedida.';});
+ }
+});
+setInterval(()=>{evaluateAlerts();if(back.classList.contains('open')&&$('jc-portfolio-list'))renderPortfolio();if(back.classList.contains('open')&&$('jc-report-positions'))refreshReports()},5000);
+renderAlerts();renderPortfolio();refreshReports();
 })();
 </script>
 <script id="jc-language">
