@@ -333,7 +333,6 @@ const mobile=document.createElement('nav');
 mobile.className='mobile-main-nav';
 mobile.setAttribute('aria-label','Navegação principal móvel');
 mobile.innerHTML='<button type="button" data-main-menu="markets" class="navactive">Mercados</button><button type="button" data-main-menu="analysis">Análise</button><button type="button" data-main-menu="alerts">Alertas</button><button type="button" data-main-menu="portfolio">Portefólio</button><button type="button" data-main-menu="reports">Relatórios</button>';
-$('terminal-settings').insertAdjacentElement('afterend',document.createElement('span'));
 document.querySelector('header.top').insertAdjacentElement('afterend',mobile);
 
 function setActive(name){
@@ -367,7 +366,7 @@ function open(name){
   refreshReports();
  }else if(name==='settings'){
   title.textContent='Definições';
-  content.innerHTML='<p class="jc-muted">Preferências guardadas neste dispositivo.</p><div class="jc-item"><span>Idioma da interface</span><button class="jc-action jc-secondary" id="jc-change-language" type="button">Alterar PT / EN</button></div><div class="jc-item"><span>Notificações do browser</span><button class="jc-action jc-secondary" id="jc-settings-notifications" type="button">Ativar notificações</button></div><div class="jc-item"><span>Armazenamento</span><b>Local neste browser</b></div><p class="jc-muted">Alertas e posições não são sincronizados entre dispositivos. Não guardamos chaves privadas, seed phrases ou credenciais.</p>';
+  content.innerHTML='<p class="jc-muted">Preferências guardadas neste dispositivo.</p><div class="jc-item"><span>Idioma da interface</span><button class="jc-action jc-secondary" id="jc-change-language" type="button">Alterar PT / EN</button></div><div class="jc-item"><span>Notificações do browser</span><button class="jc-action jc-secondary" id="jc-settings-notifications" type="button">Ativar notificações</button></div><div class="jc-item"><span>Armazenamento</span><b>Local neste browser</b></div><p class="jc-muted">Alertas e posições não são sincronizados entre dispositivos. Não guardamos chaves privadas, seed phrases ou credenciais.</p><div class="jc-muted" id="jc-settings-status" aria-live="polite"></div>';
  }
 }
 function renderAlerts(){
@@ -445,9 +444,9 @@ content.addEventListener('click',event=>{
   $('jc-report-status').textContent='Relatório CSV exportado.';
  }
  if(event.target.id==='jc-change-language'){$('jc-language-toggle')?.click();event.target.textContent='Idioma alterado';}
- if(event.target.id==='jc-settings-notifications'||event.target.id==='jc-enable-notifications'){
+ if(event.target.id==='jc-settings-notifications'){
   if(!('Notification'in window)){const status=$('jc-alert-status');if(status)status.textContent='Este browser não suporta notificações.';return}
-  Notification.requestPermission().then(permission=>{const status=$('jc-alert-status');if(status)status.textContent=permission==='granted'?'Notificações ativadas.':'Permissão não concedida.';});
+  Notification.requestPermission().then(permission=>{const status=$('jc-settings-status');if(status)status.textContent=permission==='granted'?'Notificações ativadas.':'Permissão não concedida.';});
  }
 });
 setInterval(()=>{evaluateAlerts();if(back.classList.contains('open')&&$('jc-portfolio-list'))renderPortfolio();if(back.classList.contains('open')&&$('jc-report-positions'))refreshReports()},5000);
