@@ -1,3 +1,7 @@
+const requestWindows = new Map();
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_REQUESTS_PER_WINDOW = 8;
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Vary', 'Origin');
@@ -5,6 +9,25 @@ module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const forwarded = req.headers['x-forwarded-for'];
+  const clientIp = String(Array.isArray(forwarded) ? forwarded[0] : forwarded || req.socket && req.socket.remoteAddress || 'unknown').split(',')[0].trim();
+  const now = Date.now();
+  const current = requestWindows.get(clientIp);
+  if (!current || now - current.startedAt >= WINDOW_MS) {
+    requestWindows.set(clientIp, { startedAt: now, count: 1 });
+  } else {
+    current.count += 1;
+    if (current.count > MAX_REQUESTS_PER_WINDOW) {
+      res.setHeader('Retry-After', String(Math.ceil((WINDOW_MS - (now - current.startedAt)) / 1000)));
+      return res.status(429).json({ error: 'Limite temporário de pedidos atingido. Tenta novamente mais tarde.' });
+    }
+  }
+  if (requestWindows.size > 5000) {
+    for (const [ip, bucket] of requestWindows) {
+      if (now - bucket.startedAt >= WINDOW_MS) requestWindows.delete(ip);
+    }
   }
 
   const base = process.env.FREELLMAPI_BASE_URL;
