@@ -317,7 +317,7 @@ const read=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)
 const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 let portfolio=read('jc-portfolio',[]),alerts=read('jc-alerts',[]);
 if(!Array.isArray(portfolio))portfolio=[];
-if(!Array.isArray(alerts))alerts=[];
+if(!Array.isArray(alerts))alerts=[];alerts=alerts.map((alert,index)=>({...alert,id:alert.id||('legacy-'+index+'-'+Date.now())}));
 const fmt=n=>Number(n).toLocaleString('pt-PT',{maximumFractionDigits:6});
 const money=n=>Number(n).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' USD';
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
