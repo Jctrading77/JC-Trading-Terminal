@@ -2,6 +2,11 @@ const requestWindows = new Map();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 8;
 
+// Modelo fixo elegível para os créditos gratuitos do AI Gateway.
+// Não aceitar modelos enviados pelo browser nem modelos arbitrários por env var.
+const AI_GATEWAY_URL = 'https://ai-gateway.vercel.sh/v1/chat/completions';
+const AI_GATEWAY_MODEL = 'openai/gpt-oss-120b';
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Vary', 'Origin');
@@ -30,55 +35,50 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  const base = process.env.FREELLMAPI_BASE_URL;
-  const apiKey = process.env.FREELLMAPI_API_KEY;
-  const model = process.env.FREELLMAPI_MODEL || 'auto';
-
-  if (!base || !apiKey) {
+  // Em deployments Vercel, o token OIDC é injetado no pedido recebido.
+  // A chave opcional permite desenvolvimento local, sem expor credenciais ao browser.
+  const oidcToken = req.headers['x-vercel-oidc-token'];
+  const apiKey = process.env.AI_GATEWAY_API_KEY || (Array.isArray(oidcToken) ? oidcToken[0] : oidcToken);
+  if (!apiKey) {
     return res.status(503).json({
-      error: 'FreeLLMAPI ainda não está configurado.',
-      detail: 'Define FREELLMAPI_BASE_URL e FREELLMAPI_API_KEY nas variáveis de ambiente da Vercel.'
+      error: 'Autenticação do AI Gateway ainda não está disponível.',
+      detail: 'Confirma que os tokens OIDC estão ativos no projeto Vercel.'
     });
   }
 
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const question = typeof body.question === 'string' ? body.question.trim() : '';
+  const context = typeof body.context === 'string' ? body.context.trim() : '';
+  const mode = typeof body.mode === 'string' ? body.mode : 'market';
+
+  if (!question) return res.status(400).json({ error: 'Escreve uma pergunta para a IA.' });
+  if (question.length > 6000 || context.length > 6000) {
+    return res.status(413).json({ error: 'A pergunta e o contexto não podem exceder 6.000 caracteres cada.' });
+  }
+
+  const modeLabels = {
+    market: 'análise de mercados financeiros e estrutura de mercado',
+    crypto: 'análise de criptoativos e ecossistemas blockchain',
+    onchain: 'interpretação de métricas on-chain e DeFi',
+    risk: 'gestão de risco, cenários e invalidação de hipóteses'
+  };
+  const system = [
+    'És o JC Market Intelligence, assistente analítico integrado no JC Trading Terminal 3.0.',
+    'Responde em português europeu, salvo se o utilizador escrever explicitamente em inglês.',
+    'Área solicitada: ' + (modeLabels[mode] || modeLabels.market) + '.',
+    'Distingue sempre factos fornecidos, inferências e hipóteses. Não inventes preços, indicadores, notícias, volumes ou dados em falta.',
+    'Se não receberes dados de mercado atuais, declara que a análise é qualitativa e pede dados atualizados quando forem essenciais.',
+    'Explica os fatores a favor e contra, riscos, cenários e condições que invalidariam a leitura. Não prometas retornos nem apresentes uma conclusão como certeza.',
+    'Não executes ordens, não peças chaves privadas, seed phrases, passwords ou credenciais de carteiras.',
+    'Isto é informação educativa e não aconselhamento financeiro personalizado.'
+  ].join(' ');
+
+  const userContent = context
+    ? 'PERGUNTA:\n' + question + '\n\nCONTEXTO / DADOS FORNECIDOS:\n' + context
+    : question;
+
   try {
-    const endpoint = new URL('/v1/chat/completions', base);
-    if (process.env.NODE_ENV === 'production' && endpoint.protocol !== 'https:') {
-      throw new Error('Em produção, FREELLMAPI_BASE_URL tem de utilizar HTTPS.');
-    }
-
-    const body = req.body && typeof req.body === 'object' ? req.body : {};
-    const question = typeof body.question === 'string' ? body.question.trim() : '';
-    const context = typeof body.context === 'string' ? body.context.trim() : '';
-    const mode = typeof body.mode === 'string' ? body.mode : 'market';
-
-    if (!question) return res.status(400).json({ error: 'Escreve uma pergunta para a IA.' });
-    if (question.length > 6000 || context.length > 6000) {
-      return res.status(413).json({ error: 'A pergunta e o contexto não podem exceder 6.000 caracteres cada.' });
-    }
-
-    const modeLabels = {
-      market: 'análise de mercados financeiros e estrutura de mercado',
-      crypto: 'análise de criptoativos e ecossistemas blockchain',
-      onchain: 'interpretação de métricas on-chain e DeFi',
-      risk: 'gestão de risco, cenários e invalidação de hipóteses'
-    };
-    const system = [
-      'És o JC Market Intelligence, assistente analítico integrado no JC Trading Terminal 3.0.',
-      'Responde em português europeu, salvo se o utilizador escrever explicitamente em inglês.',
-      'Área solicitada: ' + (modeLabels[mode] || modeLabels.market) + '.',
-      'Distingue sempre factos fornecidos, inferências e hipóteses. Não inventes preços, indicadores, notícias, volumes ou dados em falta.',
-      'Se não receberes dados de mercado atuais, declara que a análise é qualitativa e pede dados atualizados quando forem essenciais.',
-      'Explica os fatores a favor e contra, riscos, cenários e condições que invalidariam a leitura. Não prometas retornos nem apresentes uma conclusão como certeza.',
-      'Não executes ordens, não peças chaves privadas, seed phrases, passwords ou credenciais de carteiras.',
-      'Isto é informação educativa e não aconselhamento financeiro personalizado.'
-    ].join(' ');
-
-    const userContent = context
-      ? 'PERGUNTA:\n' + question + '\n\nCONTEXTO / DADOS FORNECIDOS:\n' + context
-      : question;
-
-    const upstream = await fetch(endpoint.toString(), {
+    const upstream = await fetch(AI_GATEWAY_URL, {
       method: 'POST',
       headers: {
         'Authorization': 'Bearer ' + apiKey,
@@ -86,9 +86,10 @@ module.exports = async function handler(req, res) {
         'Accept': 'application/json'
       },
       body: JSON.stringify({
-        model,
+        model: AI_GATEWAY_MODEL,
         temperature: 0.25,
-        max_tokens: 1200,
+        max_tokens: 900,
+        stream: false,
         messages: [
           { role: 'system', content: system },
           { role: 'user', content: userContent }
@@ -99,8 +100,8 @@ module.exports = async function handler(req, res) {
 
     const payload = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      const detail = payload.error && (payload.error.message || payload.error) || payload.message || ('FreeLLMAPI HTTP ' + upstream.status);
-      return res.status(upstream.status >= 400 && upstream.status < 500 ? 502 : 503).json({
+      const detail = payload.error && (payload.error.message || payload.error) || payload.message || ('AI Gateway HTTP ' + upstream.status);
+      return res.status(upstream.status === 429 ? 429 : upstream.status >= 400 && upstream.status < 500 ? 502 : 503).json({
         error: 'O motor de IA não conseguiu responder.',
         detail: String(detail).slice(0, 500)
       });
@@ -113,16 +114,15 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({
       answer: answer.trim(),
-      model: payload.model || model,
+      model: payload.model || AI_GATEWAY_MODEL,
       routedVia: upstream.headers.get('x-routed-via') || null,
-      fallbackAttempts: upstream.headers.get('x-fallback-attempts') || null,
       usage: payload.usage || null,
       updatedAt: new Date().toISOString()
     });
   } catch (error) {
     const timeout = error && (error.name === 'TimeoutError' || error.name === 'AbortError');
     return res.status(timeout ? 504 : 502).json({
-      error: timeout ? 'O motor de IA excedeu o tempo limite.' : 'Não foi possível contactar o FreeLLMAPI.',
+      error: timeout ? 'O motor de IA excedeu o tempo limite.' : 'Não foi possível contactar o Vercel AI Gateway.',
       detail: String(error && error.message || error).slice(0, 300)
     });
   }
