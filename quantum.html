@@ -24,6 +24,38 @@
  </div>
  <div class="onchain-note">Fonte: Coin Metrics Community API. Apenas métricas efetivamente devolvidas pela fonte serão apresentadas. MVRV e endereços ativos não são, isoladamente, sinais de compra ou venda. SOPR e Exchange Netflow ficam explicitamente indisponíveis até existir uma fonte verificável.</div>
 </section>
+
+<section class="feed-panel" id="jc-ai-analyst" style="border-color:#554276">
+ <div class="feed-head">
+  <div><div class="eyebrow">MULTI-MODEL AI · FREELLMAPI</div><h2>JC AI Analyst</h2><div class="muted">Assistente de análise com encaminhamento automático de modelos</div></div>
+  <span class="badge" style="color:#c5a5ff;border-color:#554276;background:#211b30">● Gateway configurável</span>
+ </div>
+ <form id="jc-ai-form" style="display:grid;gap:10px;margin-top:14px">
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:10px">
+   <label style="display:grid;gap:6px;color:#91a4b8;font-size:12px">Pergunta
+    <textarea id="jc-ai-question" required maxlength="6000" rows="3" placeholder="Ex.: Analisa a estrutura atual do BTC e identifica cenários e níveis de invalidação…" style="width:100%;resize:vertical;background:#091522;color:#eaf2fb;border:1px solid #203246;border-radius:8px;padding:11px;font:inherit"></textarea>
+   </label>
+   <label style="display:grid;gap:6px;color:#91a4b8;font-size:12px">Área de análise
+    <select id="jc-ai-mode" style="width:100%;background:#132438;color:#eaf2fb;border:1px solid #203246;border-radius:8px;padding:10px">
+     <option value="market">Mercados</option><option value="crypto">Criptoativos</option><option value="onchain">On-chain / DeFi</option><option value="risk">Gestão de risco</option>
+    </select>
+   </label>
+  </div>
+  <label style="display:grid;gap:6px;color:#91a4b8;font-size:12px">Contexto ou dados (opcional)
+   <textarea id="jc-ai-context" maxlength="6000" rows="2" placeholder="Cola aqui dados, indicadores ou observações que queres que a IA interprete…" style="width:100%;resize:vertical;background:#091522;color:#eaf2fb;border:1px solid #203246;border-radius:8px;padding:11px;font:inherit"></textarea>
+  </label>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+   <button id="jc-ai-submit" type="submit" class="feed-refresh">✧ Analisar com IA</button>
+   <span id="jc-ai-status" class="muted" role="status" aria-live="polite">A aguardar pergunta</span>
+  </div>
+ </form>
+ <div id="jc-ai-result" hidden style="margin-top:14px;padding:14px;background:#091522;border:1px solid #554276;border-radius:9px">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px"><strong>Resultado da análise</strong><small id="jc-ai-meta" class="muted"></small></div>
+  <pre id="jc-ai-answer" style="white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 Inter,system-ui,Arial;color:#dce8f4;margin:0"></pre>
+ </div>
+ <div class="feed-foot">A IA interpreta apenas a pergunta e os dados que lhe forem fornecidos. Sem dados atuais, não inventa preços nem indicadores. Não introduzas chaves privadas, seed phrases ou credenciais. A análise não executa ordens.</div>
+</section>
+
 <section class="feed-panel" id="quantum-feed"><div class="feed-head"><div><div class="eyebrow">LIVE RESEARCH MONITOR</div><h2>Quantum &amp; Blockchain Intelligence Feed</h2><div class="muted" id="feed-stamp">A preparar a primeira sincronização automática…</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="feed-language" role="group" aria-label="Idioma das notícias"><button type="button" data-feed-lang="pt" class="active">Português</button><button type="button" data-feed-lang="en">English</button><button type="button" data-feed-lang="original">Original</button></div><button class="feed-refresh" id="feed-refresh" type="button">↻ Atualizar feed</button></div></div><div class="feed-meta"><span id="feed-count">0 publicações</span><span id="feed-sources">A verificar fontes</span><span>Sincronização automática diária · atualização visual a cada 5 min</span></div><div class="feed-list" id="feed-list"><div class="feed-empty">O feed será preenchido pela primeira execução do atualizador automático.</div></div><div class="feed-foot">As publicações são recolhidas de feeds públicos. A presença de um artigo não significa que exista uma ameaça prática. Cada item mantém ligação à fonte original.</div></section><div class="section-title"><h2>Os cinco módulos de inteligência</h2><span class="tag">Estrutura inicial</span></div>
 <div class="modules">
 <article class="card module"><div class="num">01</div><div><h3>Quantum Risk Score</h3><p>Futura avaliação por ativo, com metodologia pública e dimensões separadas: exposição criptográfica, capacidade quântica demonstrada, mitigação e prontidão de migração. Não apresentar pontuação até existirem dados e pesos auditáveis.</p></div></article>
@@ -123,6 +155,30 @@ load();setInterval(load,300000);
 <script id="jc-language">
 (()=>{'use strict';
 const map={"TVL mede valor depositado em protocolos, não entradas líquidas de capital nem volume de negociação. Os endpoints públicos podem ter limites de utilização ou falhas temporárias. Quando uma fonte falha, o painel apresenta indisponibilidade em vez de inventar ou reutilizar valores antigos. Estas métricas são indicadores de atividade, não sinais automáticos de compra/venda.":"TVL measures value deposited in protocols, not net capital inflows or trading volume. Public endpoints may have usage limits or temporary outages. When a source fails, the dashboard shows unavailability instead of inventing or reusing old values. These metrics indicate activity; they are not automatic buy/sell signals.","Nenhuma publicação relevante encontrada nesta sincronização. As fontes continuam a ser verificadas diariamente.":"No relevant publications found in this sync. Sources continue to be checked daily.","Sem dados publicados ainda. Usa Atualizar feed após a primeira execução do GitHub Actions.":"No data published yet. Use Refresh feed after the first GitHub Actions run.","Atividade das redes, liquidez DeFi e utilização on-chain — dados públicos em direto":"Network activity, DeFi liquidity and on-chain usage — live public data","Feed ainda não disponível — a primeira execução automática poderá estar pendente.":"Feed not available yet — the first automatic run may still be pending.","Dados devolvidos pelo método getSupply do Solana Mainnet RPC. Valores em SOL.":"Data returned by the Solana Mainnet RPC getSupply method. Values in SOL.","Este protótipo não acede à tua carteira nem executa ordens.":"This prototype does not access your wallet or execute orders.","JC MARKET INTELLIGENCE · ON-CHAIN & NETWORK DATA":"JC MARKET INTELLIGENCE · ON-CHAIN & NETWORK DATA","Atualização automática a cada 2 minutos.":"Automatic refresh every 2 minutes.","Compras agressoras − vendas agressoras":"Aggressive buys − aggressive sells","Sem resumo disponibilizado pela fonte.":"No summary provided by the source.","A sincronizar com as fontes públicas…":"Syncing with public sources…","Fontes temporariamente indisponíveis:":"Temporarily unavailable sources:","Protocolos classificados em Bitcoin":"Protocols classified on Bitcoin","A aguardar primeira sincronização.":"Waiting for first synchronization.","Não foi possível obter dados agora":"Unable to retrieve data right now","Gas price e block number recebidos":"Gas price and block number received","Network Health · Métricas nativas":"Network Health · Native metrics","Qualidade e atualização dos dados":"Data quality and freshness","Slot, época e supply recebidos":"Slot, epoch and supply received","DeFi · Valor total bloqueado":"DeFi · Total Value Locked","A consultar fontes públicas":"Querying public sources","Mempool e fees atualizados":"Mempool and fees updated","IMBALANCE · TOP 10 NÍVEIS":"IMBALANCE · TOP 10 LEVELS","Principais redes por TVL":"Top networks by TVL","Solana · Supply on-chain":"Solana · On-chain supply","Protocolos DeFi líderes":"Leading DeFi protocols","protocolos apresentados":"protocols displayed","JC Quantum Intelligence":"JC Quantum Intelligence","A ligar à Hyperliquid…":"Connecting to Hyperliquid…","Disponível na pesquisa":"Available via search","A consultar DeFiLlama…":"Querying DeFiLlama…","A carregar protocolos…":"Loading protocols…","A obter época da rede…":"Fetching network epoch…","Nota de interpretação:":"Interpretation note:","publicações relevantes":"relevant publications","Sincronização pendente":"Sync pending","Sem posições ligadas.":"No positions connected.","TVL agregado da chain":"Aggregated chain TVL","Sem dados disponíveis":"No data available","Transações pendentes":"Pending transactions","A obter bloco atual…":"Fetching current block…","Quantum Intelligence":"Quantum Intelligence","A ligar ao mercado…":"Connecting to market…","A iniciar ligações…":"Starting connections…","A atualizar fontes…":"Refreshing sources…","As minhas posições":"My positions","À espera do livro…":"Waiting for order book…","Voltar ao Terminal":"Back to Terminal","CIRCULATING SUPPLY":"CIRCULATING SUPPLY","Fonte indisponível":"Source unavailable","fontes disponíveis":"sources available","À espera de dados":"Waiting for data","Lista de mercados":"Markets watchlist","A carregar redes…":"Loading networks…","A ligar às redes…":"Connecting to networks…","On-Chain Analysis":"On-Chain Analysis","BIDS · 10 níveis":"BIDS · 10 levels","ASKS · 10 níveis":"ASKS · 10 levels","RPC indisponível":"RPC unavailable","negócios únicos":"unique trades","Atualizar dados":"Refresh data","FEE RECOMENDADA":"RECOMMENDED FEE","prioridade alta":"high priority","A consultar RPC":"Querying RPC","Procurar ativo":"Search asset","Desequilíbrio:":"Imbalance:","Feed gerado em":"Feed generated at","Atualizar feed":"Refresh feed","Métricas HYPE":"HYPE metrics","Aguarda dados":"Waiting for data","desde ligação":"since connection","Ocultar EMAs":"Hide EMAs","PROFUNDIDADE":"DEPTH","TOTAL SUPPLY":"TOTAL SUPPLY","Selecionado":"Selected","Portefólio":"Portfolio","Relatórios":"Reports","QUANTIDADE":"QUANTITY","DOMINÂNCIA":"DOMINANCE","RPC ligado":"RPC connected","A aguardar":"Waiting","Sem dados":"No data","Mercados":"Markets","BEST BID":"BEST BID","BEST ASK":"BEST ASK","Ligado ·":"Connected ·","Análise":"Analysis","Alertas":"Alerts","Gráfico":"Chart","Por TVL":"By TVL","FONTES:":"SOURCES:","redes e":"networks and","SPREAD":"SPREAD","Época ":"Epoch "," slots":" slots","PREÇO":"PRICE"};
+Object.assign(map,{
+ "JC AI Analyst":"JC AI Analyst",
+ "Assistente de análise com encaminhamento automático de modelos":"AI analysis assistant with automatic model routing",
+ "Pergunta":"Question",
+ "Área de análise":"Analysis area",
+ "Mercados":"Markets",
+ "Criptoativos":"Crypto assets",
+ "On-chain / DeFi":"On-chain / DeFi",
+ "Gestão de risco":"Risk management",
+ "Contexto ou dados (opcional)":"Context or data (optional)",
+ "Cola aqui dados, indicadores ou observações que queres que a IA interprete…":"Paste data, indicators or observations for the AI to interpret…",
+ "Ex.: Analisa a estrutura atual do BTC e identifica cenários e níveis de invalidação…":"E.g. Analyse the current BTC structure and identify scenarios and invalidation levels…",
+ "Analisar com IA":"Analyse with AI",
+ "A aguardar pergunta":"Waiting for a question",
+ "Resultado da análise":"Analysis result",
+ "A IA interpreta apenas a pergunta e os dados que lhe forem fornecidos. Sem dados atuais, não inventa preços nem indicadores. Não introduzas chaves privadas, seed phrases ou credenciais. A análise não executa ordens.":"The AI interprets only the question and data provided. Without current data, it does not invent prices or indicators. Never enter private keys, seed phrases or credentials. Analysis does not execute orders.",
+ "Escreve uma pergunta primeiro.":"Enter a question first.",
+ "A consultar os modelos de IA…":"Contacting AI models…",
+ "O motor não devolveu texto.":"The engine returned no text.",
+ "Resposta recebida":"Response received",
+ "Análise concluída · ":"Analysis complete · ",
+ "Não foi possível concluir a análise: ":"Could not complete the analysis: "
+});
+
 const reverse=Object.fromEntries(Object.entries(map).map(([pt,en])=>[en,pt]));
 let lang=localStorage.getItem('jc-terminal-language')||'pt';
 const translate=s=>{let out=s;const d=lang==='en'?map:reverse;for(const [a,b] of Object.entries(d)){if(out.includes(a))out=out.split(a).join(b);}return out;};
@@ -136,4 +192,44 @@ const observer=new MutationObserver(records=>{for(const r of records){if(r.type=
 observer.observe(document.body,{subtree:true,childList:true});
 apply();
 })();
-</script></body></html>
+</script>
+<script id="jc-freellmapi">
+(()=>{
+ 'use strict';
+ const form=document.getElementById('jc-ai-form');
+ if(!form)return;
+ const question=document.getElementById('jc-ai-question');
+ const context=document.getElementById('jc-ai-context');
+ const mode=document.getElementById('jc-ai-mode');
+ const submit=document.getElementById('jc-ai-submit');
+ const status=document.getElementById('jc-ai-status');
+ const result=document.getElementById('jc-ai-result');
+ const answer=document.getElementById('jc-ai-answer');
+ const meta=document.getElementById('jc-ai-meta');
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const prompt=question.value.trim();
+  if(!prompt){status.textContent='Escreve uma pergunta primeiro.';question.focus();return;}
+  submit.disabled=true;submit.style.opacity='.6';status.textContent='A consultar os modelos de IA…';
+  result.hidden=true;answer.textContent='';meta.textContent='';
+  try{
+   const response=await fetch('/api/ai-analysis',{
+    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({question:prompt,context:context.value.trim(),mode:mode.value})
+   });
+   const payload=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(payload.detail||payload.error||('Pedido falhou ('+response.status+')'));
+   answer.textContent=payload.answer||'O motor não devolveu texto.';
+   const details=[payload.model?'Modelo: '+payload.model:null,payload.routedVia?'Rota: '+payload.routedVia:null,payload.fallbackAttempts?'Fallbacks: '+payload.fallbackAttempts:null].filter(Boolean);
+   meta.textContent=details.join(' · ')||'Resposta recebida';
+   result.hidden=false;status.textContent='Análise concluída · '+new Date(payload.updatedAt||Date.now()).toLocaleTimeString('pt-PT');
+  }catch(error){
+   status.textContent='Não foi possível concluir a análise: '+error.message;
+  }finally{
+   submit.disabled=false;submit.style.opacity='1';
+  }
+ });
+})();
+</script>
+
+</body></html>
