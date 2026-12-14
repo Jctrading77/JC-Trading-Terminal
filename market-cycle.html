@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JC Market Cycle Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#07111d;--panel:#0c1927;--line:#203246;--muted:#91a4b8;--green:#16d6a0;--red:#ff6577;--blue:#38a7ff;--amber:#f6c744;--purple:#c5a5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf2fb;font:14px Inter,system-ui,Arial}
+.top{display:flex;align-items:center;gap:14px;padding:13px 18px;background:#081522;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.brand{font-size:17px;font-weight:800}.brand b{color:var(--green)}a{color:var(--green);text-decoration:none}.lang,.refresh{background:#123b35;color:var(--green);border:1px solid #285246;border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer}.lang{margin-left:auto}
+.wrap{max-width:1450px;margin:auto;padding:17px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--green);font-weight:800}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin:12px 0 16px}.hero h1{font-size:clamp(23px,4vw,34px);margin:5px 0}.muted{color:var(--muted)}
+.status{font-size:11px;color:var(--muted);padding:7px 10px;border:1px solid var(--line);border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}.card small{color:var(--muted);font-size:10px;letter-spacing:.6px}.card strong{display:block;font-size:clamp(19px,2.4vw,27px);margin:8px 0 5px;overflow-wrap:anywhere}.sub{font-size:11px;color:var(--muted);line-height:1.5}
+.phase{border-left:4px solid var(--blue);margin-bottom:12px}.phase h2{margin:7px 0;font-size:24px}.phase .explain{font-size:12px;color:#c4d2df;line-height:1.55}.phase-acc{border-left-color:var(--blue)}.phase-bull{border-left-color:var(--green)}.phase-alt{border-left-color:var(--purple)}.phase-dist{border-left-color:var(--red)}
+.section{margin-top:17px}.section h2{font-size:16px;margin:0 0 10px}.asset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.asset strong{font-size:20px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#14283a;color:#c4d2df;font-size:10px}
+.metrics{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}.metric-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #1b2b3d;font-size:12px}.metric-row:last-child{border:0}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
+.scorebar{height:7px;background:#17283a;border-radius:10px;overflow:hidden;margin:7px 0 4px}.scorebar i{display:block;height:100%;width:0;background:var(--green);border-radius:10px}
+.note{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;background:#101f30;color:#c4d2df;font-size:11px;line-height:1.6}
+.foot{margin-top:20px;padding:13px 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.6}
+@media(max-width:850px){.grid,.asset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:10px}.top{padding:10px 11px}.brand{font-size:14px}.hero{flex-direction:column}.grid,.asset-grid{gap:7px}.card{padding:10px}.card strong{font-size:19px}.hero h1{font-size:24px}}
+</style></head>
+<body>
+<header class="top"><div class="brand"><b>↗</b> JC Trading Terminal <span class="muted">/ Market Cycle Intelligence</span></div><a href="index.html">← <span data-t="back">Voltar ao Terminal</span></a><button class="lang" id="lang">PT | EN</button></header>
+<main class="wrap">
+<div class="eyebrow">JC MARKET INTELLIGENCE · CYCLE REGIME MODEL</div>
+<div class="hero"><div><h1 data-t="title">Em que fase está o mercado?</h1><div class="muted" data-t="intro">Leitura conjunta de tendência, momentum, derivados e força relativa das principais criptomoedas.</div></div><div><button class="refresh" id="refresh" data-t="refresh">↻ Atualizar dados</button><div class="status" id="status" style="margin-top:8px">A iniciar ligação…</div></div></div>
+<section class="card phase" id="phaseCard"><div class="eyebrow" data-t="currentphase">FASE DE MERCADO IDENTIFICADA</div><h2 id="phaseName">A analisar…</h2><div class="explain" id="phaseExplain">A recolher dados de mercado.</div><div class="scorebar"><i id="phaseBar"></i></div><div class="sub" id="confidence">Confiança do modelo: —</div></section>
+<section class="grid">
+<article class="card"><small data-t="btcprice">BTC · PREÇO</small><strong id="btcPrice">—</strong><div class="sub" id="btcTrend">—</div></article>
+<article class="card"><small data-t="dominance">DOMINÂNCIA BTC</small><strong id="btcDom">—</strong><div class="sub" data-t="dominanceNote">Percentagem da capitalização total</div></article>
+<article class="card"><small data-t="total3">TOTAL3 · ESTIMADO</small><strong id="total3">—</strong><div class="sub" data-t="total3Note">Capitalização global excluindo BTC e ETH</div></article>
+<article class="card"><small data-t="stable">STABLECOINS · OFERTA</small><strong id="stableSupply">—</strong><div class="sub" data-t="stableNote">Oferta agregada acompanhada pela DeFiLlama</div></article>
+</section>
+<section class="section"><h2 data-t="assets">Força relativa · BTC, ETH, SOL e HYPE</h2><div class="asset-grid">
+<article class="card asset"><small>BITCOIN</small><strong id="assetBTC">—</strong><div class="sub" id="assetBTCsub">BTC · 30D</div><span class="tag" id="tagBTC">—</span></article>
+<article class="card asset"><small>ETHEREUM</small><strong id="assetETH">—</strong><div class="sub" id="assetETHsub">ETH · 30D</div><span class="tag" id="tagETH">—</span></article>
+<article class="card asset"><small>SOLANA</small><strong id="assetSOL">—</strong><div class="sub" id="assetSOLsub">SOL · 30D</div><span class="tag" id="tagSOL">—</span></article>
+<article class="card asset"><small>HYPERLIQUID</small><strong id="assetHYPE">—</strong><div class="sub" id="assetHYPEsub">HYPE · 30D</div><span class="tag" id="tagHYPE">—</span></article>
+</div></section>
+<section class="section metrics">
+<div class="card"><h2 data-t="btcstructure">Estrutura BTC · Diário</h2>
+<div class="metric-row"><span>Preço vs EMA 20</span><b id="ema20">—</b></div><div class="metric-row"><span>Preço vs EMA 50</span><b id="ema50">—</b></div><div class="metric-row"><span>Preço vs EMA 200</span><b id="ema200">—</b></div><div class="metric-row"><span>RSI (14)</span><b id="rsi">—</b></div><div class="metric-row"><span>MACD (12, 26, 9)</span><b id="macd">—</b></div></div>
+<div class="card"><h2 data-t="derivatives">Derivados BTC · Hyperliquid</h2>
+<div class="metric-row"><span>Funding rate</span><b id="funding">—</b></div><div class="metric-row"><span>Open interest</span><b id="oi">—</b></div><div class="metric-row"><span>Volume 24H</span><b id="volume">—</b></div><div class="metric-row"><span>Retorno BTC · 30D</span><b id="btc30">—</b></div><div class="metric-row"><span>Altcoins que superam BTC</span><b id="altsOutperform">—</b></div></div>
+</section>
+<section class="section"><h2 data-t="phaseScores">Pontuação das quatro fases</h2><div class="grid">
+<article class="card"><small data-t="accumulation">ACUMULAÇÃO</small><strong id="scoreAcc">—</strong><div class="scorebar"><i id="barAcc"></i></div><div class="sub" data-t="accDesc">Compressão, sobrevenda e estabilização</div></article>
+<article class="card"><small data-t="bull">BULL RUN</small><strong id="scoreBull">—</strong><div class="scorebar"><i id="barBull"></i></div><div class="sub" data-t="bullDesc">Tendência positiva e momentum</div></article>
+<article class="card"><small data-t="altseason">ALTSEASON</small><strong id="scoreAlt">—</strong><div class="scorebar"><i id="barAlt"></i></div><div class="sub" data-t="altDesc">ETH, SOL e HYPE a superar BTC</div></article>
+<article class="card"><small data-t="distribution">DISTRIBUIÇÃO</small><strong id="scoreDist">—</strong><div class="scorebar"><i id="barDist"></i></div><div class="sub" data-t="distDesc">Euforia, funding e perda de momentum</div></article>
+</div></section>
+<div class="note"><b data-t="limits">Metodologia e limitações:</b> <span data-t="limitsText">O modelo usa regras heurísticas transparentes, não probabilidades estatísticas nem sinais garantidos. As pontuações são relativas e dependem da disponibilidade dos dados. BTC/ETH/SOL/HYPE e derivados: API pública Hyperliquid; dominância e capitalização: CoinGecko; oferta de stablecoins: DeFiLlama. Se uma fonte falhar, o indicador aparece como indisponível e não é substituído por valores inventados. Não executa ordens.</span></div>
+<div class="foot">JC TRADING TERMINAL 3.0 · MARKET CYCLE INTELLIGENCE · <span data-t="footer">Fontes públicas: Hyperliquid, CoinGecko e DeFiLlama. Atualização manual por botão e automática a cada 5 minutos.</span> · <a href="bitcoin-cycle.html">Bitcoin Cycle Intelligence</a></div>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);let lang=localStorage.getItem('jc-terminal-language')||'pt';let busy=false;
+const words={back:['Voltar ao Terminal','Back to Terminal'],title:['Em que fase está o mercado?','Which market phase are we in?'],intro:['Leitura conjunta de tendência, momentum, derivados e força relativa das principais criptomoedas.','Combined view of trend, momentum, derivatives and relative strength across major crypto assets.'],refresh:['↻ Atualizar dados','↻ Refresh data'],currentphase:['FASE DE MERCADO IDENTIFICADA','DETECTED MARKET PHASE'],btcprice:['BTC · PREÇO','BTC · PRICE'],dominance:['DOMINÂNCIA BTC','BTC DOMINANCE'],dominanceNote:['Percentagem da capitalização total','Share of total crypto market cap'],total3:['TOTAL3 · ESTIMADO','TOTAL3 · ESTIMATED'],total3Note:['Capitalização global excluindo BTC e ETH','Global market cap excluding BTC and ETH'],stable:['STABLECOINS · OFERTA','STABLECOINS · SUPPLY'],stableNote:['Oferta agregada acompanhada pela DeFiLlama','Aggregated supply tracked by DeFiLlama'],assets:['Força relativa · BTC, ETH, SOL e HYPE','Relative strength · BTC, ETH, SOL and HYPE'],btcstructure:['Estrutura BTC · Diário','BTC structure · Daily'],derivatives:['Derivados BTC · Hyperliquid','BTC derivatives · Hyperliquid'],phaseScores:['Pontuação das quatro fases','Four-phase scores'],accumulation:['ACUMULAÇÃO','ACCUMULATION'],bull:['BULL RUN','BULL RUN'],altseason:['ALTSEASON','ALTSEASON'],distribution:['DISTRIBUIÇÃO','DISTRIBUTION'],accDesc:['Compressão, sobrevenda e estabilização','Compression, oversold conditions and stabilization'],bullDesc:['Tendência positiva e momentum','Positive trend and momentum'],altDesc:['ETH, SOL e HYPE a superar BTC','ETH, SOL and HYPE outperforming BTC'],distDesc:['Euforia, funding e perda de momentum','Euphoria, funding and loss of momentum'],limits:['Metodologia e limitações:','Methodology and limitations:'],limitsText:['O modelo usa regras heurísticas transparentes, não probabilidades estatísticas nem sinais garantidos. As pontuações são relativas e dependem da disponibilidade dos dados. BTC/ETH/SOL/HYPE e derivados: API pública Hyperliquid; dominância e capitalização: CoinGecko; oferta de stablecoins: DeFiLlama. Se uma fonte falhar, o indicador aparece como indisponível e não é substituído por valores inventados. Não executa ordens.','The model uses transparent heuristics, not statistical probabilities or guaranteed signals. Scores are relative and depend on data availability. BTC/ETH/SOL/HYPE and derivatives: public Hyperliquid API; dominance and market cap: CoinGecko; stablecoin supply: DeFiLlama. If a source fails, the metric is marked unavailable and is never replaced with invented values. No orders are executed.'],footer:['Fontes públicas: Hyperliquid, CoinGecko e DeFiLlama. Atualização manual por botão e automática a cada 5 minutos.','Public sources: Hyperliquid, CoinGecko and DeFiLlama. Manual refresh and automatic updates every 5 minutes.']};
+function setLang(){document.documentElement.lang=lang==='pt'?'pt-PT':'en';document.querySelectorAll('[data-t]').forEach(e=>{const v=words[e.dataset.t];if(v)e.textContent=v[lang==='pt'?0:1]});$('lang').textContent=lang==='pt'?'PT | EN':'EN | PT'}
+$('lang').onclick=()=>{lang=lang==='pt'?'en':'pt';localStorage.setItem('jc-terminal-language',lang);setLang()};setLang();
+const fmt=(n,d=2)=>Number.isFinite(n)?new Intl.NumberFormat(lang==='pt'?'pt-PT':'en-US',{maximumFractionDigits:d}).format(n):'—';
+const pct=n=>Number.isFinite(n)?(n>0?'+':'')+fmt(n)+'%':'—';
+const money=n=>Number.isFinite(n)?new Intl.NumberFormat(lang==='pt'?'pt-PT':'en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2}).format(n):'—';
+const setMetric=(id,text,cls='')=>{$(id).textContent=text;$(id).className=cls};
+async function postHL(body){const r=await fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error('Hyperliquid HTTP '+r.status);return r.json()}
+function ema(values,p){if(values.length<p)return NaN;const k=2/(p+1);let v=values.slice(0,p).reduce((a,b)=>a+b,0)/p;for(let i=p;i<values.length;i++)v=values[i]*k+v*(1-k);return v}
+function rsi(values,p=14){if(values.length<=p)return NaN;let g=0,l=0;for(let i=values.length-p;i<values.length;i++){const d=values[i]-values[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-100/(1+g/l)}
+function macd(values){const line=ema(values.slice(-80),12)-ema(values.slice(-80),26);const seq=[];for(let i=35;i<=values.length;i++){const a=values.slice(0,i);seq.push(ema(a.slice(-80),12)-ema(a.slice(-80),26))}const sig=ema(seq,9);return {line,signal:sig}}
+async function candles(coin){const end=Date.now(),start=end-280*86400000;return postHL({type:'candleSnapshot',req:{coin,interval:'1d',startTime:start,endTime:end}})}
+function ret(a,b){return b>0?(a/b-1)*100:NaN}
+function scorePhase(d){let a=0,b=0,c=0,x=0;const r=d.rsi,price=d.price;
+if(price<d.e200)a+=2;if(price>d.e20)a+=1;if(r>=30&&r<=48)a+=2;if(r<30)a+=2;if(Math.abs(d.funding)<0.00008)a+=1;if(d.btc30<0&&d.btc30>-25)a+=1;
+if(price>d.e50)b+=2;if(price>d.e200)b+=2;if(d.e20>d.e50)b+=2;if(r>=50&&r<=72)b+=1;if(d.macd.line>d.macd.signal)b+=1;if(d.btc30>0)b+=1;
+const out=[d.eth30,d.sol30,d.hype30].filter(v=>Number.isFinite(v)&&v>d.btc30).length;c+=out*2;if(Number.isFinite(d.dom)&&d.dom<55)c+=1;if(out>=2)c+=2;
+if(r>72)x+=2;if(d.funding>0.0002)x+=2;if(price<d.e20)x+=1;if(d.macd.line<d.macd.signal)x+=1;if(price>d.e200&&r>65)x+=1;
+return {acc:a,bull:b,alt:c,dist:x,out}}
+function renderPhase(s,d){const scores=[['acc',s.acc],['bull',s.bull],['alt',s.alt],['dist',s.dist]].sort((a,b)=>b[1]-a[1]);const max=scores[0][1],second=scores[1][1];let name,desc,cls;
+if(!Number.isFinite(d.e200)||!Number.isFinite(d.rsi)){name=lang==='pt'?'Dados insuficientes':'Insufficient data';desc=lang==='pt'?'Não foi possível calcular os indicadores necessários.':'Required indicators could not be calculated.';cls='phase'}
+else if(max<3){name=lang==='pt'?'Regime misto / transição':'Mixed / transition regime';desc=lang==='pt'?'Os sinais não apontam de forma suficientemente consistente para uma das quatro fases.':'Signals do not consistently point to one of the four phases.';cls='phase'}
+else if(scores[0][0]==='acc'){name=lang==='pt'?'Acumulação':'Accumulation';desc=lang==='pt'?'Condições de estabilização e possível construção de base. Confirmar com volume, estrutura semanal e liquidez.':'Stabilization conditions and possible base building. Confirm with volume, weekly structure and liquidity.';cls='phase phase-acc'}
+else if(scores[0][0]==='bull'){name='Bull Run';desc=lang==='pt'?'Tendência e momentum positivos. Vigiar sobreaquecimento, funding e divergências.':'Positive trend and momentum. Watch for overheating, funding and divergences.';cls='phase phase-bull'}
+else if(scores[0][0]==='alt'){name='Altseason';desc=lang==='pt'?'Parte das principais altcoins está a superar BTC. Confirmar com queda sustentada da dominância BTC e expansão do TOTAL3.':'Some major altcoins are outperforming BTC. Confirm with sustained BTC dominance decline and TOTAL3 expansion.';cls='phase phase-alt'}
+else{name=lang==='pt'?'Distribuição / risco elevado':'Distribution / elevated risk';desc=lang==='pt'?'Há sinais de euforia ou perda de momentum. Não é confirmação isolada de topo.':'There are signs of euphoria or weakening momentum. This alone does not confirm a market top.';cls='phase phase-dist'}
+$('phaseCard').className='card '+cls;$('phaseName').textContent=name;$('phaseExplain').textContent=desc;const confidence=max?Math.round(max/(s.acc+s.bull+s.alt+s.dist||1)*100):0;$('phaseBar').style.width=Math.min(100,max*10)+'%';$('confidence').textContent=(lang==='pt'?'Separação relativa entre pontuações: ':'Relative score separation: ')+Math.max(0,max-second)+' pts · '+(lang==='pt'?'não é probabilidade':'not a probability')}
+function scoreCard(id,bar,v){setMetric(id,v+' / 10');$(bar).style.width=Math.min(100,v*10)+'%'}
+async function load(){if(busy)return;busy=true;$('refresh').disabled=true;$('status').textContent=lang==='pt'?'A recolher dados…':'Loading data…';
+try{
+const [meta,global,stable]=await Promise.allSettled([postHL({type:'metaAndAssetCtxs'}),fetch('https://api.coingecko.com/api/v3/global').then(r=>{if(!r.ok)throw Error('CoinGecko HTTP '+r.status);return r.json()}),fetch('https://stablecoins.llama.fi/stablecoins?includePrices=false').then(r=>{if(!r.ok)throw Error('DeFiLlama HTTP '+r.status);return r.json()})]);
+const hl=meta.status==='fulfilled'?meta.value:null;if(!hl)throw Error('Hyperliquid indisponível');
+const names=['BTC','ETH','SOL','HYPE'],indices=Object.fromEntries(names.map(n=>[n,hl[0].universe.findIndex(x=>x.name===n)]));
+const ctx={};names.forEach(n=>{const i=indices[n];if(i>=0)ctx[n]=hl[1][i]});
+if(!ctx.BTC)throw Error('BTC indisponível na Hyperliquid');
+const [btcC,ethC,solC,hypeC]=await Promise.all(names.map(n=>candles(n).catch(()=>null)));
+const series={BTC:btcC,ETH:ethC,SOL:solC,HYPE:hypeC},closes={};names.forEach(n=>closes[n]=Array.isArray(series[n])?series[n].map(x=>Number(x.c)).filter(Number.isFinite):[]);
+const bc=closes.BTC,price=Number(ctx.BTC.markPx),e20=ema(bc,20),e50=ema(bc,50),e200=ema(bc,200),rv=rsi(bc),m=macd(bc),funding=Number(ctx.BTC.funding),oi=Number(ctx.BTC.openInterest),volume=Number(ctx.BTC.dayNtlVlm);
+const ret30={};names.forEach(n=>{const a=closes[n];ret30[n]=a.length>30?ret(a[a.length-1],a[a.length-31]):NaN});
+const g=global.status==='fulfilled'?global.value.data:null,dom=g?.market_cap_percentage?.btc,total=g?.total_market_cap?.usd,bM=g?.total_market_cap?.usd&&g?.market_cap_percentage?.btc?g.total_market_cap.usd*g.market_cap_percentage.btc/100:NaN,eM=g?.market_cap_percentage?.eth?g.total_market_cap.usd*g.market_cap_percentage.eth/100:NaN,t3=total-bM-eM;
+let stableSum=NaN;if(stable.status==='fulfilled'&&Array.isArray(stable.value.peggedAssets)){stableSum=stable.value.peggedAssets.reduce((sum,z)=>sum+Number(z.circulating?.peggedUSD||0),0)}
+const d={price,e20,e50,e200,rsi:rv,macd:m,funding,oi,volume,btc30:ret30.BTC,eth30:ret30.ETH,sol30:ret30.SOL,hype30:ret30.HYPE,dom};
+setMetric('btcPrice',money(price));setMetric('btcTrend',Number.isFinite(e200)?(price>e200?(lang==='pt'?'Acima da EMA 200':'Above EMA 200'):(lang==='pt'?'Abaixo da EMA 200':'Below EMA 200')):'EMA 200 unavailable',price>e200?'good':'warn');
+setMetric('btcDom',Number.isFinite(dom)?fmt(dom)+'%':'Indisponível');setMetric('total3',Number.isFinite(t3)?money(t3):'Indisponível');setMetric('stableSupply',Number.isFinite(stableSum)?money(stableSum):'Indisponível');
+names.forEach(n=>{const v=ret30[n],id='asset'+n;setMetric(id,pct(v),v>=0?'good':'bad');setMetric('tag'+n,n==='BTC'?'BASE':(v>ret30.BTC?(lang==='pt'?'Supera BTC':'Outperforming BTC'):(lang==='pt'?'Abaixo de BTC':'Underperforming BTC')))});
+[['ema20',price,e20],['ema50',price,e50],['ema200',price,e200]].forEach(([id,p,e])=>setMetric(id,Number.isFinite(e)?(p>e?(lang==='pt'?'Acima':'Above'):(lang==='pt'?'Abaixo':'Below'))+' · '+money(e):'—',p>e?'good':'bad'));
+setMetric('rsi',fmt(rv),rv>70?'bad':rv<35?'warn':'good');setMetric('macd',Number.isFinite(m.line)?(m.line>m.signal?(lang==='pt'?'Positivo':'Bullish'):(lang==='pt'?'Negativo':'Bearish')):'—',m.line>m.signal?'good':'bad');
+setMetric('funding',Number.isFinite(funding)?(funding*100).toFixed(4)+'%':'—',funding>0.0002?'bad':'good');setMetric('oi',Number.isFinite(oi)?fmt(oi,2)+' BTC':'—');setMetric('volume',money(volume));setMetric('btc30',pct(ret30.BTC),ret30.BTC>=0?'good':'bad');
+const s=scorePhase(d);setMetric('altsOutperform',s.out+'/3',s.out>=2?'good':'');scoreCard('scoreAcc','barAcc',s.acc);scoreCard('scoreBull','barBull',s.bull);scoreCard('scoreAlt','barAlt',s.alt);scoreCard('scoreDist','barDist',s.dist);renderPhase(s,d);
+$('status').textContent=(lang==='pt'?'Atualizado ':'Updated ')+new Date().toLocaleTimeString(lang==='pt'?'pt-PT':'en-US')+' · '+(global.status==='fulfilled'?'CoinGecko OK':'CoinGecko indisponível')+' · '+(stable.status==='fulfilled'?'DeFiLlama OK':'DeFiLlama indisponível');
+}catch(e){$('status').textContent=(lang==='pt'?'Erro de dados: ':'Data error: ')+e.message;$('phaseName').textContent=lang==='pt'?'Dados insuficientes':'Insufficient data';$('phaseExplain').textContent=lang==='pt'?'Verifica a ligação e tenta atualizar.':'Check the connection and try refreshing.'}
+finally{busy=false;$('refresh').disabled=false}}
+$('refresh').onclick=load;load();setInterval(load,300000);
+})();
+</script></body></html>
