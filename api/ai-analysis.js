@@ -2,10 +2,9 @@ const requestWindows = new Map();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 8;
 
-// Modelo fixo elegível para os créditos gratuitos do AI Gateway.
-// Não aceitar modelos enviados pelo browser nem modelos arbitrários por env var.
-const AI_GATEWAY_URL = 'https://ai-gateway.vercel.sh/v1/chat/completions';
-const AI_GATEWAY_MODEL = 'openai/gpt-oss-120b';
+// Modelo permitido no plano gratuito da Groq; o cliente não pode escolher modelos.
+const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const GROQ_MODEL = 'openai/gpt-oss-120b';
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -35,14 +34,11 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  // Em deployments Vercel, o token OIDC é injetado no pedido recebido.
-  // A chave opcional permite desenvolvimento local, sem expor credenciais ao browser.
-  const oidcToken = req.headers['x-vercel-oidc-token'];
-  const apiKey = process.env.AI_GATEWAY_API_KEY || (Array.isArray(oidcToken) ? oidcToken[0] : oidcToken);
+  const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
     return res.status(503).json({
-      error: 'Autenticação do AI Gateway ainda não está disponível.',
-      detail: 'Confirma que os tokens OIDC estão ativos no projeto Vercel.'
+      error: 'A ligação à Groq ainda não está configurada.',
+      detail: 'Adiciona GROQ_API_KEY nas variáveis de ambiente do projeto Vercel (Preview).'
     });
   }
 
@@ -68,7 +64,7 @@ module.exports = async function handler(req, res) {
     'Área solicitada: ' + (modeLabels[mode] || modeLabels.market) + '.',
     'Distingue sempre factos fornecidos, inferências e hipóteses. Não inventes preços, indicadores, notícias, volumes ou dados em falta.',
     'Se não receberes dados de mercado atuais, declara que a análise é qualitativa e pede dados atualizados quando forem essenciais.',
-    'Explica os fatores a favor e contra, riscos, cenários e condições que invalidariam a leitura. Não prometas retornos nem apresentes uma conclusão como certeza.',
+    'Explica fatores a favor e contra, riscos, cenários e condições que invalidariam a leitura. Não prometas retornos nem apresentes uma conclusão como certeza.',
     'Não executes ordens, não peças chaves privadas, seed phrases, passwords ou credenciais de carteiras.',
     'Isto é informação educativa e não aconselhamento financeiro personalizado.'
   ].join(' ');
@@ -78,7 +74,7 @@ module.exports = async function handler(req, res) {
     : question;
 
   try {
-    const upstream = await fetch(AI_GATEWAY_URL, {
+    const upstream = await fetch(GROQ_URL, {
       method: 'POST',
       headers: {
         'Authorization': 'Bearer ' + apiKey,
@@ -86,7 +82,7 @@ module.exports = async function handler(req, res) {
         'Accept': 'application/json'
       },
       body: JSON.stringify({
-        model: AI_GATEWAY_MODEL,
+        model: GROQ_MODEL,
         temperature: 0.25,
         max_tokens: 900,
         stream: false,
@@ -100,9 +96,10 @@ module.exports = async function handler(req, res) {
 
     const payload = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      const detail = payload.error && (payload.error.message || payload.error) || payload.message || ('AI Gateway HTTP ' + upstream.status);
-      return res.status(upstream.status === 429 ? 429 : upstream.status >= 400 && upstream.status < 500 ? 502 : 503).json({
-        error: 'O motor de IA não conseguiu responder.',
+      const detail = payload.error && (payload.error.message || payload.error) || payload.message || ('Groq API HTTP ' + upstream.status);
+      const status = upstream.status === 429 ? 429 : upstream.status === 401 || upstream.status === 403 ? 502 : 503;
+      return res.status(status).json({
+        error: upstream.status === 429 ? 'Foi atingido o limite gratuito temporário da Groq.' : 'O motor de IA não conseguiu responder.',
         detail: String(detail).slice(0, 500)
       });
     }
@@ -114,15 +111,15 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({
       answer: answer.trim(),
-      model: payload.model || AI_GATEWAY_MODEL,
-      routedVia: upstream.headers.get('x-routed-via') || null,
+      model: payload.model || GROQ_MODEL,
+      routedVia: 'GroqCloud',
       usage: payload.usage || null,
       updatedAt: new Date().toISOString()
     });
   } catch (error) {
     const timeout = error && (error.name === 'TimeoutError' || error.name === 'AbortError');
     return res.status(timeout ? 504 : 502).json({
-      error: timeout ? 'O motor de IA excedeu o tempo limite.' : 'Não foi possível contactar o Vercel AI Gateway.',
+      error: timeout ? 'O motor de IA excedeu o tempo limite.' : 'Não foi possível contactar a Groq.',
       detail: String(error && error.message || error).slice(0, 300)
     });
   }
