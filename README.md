@@ -12,11 +12,11 @@ Trading terminal project.
 
 The market-data panels still require functional validation in a browser, including mobile Safari. Displayed market values must be checked against the live data provider before relying on them.
 
-## JC AI Analyst — Vercel AI Gateway
+## JC AI Analyst — GroqCloud
 
 - Quantum Intelligence includes the JC AI Analyst interface.
-- Server-side proxy: `api/ai-analysis.js`; credentials are never exposed to the browser.
-- Cloud access uses Vercel AI Gateway and a server-side OIDC token.
-- The initial model is fixed to `openai/gpt-oss-120b`, eligible for Vercel's free-credit tier; usage is limited by the available free credits and model rate limits.
-- Setup, safety limits and the optional future Mac/FreeLLMAPI phase: [`docs/ai-gateway-setup.md`](docs/ai-gateway-setup.md).
-- Do not purchase or auto-reload credits. When free credits are exhausted, requests should stop rather than switch to paid models.
+- Server-side proxy: `api/ai-analysis.js`; the Groq API key is never exposed to the browser.
+- Cloud access uses GroqCloud Free Plan and the fixed `openai/gpt-oss-120b` model.
+- Free Plan limits apply; no paid upgrade or payment method is required to begin. Requests stop when rate limits are reached.
+- Setup, security limits and the optional future Mac/FreeLLMAPI phase: [`docs/groq-setup.md`](docs/groq-setup.md).
+- Add `GROQ_API_KEY` only as an encrypted Vercel Preview environment variable. Never commit secrets.
