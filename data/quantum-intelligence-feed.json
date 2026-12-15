@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T00:30:06.618Z",
+  "generatedAt": "2026-12-15T14:42:10.514Z",
   "updateFrequency": "daily",
   "sources": [
     {
@@ -10,7 +10,7 @@
     {
       "source": "IACR Cryptology ePrint",
       "ok": true,
-      "matched": 24
+      "matched": 28
     },
     {
       "source": "Bitcoin Optech",
@@ -102,30 +102,6 @@
       "category": "Cryptographic research"
     },
     {
-      "title": "T-LeOPaRd: Efficient Threshold Oblivious PRFs from Lattices",
-      "link": "https://eprint.iacr.org/2026/3292",
-      "date": "Thu, 10 Dec 2026 01:09:39 +0000",
-      "description": "In this work, we introduce a threshold oblivious PRF (OPRF) scheme, called T-LeOPaRd, based on (post-quantum) lattice assumptions. Our design achieves a number of attractive features: (i) round-optimal (i.e., 2 moves), (ii) support for partial obliviousness and verifiability, and (iii) follows the versatile 2HashDH OPRF paradigm. T-LeOPaRd builds on LeOPaRd (CRYPTO’26) to extend it into the threshold setting while solving a number of technical challenges along the way. For this extension, we present (i) an extended game-based security model fitting the threshold OPRF setting, (ii) rigorous sec",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Lattice-based Accumulation Scheme from Akita Polynomial Commitment Scheme",
-      "link": "https://eprint.iacr.org/2026/3289",
-      "date": "Wed, 09 Dec 2026 19:21:17 +0000",
-      "description": "A proof of computation is a certificate that lets a verifier check a program's result without running the program again. In recursive proof composition, a prover can certify two or more results together by showing that the verifier accepted each certificate, so the verifier's own work becomes part of the computation being proved. We introduce setup deferral to reduce repeated work on the public setup, the data fixed in advance that the verifier reuses when checking different proofs. We develop our method for Akita, a lattice-based polynomial commitment scheme that lets a prover fix a polynomia",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
-      "title": "Olive: A Hash-Based Successor Chain for Bitcoin Holders",
-      "link": "https://eprint.iacr.org/2026/3287",
-      "date": "Wed, 09 Dec 2026 18:37:24 +0000",
-      "description": "Bitcoin’s signatures rest on the discrete logarithm problem on secp256k1, which Shor’s algorithm solves; resource estimates published in 2026 put the attack at fewer than half a million physical qubits and minutes of run time. The post-quantum signature most systems are adopting, ML-DSA, rests on structured lattices, and in 2026 AI systems contributed cryptanalytic results on lattice schemes, among them an asymptotic quantum algorithm for module lattices. None of these results breaks ML-DSA, but they bear on the question a store of value has to answer: on which assumption should coins rest for",
-      "source": "IACR Cryptology ePrint",
-      "category": "Cryptographic research"
-    },
-    {
       "title": "Where the Cycles Go: SLH-DSA Verification on the ESP32-C3 and the Cost of the Hash Driver",
       "link": "https://eprint.iacr.org/2026/3265",
       "date": "Tue, 08 Dec 2026 22:44:29 +0000",
@@ -182,6 +158,14 @@
       "category": "Cryptographic research"
     },
     {
+      "title": "Bounding the security of the FALCON signature scheme in the quantum random oracle model",
+      "link": "https://eprint.iacr.org/2026/3034",
+      "date": "Wed, 25 Nov 2026 02:07:20 +0000",
+      "description": "In 2016, the National Institute of Standards and Technology (NIST) announced their invitation for proposals of public key encryption and signature schemes that are resistant to attacks by quantum computers. Since then, several rounds of proposals and revisions have occurred resulting in the 2022 announcement that three signature schemes - CRYSTALS-Dilithium, FALCON, and SPHINCS+ - would be standardized. However, in 2024, work by Fouque et al. noted an oversight in the published security for FALCON, which they were only able to remedy in a classical computing setting, namely the random oracle m",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
       "title": "PQAI #1: One hash to rule them all — Keccak-256 for Ethereum's post-quantum, post-AI era",
       "link": "https://blog.ethereum.org/en/2026/11/24/pqai-1",
       "date": "Tue, 24 Nov 2026 00:00:00 GMT",
@@ -212,6 +196,22 @@
       "description": "This report describes the timelines and migration activities for federal agencies, and it can serve as a key resource for technology providers and organizations that are developing their quantum-readiness road maps.",
       "source": "NIST",
       "category": "Standards & research"
+    },
+    {
+      "title": "$\\mathcal{iO}$ from LWE with Structured Preimage",
+      "link": "https://eprint.iacr.org/2026/2547",
+      "date": "Mon, 19 Oct 2026 11:13:41 +0000",
+      "description": "Constructing $\\mathcal{iO}$ from simple, safe assumptions in the post-quantum regime is an important problem with wide-ranging applications. In this work, we make progress towards this goal. We formulate a new, arguably simple assumption called LWE with Structured Preimage that suffices to build $\\mathcal{iO}$. Our assumption is instance-independent, falsifiable and non-interactive. Our assumption posits that a set of LWE (Learning With Errors) samples is indistinguishable from random given a short Gaussian matrix which is carefully chosen to satisfy the required functionality while avoiding p",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "PoP! Goes the VOLE: Shorter Proofs of Possession for KEM Certificates",
+      "link": "https://eprint.iacr.org/2026/2375",
+      "date": "Tue, 06 Oct 2026 07:44:58 +0000",
+      "description": "Post-quantum protocols such as KEMTLS (Schwabe, Stebila, and Wiggers, CCS ’20) proposed to authenticate with key encapsulation mechanisms (KEMs) by replacing TLS handshake signing operations. Issuing certificates with a KEM public key (KEM-based certificates) automatically via ACME protocol requires protocol modifications. Certificate authorities, today, check that a requester holds the secret key through the self-signature of the Certificate Signing Request (CSR), but a KEM cannot sign. Existing workarounds add protocol messages, or modify key generation algorithms. These approaches are not c",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
     },
     {
       "title": "NIST-Developed Quantum Sensors Improve Nuclear Monitoring",
@@ -254,6 +254,14 @@
       "category": "Standards & research"
     },
     {
+      "title": "How Compact Can NTRU Encryption Be? Heuristic Frontiers and Practical Schemes",
+      "link": "https://eprint.iacr.org/2026/1715",
+      "date": "Mon, 17 Aug 2026 14:08:36 +0000",
+      "description": "NTRU is one of the longest-tested lattice-based public-key encryption families and is often viewed as a compact alternative to (R/M)-LWE. Yet, after three decades of research, its potential for compactness remains an open area for further exploration: recent designs such as NEV (Asiacrypt 2023) and DAWN (Asiacrypt 2025) suggest that there is still room for improvement. This raises a natural question: Has NTRU reached its compactness limit? If not, how compact can it be while still remaining secure and efficient? Motivated by this question, we aim to formalize a unified relationship between com",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
       "title": "Ideal Pseudorandom Code, Revisited",
       "link": "https://eprint.iacr.org/2026/1657",
       "date": "Tue, 11 Aug 2026 12:03:06 +0000",
@@ -294,10 +302,10 @@
       "category": "Cryptographic research"
     },
     {
-      "title": "A Dual-Enhanced Two-Stage Algebraic Algorithm for LWE: New Polynomial Construction and Resultant-Based Solving",
-      "link": "https://eprint.iacr.org/2026/688",
-      "date": "Wed, 08 Apr 2026 07:27:14 +0000",
-      "description": "The Learning with Errors (LWE) problem underpins numerous post-quantum cryptographic schemes, including the NIST-selected CRYSTALS-KYBER and CRYSTALS-DILITHIUM. Traditional algebraic attacks on LWE typically construct an Arora-Ge polynomial system and solve it using Gr\\\"obner bases. However, these approaches are far from satisfactory when only a limited number of samples is available. We observe that dual lattice reduction, a key technique underlying modern dual attacks, can substantially reduce the number of variables, which is particularly advantageous for algebraic solving. This observation",
+      "title": "SOLMAE: Lightweight Post-Quantum Signature based on NTRU lattices with Hybrid Sampling",
+      "link": "https://eprint.iacr.org/2026/817",
+      "date": "Sat, 25 Apr 2026 22:52:17 +0000",
+      "description": "The paper introduces SOLMAE, a lightweight post-quantum signature scheme that follows the traditional hash-and-sign paradigm of Gentry–Peikert–Vaikuntanathan and is instantiated over NTRU lattices using hybrid Gaussian samplers. As a natural successor to earlier designs including Falcon, Mitaka and Antrag, SOLMAE combines the strengths of these approaches. In particular, SOLMAE positions itself as offering a unified framework that achieves improved efficiency and security trade-offs over Falcon, Mitaka, and Antrag, continuing the evolution of efficient lattice-based signatures over structured ",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
@@ -310,10 +318,34 @@
       "category": "Cryptographic research"
     },
     {
+      "title": "QCAP: A Quantum Canary Address Generation Protocol",
+      "link": "https://eprint.iacr.org/2026/618",
+      "date": "Mon, 30 Mar 2026 10:30:19 +0000",
+      "description": "The advent of quantum computing poses a fundamental threat to classical cryptographic assumptions. While algorithms such as RSA and Elliptic-Curve Cryptography are secure against classical adversaries, they would be efficiently broken by a sufficiently powerful quantum adversary. Yet, despite rapid industrial and academic progress, the timeline for achieving a Cryptographically Relevant Quantum Computer (CRQC) remains uncertain and opaque. In this work, we propose a mechanism to monitor quantum capabilities through economic incentives. We introduce QCAP, a trustless distributed protocol for de",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
       "title": "Ultra short signatures with Dragon $HFE_{LL'}$",
       "link": "https://eprint.iacr.org/2026/404",
       "date": "Fri, 27 Feb 2026 09:50:30 +0000",
       "description": "We study HFE-based multivariate signatures with an \\(LL'\\) perturbation. The resulting scheme \\(HFE_{LL'}\\) gives short signatures, and its Dragon variant \\(D\\text{-}HFE_{LL'}\\) gives ultra-short signatures by separating the hash length from the number of signature variables. We discuss the relation with \\(\\mathrm{HFE}^{\\widehat{+}}\\), the applicability of known attacks, and propose explicit parameter sets.",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "PhantomCrypt: Content Deniability, Existence Deniability, and Hidden Secrets under a Post-Quantum Envelope",
+      "link": "https://eprint.iacr.org/2026/275",
+      "date": "Mon, 16 Feb 2026 16:40:14 +0000",
+      "description": "Deniable encryption lets a coerced user present a decoy message. It does not hide that the user ran a deniability tool, and a recognizable tool can itself incriminate. We separate three properties. Content deniability (CD) requires that a coercer holding every disclosed key cannot tell the true message from the decoys. Existence deniability (ED) requires that the transmitted object is indistinguishable from a fixed standard hybrid-encryption distribution. Secret-existence hiding (SEH) requires that a coercer who holds the device and every key finds no evidence that a withheld key exists. SEH i",
+      "source": "IACR Cryptology ePrint",
+      "category": "Cryptographic research"
+    },
+    {
+      "title": "Fast Post-Quantum Ring Signature from Power Residue PRFs with QROM Security",
+      "link": "https://eprint.iacr.org/2025/1841",
+      "date": "Mon, 06 Oct 2025 05:33:53 +0000",
+      "description": "Ring signatures enable a user to sign anonymously on behalf of a group, providing a fundamental building block for privacy-preserving applications such as anonymous credentials and private transactions. Existing post-quantum constructions, however, face a persistent tension between efficiency and rigorous quantum security: practical schemes are typically analysed only in the classical random oracle model (ROM), whereas schemes with proofs in the quantum random oracle model (QROM) either incur multi-megabyte signatures, lack implementations, or rely on reductions too loose to support concrete p",
       "source": "IACR Cryptology ePrint",
       "category": "Cryptographic research"
     },
