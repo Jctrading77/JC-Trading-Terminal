@@ -295,39 +295,66 @@ connectLiquidity();
 <script id="jc-main-menus">
 (()=>{'use strict';
 const $=id=>document.getElementById(id),back=$('jc-menu-backdrop'),content=$('jc-menu-content'),title=$('jc-menu-title');
-let portfolio=JSON.parse(localStorage.getItem('jc-portfolio')||'[]'),alerts=JSON.parse(localStorage.getItem('jc-alerts')||'[]');
+const load=key=>{try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[]}catch(_){return[]}};
+let portfolio=load('jc-portfolio'),alerts=load('jc-alerts');
+const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(_){alert('Não foi possível guardar os dados neste browser.');return false}};
 const fmt=n=>Number(n).toLocaleString('pt-PT',{maximumFractionDigits:6});
 function open(name){
- if(name==='markets'){document.getElementById('search').focus();return}
- if(name==='analysis'){document.getElementById('chart').scrollIntoView({behavior:'smooth'});return}
- back.classList.add('open');document.querySelectorAll('[data-main-menu]').forEach(b=>b.classList.toggle('navactive',b.dataset.mainMenu===name));
+ document.querySelectorAll('[data-main-menu]').forEach(b=>b.classList.toggle('navactive',b.dataset.mainMenu===name));
+ if(name==='markets'){$('search').focus();return}
+ if(name==='analysis'){$('chart').scrollIntoView({behavior:'smooth'});return}
+ back.classList.add('open');
  if(name==='alerts'){
- title.textContent='Alertas de preço';
- content.innerHTML='<div class="jc-muted">Alertas guardados neste browser. Não dependem de notificações push e só podem ser verificados enquanto o terminal estiver aberto.</div><div class="jc-row"><div><label>Ativo</label><input id="jc-alert-coin" value="'+(document.getElementById('search').value||'BTC')+'"></div><div><label>Condição</label><select id="jc-alert-dir"><option value="above">Preço acima de</option><option value="below">Preço abaixo de</option></select></div></div><label>Preço-alvo (USD)</label><input id="jc-alert-price" type="number" min="0" step="any"><button class="jc-action" id="jc-add-alert">Criar alerta</button><div class="jc-list" id="jc-alert-list"></div>';renderAlerts();
+  title.textContent='Alertas de preço';
+  content.innerHTML='<div class="jc-muted">Alertas guardados neste browser. Não dependem de notificações push e só podem ser verificados enquanto o terminal estiver aberto.</div><div class="jc-row"><div><label>Ativo</label><input id="jc-alert-coin" value=""></div><div><label>Condição</label><select id="jc-alert-dir"><option value="above">Preço acima de</option><option value="below">Preço abaixo de</option></select></div></div><label>Preço-alvo (USD)</label><input id="jc-alert-price" type="number" min="0" step="any"><button class="jc-action" id="jc-add-alert">Criar alerta</button><div class="jc-list" id="jc-alert-list"></div>';
+  $('jc-alert-coin').value=$('search').value||'BTC';renderAlerts();
  }else if(name==='portfolio'){
- title.textContent='Portefólio';
- content.innerHTML='<div class="jc-muted">Registo manual local. Não liga à carteira nem executa ordens.</div><div class="jc-row"><div><label>Ativo</label><input id="jc-p-coin" placeholder="BTC, ETH, SOL"></div><div><label>Quantidade</label><input id="jc-p-qty" type="number" min="0" step="any"></div></div><div class="jc-row"><div><label>Preço médio de entrada (USD)</label><input id="jc-p-entry" type="number" min="0" step="any"></div><div><label>Notas</label><input id="jc-p-note" placeholder="Exchange / carteira / estratégia"></div></div><button class="jc-action" id="jc-add-position">Adicionar posição</button><div class="jc-list" id="jc-portfolio-list"></div>';renderPortfolio();
+  title.textContent='Portefólio';
+  content.innerHTML='<div class="jc-muted">Registo manual local. Não liga à carteira nem executa ordens.</div><div class="jc-row"><div><label>Ativo</label><input id="jc-p-coin" placeholder="BTC, ETH, SOL"></div><div><label>Quantidade</label><input id="jc-p-qty" type="number" min="0" step="any"></div></div><div class="jc-row"><div><label>Preço médio de entrada (USD)</label><input id="jc-p-entry" type="number" min="0" step="any"></div><div><label>Notas</label><input id="jc-p-note" placeholder="Exchange / carteira / estratégia"></div></div><button class="jc-action" id="jc-add-position">Adicionar posição</button><div class="jc-list" id="jc-portfolio-list"></div>';
+  renderPortfolio();
  }else if(name==='reports'){
- title.textContent='Relatórios';
- content.innerHTML='<p class="jc-muted">Exporta os teus registos locais. Os dados de mercado não são guardados como histórico.</p><button id="jc-export-csv">Exportar portefólio CSV</button> <button id="jc-export-json">Exportar dados JSON</button><div class="jc-list"><div class="jc-item"><span>Posições</span><b>'+portfolio.length+'</b></div><div class="jc-item"><span>Alertas</span><b>'+alerts.length+'</b></div></div>';
+  title.textContent='Relatórios';
+  content.innerHTML='<p class="jc-muted">Exporta os teus registos locais. Os dados de mercado não são guardados como histórico.</p><button id="jc-export-csv">Exportar portefólio CSV</button> <button id="jc-export-json">Exportar dados JSON</button><div class="jc-list"><div class="jc-item"><span>Posições</span><b>'+portfolio.length+'</b></div><div class="jc-item"><span>Alertas</span><b>'+alerts.length+'</b></div></div>';
  }
 }
 function renderAlerts(){
- const el=$('jc-alert-list');if(!el)return;
- el.innerHTML=alerts.length?alerts.map((a,i)=>'<div class="jc-item"><span>'+a.coin+' · '+(a.dir==='above'?'acima de':'abaixo de')+' '+fmt(a.price)+' USD</span><button class="jc-danger" data-del-alert="'+i+'">Remover</button></div>').join(''):'<p class="jc-muted">Ainda não existem alertas.</p>';
- el.querySelectorAll('[data-del-alert]').forEach(b=>b.onclick=()=>{alerts.splice(+b.dataset.delAlert,1);localStorage.setItem('jc-alerts',JSON.stringify(alerts));renderAlerts()});
- $('jc-add-alert')?.addEventListener('click',()=>{const coin=$('jc-alert-coin').value.trim().toUpperCase(),price=Number($('jc-alert-price').value);if(!coin||!(price>0))return alert('Indica ativo e preço válido.');alerts.push({coin,dir:$('jc-alert-dir').value,price});localStorage.setItem('jc-alerts',JSON.stringify(alerts));renderAlerts()});
+ const el=$('jc-alert-list');if(!el)return;el.replaceChildren();
+ if(!alerts.length){const p=document.createElement('p');p.className='jc-muted';p.textContent='Ainda não existem alertas.';el.append(p);return}
+ alerts.forEach((a,i)=>{const row=document.createElement('div');row.className='jc-item';const label=document.createElement('span');label.textContent=String(a.coin)+' · '+(a.dir==='above'?'acima de':'abaixo de')+' '+fmt(a.price)+' USD';const button=document.createElement('button');button.className='jc-danger';button.type='button';button.dataset.delAlert=String(i);button.textContent='Remover';row.append(label,button);el.append(row)});
 }
 function renderPortfolio(){
- const el=$('jc-portfolio-list');if(!el)return;
- el.innerHTML=portfolio.length?portfolio.map((p,i)=>'<div class="jc-item"><span><b>'+p.coin+'</b> · '+fmt(p.qty)+' unidades · entrada '+fmt(p.entry)+' USD <small class="jc-muted">'+(p.note||'')+'</small></span><button class="jc-danger" data-del-pos="'+i+'">Remover</button></div>').join(''):'<p class="jc-muted">Ainda não existem posições registadas.</p>';
- el.querySelectorAll('[data-del-pos]').forEach(b=>b.onclick=()=>{portfolio.splice(+b.dataset.delPos,1);localStorage.setItem('jc-portfolio',JSON.stringify(portfolio));renderPortfolio()});
- $('jc-add-position')?.addEventListener('click',()=>{const coin=$('jc-p-coin').value.trim().toUpperCase(),qty=Number($('jc-p-qty').value),entry=Number($('jc-p-entry').value);if(!coin||!(qty>0)||!(entry>0))return alert('Preenche ativo, quantidade e preço médio.');portfolio.push({coin,qty,entry,note:$('jc-p-note').value});localStorage.setItem('jc-portfolio',JSON.stringify(portfolio));renderPortfolio()});
+ const el=$('jc-portfolio-list');if(!el)return;el.replaceChildren();
+ if(!portfolio.length){const p=document.createElement('p');p.className='jc-muted';p.textContent='Ainda não existem posições registadas.';el.append(p);return}
+ portfolio.forEach((p,i)=>{const row=document.createElement('div');row.className='jc-item';const label=document.createElement('span');const name=document.createElement('b');name.textContent=String(p.coin);label.append(name,document.createTextNode(' · '+fmt(p.qty)+' unidades · entrada '+fmt(p.entry)+' USD '));const note=document.createElement('small');note.className='jc-muted';note.textContent=String(p.note||'');label.append(note);const button=document.createElement('button');button.className='jc-danger';button.type='button';button.dataset.delPos=String(i);button.textContent='Remover';row.append(label,button);el.append(row)});
 }
-function download(name,data,type){const blob=new Blob([data],{type:type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function download(name,data,type){
+ const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 document.querySelectorAll('[data-main-menu]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.mainMenu)));
-$('jc-menu-close').onclick=()=>back.classList.remove('open');back.addEventListener('click',e=>{if(e.target===back)back.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')back.classList.remove('open')});
-content.addEventListener('click',e=>{if(e.target.id==='jc-export-json')download('jc-trading-data.json',JSON.stringify({portfolio,alerts,exportedAt:new Date().toISOString()},null,2),'application/json');if(e.target.id==='jc-export-csv'){const rows=[['Asset','Quantity','Average entry USD','Notes'],...portfolio.map(p=>[p.coin,p.qty,p.entry,p.note||''])];download('jc-portfolio.csv',rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}});
+$('jc-menu-close').onclick=()=>back.classList.remove('open');
+back.addEventListener('click',e=>{if(e.target===back)back.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')back.classList.remove('open')});
+content.addEventListener('click',e=>{
+ const button=e.target.closest('button');if(!button)return;
+ if(button.id==='jc-add-alert'){
+  const coin=$('jc-alert-coin').value.trim().toUpperCase(),price=Number($('jc-alert-price').value);
+  if(!coin||!(price>0)||!Number.isFinite(price))return alert('Indica ativo e preço válido.');
+  alerts.push({coin,dir:$('jc-alert-dir').value,price});if(save('jc-alerts',alerts))renderAlerts();
+ }else if(button.dataset.delAlert!==undefined){
+  alerts.splice(Number(button.dataset.delAlert),1);if(save('jc-alerts',alerts))renderAlerts();
+ }else if(button.id==='jc-add-position'){
+  const coin=$('jc-p-coin').value.trim().toUpperCase(),qty=Number($('jc-p-qty').value),entry=Number($('jc-p-entry').value);
+  if(!coin||!(qty>0)||!(entry>0)||!Number.isFinite(qty)||!Number.isFinite(entry))return alert('Preenche ativo, quantidade e preço médio.');
+  portfolio.push({coin,qty,entry,note:$('jc-p-note').value});if(save('jc-portfolio',portfolio))renderPortfolio();
+ }else if(button.dataset.delPos!==undefined){
+  portfolio.splice(Number(button.dataset.delPos),1);if(save('jc-portfolio',portfolio))renderPortfolio();
+ }else if(button.id==='jc-export-json'){
+  download('jc-trading-data.json',JSON.stringify({portfolio,alerts,exportedAt:new Date().toISOString()},null,2),'application/json');
+ }else if(button.id==='jc-export-csv'){
+  const rows=[['Asset','Quantity','Average entry USD','Notes'],...portfolio.map(p=>[p.coin,p.qty,p.entry,p.note||''])];
+  download('jc-portfolio.csv',rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8');
+ }
+});
 })();
 </script>
 <script id="jc-language">
