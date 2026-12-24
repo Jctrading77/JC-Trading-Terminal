@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JC AI Trading Agent 1.0</title>
+<style>
+:root{color-scheme:dark;--bg:#07111d;--panel:#0c1927;--line:#203246;--muted:#91a4b8;--green:#16d6a0;--red:#ff6577}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf2fb;font:14px Inter,system-ui,Arial}header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:19px;margin:0}small,.muted{color:var(--muted)}main{max-width:1100px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px}.value{font-size:22px;font-weight:750;margin-top:6px}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}button,input,select{background:#132438;color:#eaf2fb;border:1px solid var(--line);border-radius:7px;padding:9px;font:inherit}button{cursor:pointer}.primary{background:#0e5a48!important}.signal{font-size:26px;font-weight:800}.green{color:var(--green)}.red{color:var(--red)}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9c9d8;font-size:12px}.status{padding:7px 10px;border-radius:20px;background:#15352e;color:var(--green);font-size:11px}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}header{padding:14px}main{padding:10px}}
+</style></head><body>
+<header><div><h1>↗ JC AI Trading Agent 1.0</h1><small>BTC · Astra analysis · Hyperliquid public data</small></div><span class="status">PAPER ONLY · LIVE OFF</span></header>
+<main><div class="grid">
+<section class="panel"><small>Paper equity</small><div class="value" id="equity">€10.00</div></section>
+<section class="panel"><small>Realized P&amp;L</small><div class="value" id="pnl">€0.00</div></section>
+<section class="panel"><small>BTC mark price</small><div class="value" id="price">—</div></section>
+<section class="panel"><small>Open positions</small><div class="value" id="count">0</div></section></div>
+<div class="layout"><section class="panel"><h3>BTC Momentum Signal · 15m</h3><div class="signal" id="signal">WAIT</div><p id="reason" class="muted">A carregar…</p>
+<div class="row"><span>EMA 20</span><b id="ema20">—</b></div><div class="row"><span>EMA 50</span><b id="ema50">—</b></div><div class="row"><span>RSI 14</span><b id="rsi">—</b></div><h4>Astra commentary</h4><p id="ai" class="muted">Configura OPENAI_API_KEY no backend para ativar.</p><button onclick="refresh()">Atualizar mercado e sinal</button></section>
+<section class="panel"><h3>Nova posição simulada</h3><label>Direção</label><select id="side"><option>LONG</option><option>SHORT</option></select><label>Alocação da equity (%)</label><input id="allocation" type="number" value="50" min="1" max="100"><label>Stop loss (%)</label><input id="stop" type="number" value="1" min="0.1" max="10" step="0.1"><label>Take profit (%)</label><input id="take" type="number" value="2" min="0.1" max="30" step="0.1"><p><button class="primary" onclick="openPaper()">Abrir posição paper</button></p><p class="muted">Risco máximo: 0,5% da equity. Sem alavancagem. Nenhuma ordem real é enviada.</p></section></div>
+<section class="panel"><h3>Posições paper</h3><div id="positions" class="muted">Sem posições.</div></section><section class="panel"><h3>Registo</h3><pre id="log">A iniciar…</pre></section></main>
+<script>
+const API=(location.protocol==="file:"?"http://127.0.0.1:8000":"");
+async function req(path,opts={}){const r=await fetch(API+path,{headers:{"Content-Type":"application/json"},...opts});const j=await r.json();if(!r.ok)throw new Error(j.detail||"API error");return j}
+function log(x){document.getElementById("log").textContent=JSON.stringify(x,null,2)}
+async function refresh(){try{
+const results=await Promise.all([req("/api/v1/market/BTC"),req("/api/v1/signals/BTC"),req("/api/v1/paper/account"),req("/api/v1/paper/positions")]);
+const m=results[0],s=results[1],a=results[2],p=results[3],sig=s.signal;
+document.getElementById("price").textContent=m.mark_price.toLocaleString("en-US",{maximumFractionDigits:2});
+document.getElementById("equity").textContent="€"+a.equity.toFixed(2);document.getElementById("pnl").textContent="€"+a.realized_pnl.toFixed(2);document.getElementById("count").textContent=a.open_positions;
+const el=document.getElementById("signal");el.textContent=sig.signal;el.className="signal "+(sig.signal==="LONG"?"green":sig.signal==="SHORT"?"red":"");
+document.getElementById("reason").textContent=sig.reason;document.getElementById("ema20").textContent=sig.indicators.ema20?sig.indicators.ema20.toFixed(2):"—";document.getElementById("ema50").textContent=sig.indicators.ema50?sig.indicators.ema50.toFixed(2):"—";document.getElementById("rsi").textContent=sig.indicators.rsi14?sig.indicators.rsi14.toFixed(1):"—";
+document.getElementById("ai").textContent=s.ai_analysis.commentary||s.ai_analysis.reason||"Astra indisponível";
+document.getElementById("positions").innerHTML=p.length?p.map(function(x){return '<div class="row"><span>'+x.side+' BTC · €'+x.allocation_eur.toFixed(2)+' · '+x.status+'</span>'+(x.status==="OPEN"?'<button onclick="closePaper(\''+x.id+'\')">Fechar paper</button>':'<b>€'+(x.pnl_eur||0).toFixed(2)+'</b>')+'</div>'}).join(""):"Sem posições.";
+log({market:m,signal:sig,account:a});
+}catch(e){log({error:e.message});document.getElementById("reason").textContent=e.message}}
+async function openPaper(){try{const r=await req("/api/v1/paper/orders",{method:"POST",body:JSON.stringify({side:document.getElementById("side").value,allocation_pct:Number(document.getElementById("allocation").value),stop_loss_pct:Number(document.getElementById("stop").value),take_profit_pct:Number(document.getElementById("take").value)})});log(r);await refresh()}catch(e){log({error:e.message})}}
+async function closePaper(id){try{const r=await req("/api/v1/paper/positions/"+id+"/close",{method:"POST"});log(r);await refresh()}catch(e){log({error:e.message})}}
+refresh();setInterval(refresh,30000);
+</script></body></html>
