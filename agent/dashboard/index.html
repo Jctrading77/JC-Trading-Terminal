@@ -16,7 +16,7 @@
 <section class="panel"><h3>Nova posição simulada</h3><label>Direção</label><select id="side"><option>LONG</option><option>SHORT</option></select><label>Alocação da equity (%)</label><input id="allocation" type="number" value="50" min="1" max="100"><label>Stop loss (%)</label><input id="stop" type="number" value="1" min="0.1" max="10" step="0.1"><label>Take profit (%)</label><input id="take" type="number" value="2" min="0.1" max="30" step="0.1"><p><button class="primary" onclick="openPaper()">Abrir posição paper</button></p><p class="muted">Risco máximo: 0,5% da equity. Uma posição de cada vez. Stops simulados quando o mercado é atualizado. Sem alavancagem ou ordens reais.</p></section></div>
 <section class="panel"><h3>Posições paper</h3><div id="positions" class="muted">Sem posições.</div></section><section class="panel"><h3>Registo</h3><pre id="log">A iniciar…</pre></section></main>
 <script>
-const API=(location.protocol==="file:"?"http://127.0.0.1:8000":"");
+const API=(location.port==="5500"||location.protocol==="file:"?"http://127.0.0.1:8000":"");
 async function req(path,opts={}){const r=await fetch(API+path,{headers:{"Content-Type":"application/json"},...opts});const j=await r.json();if(!r.ok)throw new Error(j.detail||"API error");return j}
 function log(x){document.getElementById("log").textContent=JSON.stringify(x,null,2)}
 async function refresh(){try{
