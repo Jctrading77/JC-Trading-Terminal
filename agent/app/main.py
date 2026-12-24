@@ -1,5 +1,9 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from .market_data import get_market_snapshot, get_candles
 from .strategy import generate_momentum_signal
@@ -14,6 +18,10 @@ async def lifespan(app):
 
 app=FastAPI(title="JC AI Trading Agent 1.0",version="1.0.0",
  description="BTC analysis and paper trading only. No live execution adapter is included.",lifespan=lifespan)
+app.add_middleware(CORSMiddleware,allow_origins=[
+    "http://localhost:5500","http://127.0.0.1:5500",
+    "http://localhost:8000","http://127.0.0.1:8000"
+],allow_methods=["GET","POST"],allow_headers=["Content-Type"])
 
 class PaperOrder(BaseModel):
     side: str = Field(pattern="^(LONG|SHORT)$")
@@ -41,9 +49,17 @@ async def signal():
         monitor_positions(md["mark_price"])
         candles=await get_candles("BTC","15m",72)
         base=generate_momentum_signal(candles,"BTC")
-        ai=await explain_signal(md,base)
-        return {"market":md,"signal":base,"ai_analysis":ai,"execution_allowed":False,"mode":"PAPER_ONLY"}
+        return {"market":md,"signal":base,"execution_allowed":False,"mode":"PAPER_ONLY"}
     except Exception as exc: raise HTTPException(502,f"Signal analysis unavailable: {exc}") from exc
+
+@app.post("/api/v1/ai/explain/BTC")
+async def ai_explain():
+    try:
+        md=await get_market_snapshot("BTC")
+        candles=await get_candles("BTC","15m",72)
+        base=generate_momentum_signal(candles,"BTC")
+        return await explain_signal(md,base)
+    except Exception as exc: raise HTTPException(502,f"Astra analysis unavailable: {exc}") from exc
 
 @app.get("/api/v1/paper/account")
 async def paper_account(): return account()
