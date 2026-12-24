@@ -9,7 +9,7 @@ from .market_data import get_market_snapshot, get_candles
 from .strategy import generate_momentum_signal
 from .risk import validate_paper_order
 from .paper import init_db, account, list_positions, open_position, close_position, monitor_positions, MAX_RISK_PCT
-from .ai_analysis import explain_signal
+from .ai_analysis import explain_signal, ai_status
 
 @asynccontextmanager
 async def lifespan(app):
@@ -52,6 +52,10 @@ async def signal():
         return {"market":md,"signal":base,"execution_allowed":False,"mode":"PAPER_ONLY"}
     except Exception as exc: raise HTTPException(502,f"Signal analysis unavailable: {exc}") from exc
 
+@app.get("/api/v1/ai/status")
+async def ai_provider_status():
+    return await ai_status()
+
 @app.post("/api/v1/ai/explain/BTC")
 async def ai_explain():
     try:
@@ -59,7 +63,7 @@ async def ai_explain():
         candles=await get_candles("BTC","15m",72)
         base=generate_momentum_signal(candles,"BTC")
         return await explain_signal(md,base)
-    except Exception as exc: raise HTTPException(502,f"Astra analysis unavailable: {exc}") from exc
+    except Exception as exc: raise HTTPException(502,f"AI analysis unavailable: {exc}") from exc
 
 @app.get("/api/v1/paper/account")
 async def paper_account(): return account()
