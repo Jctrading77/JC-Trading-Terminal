@@ -2,7 +2,7 @@
 import os, sqlite3, time, uuid
 from pathlib import Path
 
-DB_PATH = os.getenv("PAPER_DB_PATH", "./agent_paper.db")
+DB_PATH = os.getenv("PAPER_DB_PATH", "./agent/agent_paper.db")
 INITIAL_EQUITY = float(os.getenv("PAPER_INITIAL_EQUITY_EUR", "10"))
 MAX_RISK_PCT = float(os.getenv("PAPER_MAX_RISK_PCT", "0.5"))
 
