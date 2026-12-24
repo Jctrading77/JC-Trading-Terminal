@@ -26,12 +26,16 @@ def list_positions():
 def account():
     rows = list_positions()
     realized = sum(float(r["pnl_eur"] or 0) for r in rows if r["status"]=="CLOSED")
-    opened = sum(1 for r in rows if r["status"]=="OPEN")
+    opened = [r for r in rows if r["status"]=="OPEN"]
+    used = sum(float(r["allocation_eur"]) for r in opened)
     return {"currency":"EUR","initial_equity":INITIAL_EQUITY,"realized_pnl":round(realized,4),
             "unrealized_pnl":0.0,"equity":round(INITIAL_EQUITY+realized,4),
-            "open_positions":opened,"mode":"PAPER_ONLY","leverage":0}
+            "allocated_eur":round(used,4),"available_eur":round(max(0,INITIAL_EQUITY+realized-used),4),
+            "open_positions":len(opened),"mode":"PAPER_ONLY","leverage":0}
 
 def open_position(coin, side, entry_price, allocation_eur, stop_loss_pct, take_profit_pct):
+    if any(p["status"]=="OPEN" for p in list_positions()):
+        raise ValueError("Only one open paper position is allowed in v1.")
     pid, now = str(uuid.uuid4()), int(time.time()*1000)
     with _connect() as db:
         db.execute("INSERT INTO positions VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -47,3 +51,21 @@ def close_position(position_id, exit_price):
         db.execute("UPDATE positions SET status='CLOSED',closed_at=?,exit_price=?,pnl_eur=? WHERE id=?",
                    (int(time.time()*1000),exit_price,pnl,position_id))
     return next(p for p in list_positions() if p["id"]==position_id)
+
+def monitor_positions(mark_price: float):
+    """Simulate stop-loss / take-profit checks whenever market data is refreshed."""
+    closed=[]
+    for p in list_positions():
+        if p["status"]!="OPEN" or p["coin"]!="BTC" or p["entry_price"]<=0: continue
+        if p["side"]=="LONG":
+            stop=p["entry_price"]*(1-p["stop_loss_pct"]/100)
+            target=p["entry_price"]*(1+p["take_profit_pct"]/100)
+            reason="STOP_LOSS" if mark_price<=stop else ("TAKE_PROFIT" if mark_price>=target else None)
+        else:
+            stop=p["entry_price"]*(1+p["stop_loss_pct"]/100)
+            target=p["entry_price"]*(1-p["take_profit_pct"]/100)
+            reason="STOP_LOSS" if mark_price>=stop else ("TAKE_PROFIT" if mark_price<=target else None)
+        if reason:
+            result=close_position(p["id"],mark_price)
+            if result: result["close_reason"]=reason; closed.append(result)
+    return closed
