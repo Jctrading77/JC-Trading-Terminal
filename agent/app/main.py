@@ -5,7 +5,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from .market_data import get_market_snapshot, get_candles
+from .market_data import get_market_snapshot, get_candles, get_order_book, get_recent_trades
+from .order_flow import calculate_order_flow
 from .strategy import generate_momentum_signal
 from .risk import validate_paper_order
 from .paper import init_db, account, list_positions, open_position, close_position, monitor_positions, MAX_RISK_PCT
@@ -16,8 +17,8 @@ async def lifespan(app):
     init_db()
     yield
 
-app=FastAPI(title="JC AI Trading Agent 1.0",version="1.0.0",
- description="BTC analysis and paper trading only. No live execution adapter is included.",lifespan=lifespan)
+app=FastAPI(title="JC AI Trading Agent 1.1",version="1.1.0",
+ description="BTC analysis, read-only order-flow snapshots and paper trading only. No live execution adapter is included.",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=[
     "http://localhost:5500","http://127.0.0.1:5500",
     "http://localhost:8000","http://127.0.0.1:8000"
@@ -51,6 +52,22 @@ async def signal():
         base=generate_momentum_signal(candles,"BTC")
         return {"market":md,"signal":base,"execution_allowed":False,"mode":"PAPER_ONLY"}
     except Exception as exc: raise HTTPException(502,f"Signal analysis unavailable: {exc}") from exc
+
+@app.get("/api/v1/orderflow/BTC")
+async def order_flow():
+    """Read-only L2 depth and recent aggressor trade-flow snapshot."""
+    try:
+        book, trades = await get_order_book("BTC"), await get_recent_trades("BTC")
+        return {
+            "coin": "BTC",
+            "source": "Hyperliquid public info API",
+            "snapshot_timestamp_ms": book.get("time"),
+            "metrics": calculate_order_flow(book, trades),
+            "mode": "READ_ONLY",
+            "execution_allowed": False,
+        }
+    except Exception as exc:
+        raise HTTPException(502,f"Order-flow data unavailable: {exc}") from exc
 
 @app.get("/api/v1/ai/status")
 async def ai_provider_status():
