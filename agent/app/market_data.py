@@ -29,6 +29,17 @@ async def get_market_snapshot(coin: str = "BTC") -> dict:
         "source": "Hyperliquid public info API",
     }
 
+async def get_order_book(coin: str = "BTC") -> dict:
+    """Return a public L2 snapshot (up to 20 levels per side)."""
+    return await _post({"type": "l2Book", "coin": coin})
+
+async def get_recent_trades(coin: str = "BTC") -> list[dict]:
+    """Return the recent public trade sample; not a historical trade stream."""
+    data = await _post({"type": "recentTrades", "coin": coin})
+    if not isinstance(data, list):
+        raise ValueError("Unexpected recentTrades response")
+    return data
+
 async def get_candles(coin: str = "BTC", interval: str = "15m", lookback_hours: int = 72) -> list[dict]:
     end = int(time.time() * 1000)
     start = end - lookback_hours * 60 * 60 * 1000
