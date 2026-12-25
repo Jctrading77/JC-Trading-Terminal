@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - "feature/jc-ai-agent-v1-paper"
+      - "feature/jc-ai-agent-v1-1-orderflow"
 
 jobs:
   test:
