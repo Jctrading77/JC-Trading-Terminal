@@ -1,9 +1,9 @@
-# JC AI Trading Agent 1.0 — Local-first Paper Trading MVP
+# JC AI Trading Agent 1.1 — Local-first Paper Trading
 
-Independent BTC paper-trading module for JC Trading Terminal.
+Independent BTC analysis and paper-trading module for JC Trading Terminal.
 
 ## Safety boundary
-- Paper trading only. No Hyperliquid exchange endpoint is called.
+- Paper trading only. No Hyperliquid exchange order endpoint is called.
 - Market data is read from Hyperliquid public /info endpoint.
 - Local Ollama is the default AI provider; prompts and market snapshots are sent only to the local Ollama service on 127.0.0.1.
 - Optional OpenAI commentary is available only when explicitly selected with AI_PROVIDER=openai and an API key is configured; API usage may incur charges.
@@ -38,6 +38,7 @@ Ollama must be running locally. The app binds to localhost by default; do not ex
 - GET /health
 - GET /api/v1/market/BTC
 - GET /api/v1/signals/BTC
+- GET /api/v1/orderflow/BTC — read-only L2 depth, spread, book imbalance and recent aggressor trade delta
 - GET /api/v1/ai/status
 - POST /api/v1/ai/explain/BTC (on-demand)
 - GET /api/v1/paper/account
@@ -45,10 +46,13 @@ Ollama must be running locally. The app binds to localhost by default; do not ex
 - POST /api/v1/paper/orders
 - POST /api/v1/paper/positions/{position_id}/close
 
+## Order-flow interpretation
+The HTTP `recentTrades` endpoint returns a bounded recent sample. Its signed trade delta is not a persistent cumulative volume delta (CVD). The API explicitly labels this as sample-only and sets `cumulative_cvd_available=false`. True rolling CVD and a liquidity heatmap require continuous WebSocket collection, trade-ID/timestamp deduplication and persistence. See `docs/JC-AI-AGENT-1.1-ORDER-FLOW.md`.
+
 ## Paper order example
 `{"side":"LONG","allocation_pct":50,"stop_loss_pct":1.0,"take_profit_pct":2.0}`
 
-Position sizing is calculated from risk budget / stop distance, capped at 100% of equity. v1 allows one open position, no leverage, and a maximum planned loss of 0.5% of equity. Stops are simulated using the mark price observed during a market refresh; they are not exchange-native orders and can miss gaps between refreshes.
+Position sizing is calculated from risk budget / stop distance, capped at 100% of equity. v1 allows one open paper position, no leverage, and a maximum planned loss of 0.5% of equity. Stops are simulated using the mark price observed during a market refresh; they are not exchange-native orders and can miss gaps between refreshes.
 
 ## Next milestones
-WebSocket market stream, mark-to-market, CVD/order-book confirmations, walk-forward backtests, fee/slippage simulation, authenticated deployment, then separately gated testnet adapter. Mainnet execution is out of scope for v1.0.
+WebSocket market stream, persistent CVD and L2 history, mark-to-market, walk-forward backtests, fee/slippage simulation, authenticated deployment, then separately gated testnet adapter. Mainnet execution is out of scope.
