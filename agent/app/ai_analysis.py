@@ -49,10 +49,16 @@ async def explain_signal(market: dict, signal: dict) -> dict:
         return await ai_status()
 
     prompt = (
-        "You are a cautious market-analysis assistant. Explain this BTC paper-trading signal. "
-        "Do not invent data, predict certainty, or issue orders. State what confirms it, what weakens it, "
-        "and what data is missing. Keep under 120 words. Clearly label uncertainty.\n"
-        f"Market snapshot: {market}\nSignal: {signal}"
+        "You are a cautious BTC paper-trading analysis assistant. Reply in Portuguese (Portugal), under 140 words. "
+        "Use only supplied fields; never invent metrics, units, historical context, or probabilities. "
+        "Explain what confirms the signal, what weakens it, and which important data is missing. "
+        "Funding rule: positive funding normally means longs pay shorts and may indicate crowded long positioning; "
+        "positive funding alone does NOT prove a short squeeze. A short squeeze generally involves short covering/buying pressure "
+        "and requires additional evidence such as liquidation or order-flow data. "
+        "Open interest units must not be guessed; interpret changes only when a time series is supplied. "
+        "Do not assign a confidence percentage. If confidence_status is not_calibrated, explicitly say confidence is not calibrated. "
+        "Do not issue trade instructions or orders. Clearly state this is unvalidated paper-trading analysis.\\n"
+        f"Market snapshot: {market}\\nSignal: {signal}"
     )
 
     if provider == "ollama":
