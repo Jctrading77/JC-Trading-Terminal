@@ -1,7 +1,9 @@
 from dotenv import load_dotenv
 load_dotenv()
 
+import asyncio
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -10,11 +12,23 @@ from .strategy import generate_momentum_signal
 from .risk import validate_paper_order
 from .paper import init_db, account, list_positions, open_position, close_position, monitor_positions, MAX_RISK_PCT
 from .ai_analysis import explain_signal, ai_status
+from .order_flow import init_order_flow_db, get_cvd_summary
+from .order_flow_stream import run_trade_collector, collector_status
 
 @asynccontextmanager
 async def lifespan(app):
     init_db()
-    yield
+    init_order_flow_db()
+    collector_task = asyncio.create_task(run_trade_collector())
+    app.state.order_flow_task = collector_task
+    try:
+        yield
+    finally:
+        collector_task.cancel()
+        try:
+            await collector_task
+        except asyncio.CancelledError:
+            pass
 
 app=FastAPI(title="JC AI Trading Agent 1.0",version="1.0.0",
  description="BTC analysis and paper trading only. No live execution adapter is included.",lifespan=lifespan)
@@ -64,6 +78,21 @@ async def ai_explain():
         base=generate_momentum_signal(candles,"BTC")
         return await explain_signal(md,base)
     except Exception as exc: raise HTTPException(502,f"AI analysis unavailable: {exc}") from exc
+
+@app.get("/api/v1/order-flow/status")
+async def order_flow_status():
+    return collector_status()
+
+@app.get("/api/v1/order-flow/{coin}/cvd")
+async def order_flow_cvd(coin: str, window_minutes: int = 60):
+    if coin.upper() != "BTC":
+        raise HTTPException(400, "v1 order-flow supports BTC only")
+    if window_minutes < 1 or window_minutes > 1440:
+        raise HTTPException(400, "window_minutes must be between 1 and 1440")
+    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+    since_ms = now_ms - window_minutes * 60 * 1000
+    return {"collector": collector_status(), "window_minutes": window_minutes,
+            "summary": get_cvd_summary(coin.upper(), since_ms=since_ms)}
 
 @app.get("/api/v1/paper/account")
 async def paper_account(): return account()
