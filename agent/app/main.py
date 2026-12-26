@@ -12,7 +12,7 @@ from .strategy import generate_momentum_signal
 from .risk import validate_paper_order
 from .paper import init_db, account, list_positions, open_position, close_position, monitor_positions, MAX_RISK_PCT
 from .ai_analysis import explain_signal, ai_status
-from .order_flow import init_order_flow_db, get_cvd_summary
+from .order_flow import init_order_flow_db, get_cvd_summary, get_cvd_series
 from .order_flow_stream import run_trade_collector, collector_status
 
 @asynccontextmanager
@@ -93,6 +93,26 @@ async def order_flow_cvd(coin: str, window_minutes: int = 60):
     since_ms = now_ms - window_minutes * 60 * 1000
     return {"collector": collector_status(), "window_minutes": window_minutes,
             "summary": get_cvd_summary(coin.upper(), since_ms=since_ms)}
+
+@app.get("/api/v1/order-flow/{coin}/series")
+async def order_flow_cvd_series(
+    coin: str, window_minutes: int = 60, bucket_seconds: int = 60
+):
+    if coin.upper() != "BTC":
+        raise HTTPException(400, "v1 order-flow supports BTC only")
+    if window_minutes < 1 or window_minutes > 1440:
+        raise HTTPException(400, "window_minutes must be between 1 and 1440")
+    if bucket_seconds < 1 or bucket_seconds > 3600:
+        raise HTTPException(400, "bucket_seconds must be between 1 and 3600")
+    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+    since_ms = now_ms - window_minutes * 60 * 1000
+    return {
+        "collector": collector_status(),
+        "window_minutes": window_minutes,
+        "series": get_cvd_series(
+            coin.upper(), since_ms=since_ms, bucket_seconds=bucket_seconds
+        ),
+    }
 
 @app.get("/api/v1/paper/account")
 async def paper_account(): return account()
