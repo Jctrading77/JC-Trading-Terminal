@@ -1,6 +1,6 @@
 import pytest
 
-from app.order_flow import get_cvd_summary, normalize_trade, record_trade
+from app.order_flow import get_cvd_summary, get_cvd_series, normalize_trade, record_trade
 
 
 def trade(tid, side, px, sz, time_ms=1_700_000_000_000):
@@ -54,3 +54,21 @@ def test_since_ms_filters_window(tmp_path):
 def test_rejects_invalid_trades(payload):
     with pytest.raises(ValueError):
         normalize_trade(payload)
+
+
+def test_cvd_series_groups_trades_and_accumulates(tmp_path):
+    db = tmp_path / "order_flow.sqlite3"
+    record_trade(trade(30, "B", 100, 0.4, 1000), db)
+    record_trade(trade(31, "A", 101, 0.1, 1500), db)
+    record_trade(trade(32, "B", 102, 0.2, 2500), db)
+
+    result = get_cvd_series(
+        "BTC", since_ms=0, bucket_seconds=1, db_path=db
+    )
+
+    assert len(result["points"]) == 2
+    assert result["points"][0]["delta_btc"] == pytest.approx(0.3)
+    assert result["points"][0]["cvd_btc"] == pytest.approx(0.3)
+    assert result["points"][0]["trade_count"] == 2
+    assert result["points"][1]["delta_btc"] == pytest.approx(0.2)
+    assert result["points"][1]["cvd_btc"] == pytest.approx(0.5)
