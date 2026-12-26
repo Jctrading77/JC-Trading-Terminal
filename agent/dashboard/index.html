@@ -2,7 +2,7 @@
 <html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JC AI Trading Agent 1.0</title>
 <style>
 :root{color-scheme:dark;--bg:#07111d;--panel:#0c1927;--line:#203246;--muted:#91a4b8;--green:#16d6a0;--red:#ff6577}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf2fb;font:14px Inter,system-ui,Arial}header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:19px;margin:0}small,.muted{color:var(--muted)}main{max-width:1100px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px}.value{font-size:22px;font-weight:750;margin-top:6px}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}button,input,select{background:#132438;color:#eaf2fb;border:1px solid var(--line);border-radius:7px;padding:9px;font:inherit}button{cursor:pointer}.primary{background:#0e5a48!important}.signal{font-size:26px;font-weight:800}.green{color:var(--green)}.red{color:var(--red)}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9c9d8;font-size:12px}.status{padding:7px 10px;border-radius:20px;background:#15352e;color:var(--green);font-size:11px}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}header{padding:14px}main{padding:10px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaf2fb;font:14px Inter,system-ui,Arial}header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:19px;margin:0}small,.muted{color:var(--muted)}main{max-width:1100px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px}.value{font-size:22px;font-weight:750;margin-top:6px}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}button,input,select{background:#132438;color:#eaf2fb;border:1px solid var(--line);border-radius:7px;padding:9px;font:inherit}button{cursor:pointer}.primary{background:#0e5a48!important}.signal{font-size:26px;font-weight:800}.cvd-chart{width:100%;height:240px;display:block}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#091522;border:1px solid var(--line);border-radius:8px;padding:10px}.metric strong{display:block;font-size:17px;margin-top:5px}.positive{color:var(--green)}.negative{color:var(--red)}.green{color:var(--green)}.red{color:var(--red)}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9c9d8;font-size:12px}.status{padding:7px 10px;border-radius:20px;background:#15352e;color:var(--green);font-size:11px}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}header{padding:14px}main{padding:10px}}
 </style></head><body>
 <header><div><h1>↗ JC AI Trading Agent 1.0</h1><small>BTC · IA local · Hyperliquid public data</small></div><span class="status">PAPER ONLY · LIVE OFF</span></header>
 <main><div class="grid">
@@ -14,7 +14,7 @@
 <div class="row"><span>EMA 20</span><b id="ema20">—</b></div><div class="row"><span>EMA 50</span><b id="ema50">—</b></div><div class="row"><span>RSI 14</span><b id="rsi">—</b></div>
 <h4>Comentário da IA local</h4><p id="ai" class="muted">Análise IA local disponível sob pedido.</p><button onclick="askAI()">Pedir análise à IA</button> <button onclick="refresh()">Atualizar mercado</button></section>
 <section class="panel"><h3>Nova posição simulada</h3><label>Direção</label><select id="side"><option>LONG</option><option>SHORT</option></select><label>Alocação da equity (%)</label><input id="allocation" type="number" value="50" min="1" max="100"><label>Stop loss (%)</label><input id="stop" type="number" value="1" min="0.1" max="10" step="0.1"><label>Take profit (%)</label><input id="take" type="number" value="2" min="0.1" max="30" step="0.1"><p><button class="primary" onclick="openPaper()">Abrir posição paper</button></p><p class="muted">Risco máximo: 0,5% da equity. Uma posição de cada vez. Stops simulados quando o mercado é atualizado. Sem alavancagem ou ordens reais.</p></section></div>
-<section class="panel"><h3>Posições paper</h3><div id="positions" class="muted">Sem posições.</div></section><section class="panel"><h3>Registo</h3><pre id="log">A iniciar…</pre></section></main>
+<section class="panel"><h3>BTC · Cumulative Volume Delta</h3><p class="muted">Fluxo agressor capturado localmente · janela móvel de 60 minutos</p><div class="metric-grid"><div class="metric"><small>Buy volume</small><strong id="cvdBuy">—</strong></div><div class="metric"><small>Sell volume</small><strong id="cvdSell">—</strong></div><div class="metric"><small>Delta</small><strong id="cvdDelta">—</strong></div><div class="metric"><small>Negócios</small><strong id="cvdTrades">—</strong></div></div><canvas id="cvdChart" class="cvd-chart" aria-label="Gráfico CVD BTC"></canvas><div class="row"><span>Estado do coletor</span><b id="cvdStatus">A verificar…</b></div><p id="cvdNote" class="muted">O histórico começa quando o coletor local é iniciado; não existe backfill.</p></section><section class="panel"><h3>Posições paper</h3><div id="positions" class="muted">Sem posições.</div></section><section class="panel"><h3>Registo</h3><pre id="log">A iniciar…</pre></section></main>
 <script>
 const API=(location.port==="5500"||location.protocol==="file:"?"http://127.0.0.1:8000":"");
 async function req(path,opts={}){const r=await fetch(API+path,{headers:{"Content-Type":"application/json"},...opts});const j=await r.json();if(!r.ok)throw new Error(j.detail||"API error");return j}
@@ -27,10 +27,40 @@ document.getElementById("equity").textContent="€"+a.equity.toFixed(2);document
 const el=document.getElementById("signal");el.textContent=sig.signal;el.className="signal "+(sig.signal==="LONG"?"green":sig.signal==="SHORT"?"red":"");
 document.getElementById("reason").textContent=sig.reason;document.getElementById("ema20").textContent=sig.indicators.ema20?sig.indicators.ema20.toFixed(2):"—";document.getElementById("ema50").textContent=sig.indicators.ema50?sig.indicators.ema50.toFixed(2):"—";document.getElementById("rsi").textContent=sig.indicators.rsi14?sig.indicators.rsi14.toFixed(1):"—";
 document.getElementById("positions").innerHTML=p.length?p.map(function(x){return '<div class="row"><span>'+x.side+' BTC · €'+x.allocation_eur.toFixed(2)+' · '+x.status+'</span>'+(x.status==="OPEN"?'<button onclick="closePaper(\''+x.id+'\')">Fechar paper</button>':'<b>€'+(x.pnl_eur||0).toFixed(2)+'</b>')+'</div>'}).join(""):"Sem posições.";
-log({market:m,signal:sig,account:a});
+log({market:m,signal:sig,account:a});loadCVD();
 }catch(e){log({error:e.message});document.getElementById("reason").textContent=e.message}}
-async function askAI(){const el=document.getElementById("ai");el.textContent="A pedir análise…";try{const r=await req("/api/v1/ai/explain/BTC",{method:"POST"});el.textContent=r.commentary||r.reason||"Sem comentário.";log({ai:r})}catch(e){el.textContent=e.message}}
+
+async function loadCVD(){try{
+const results=await Promise.all([req("/api/v1/order-flow/BTC/cvd?window_minutes=60"),req("/api/v1/order-flow/BTC/series?window_minutes=60&bucket_seconds=60")]);
+const summary=results[0].summary,collector=results[0].collector,points=results[1].series.points;
+const fmt=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:4});
+document.getElementById("cvdBuy").textContent=fmt(summary.buy_volume_btc)+" BTC";
+document.getElementById("cvdSell").textContent=fmt(summary.sell_volume_btc)+" BTC";
+const delta=document.getElementById("cvdDelta");delta.textContent=(summary.delta_btc>0?"+":"")+fmt(summary.delta_btc)+" BTC";delta.className=summary.delta_btc>=0?"positive":"negative";
+document.getElementById("cvdTrades").textContent=fmt(summary.trade_count);
+document.getElementById("cvdStatus").textContent=collector.connected?"Ligado · "+collector.received_trades+" recebidos":"Desligado";
+document.getElementById("cvdStatus").className=collector.connected?"positive":"negative";
+document.getElementById("cvdNote").textContent="Captura local · "+points.length+" intervalos com negócios · sem histórico anterior ao arranque.";
+drawCVD(points);
+}catch(e){document.getElementById("cvdStatus").textContent="Erro: "+e.message;document.getElementById("cvdStatus").className="negative"}}
+function drawCVD(points){
+const canvas=document.getElementById("cvdChart");if(!canvas)return;
+const rect=canvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1;
+canvas.width=Math.max(1,Math.floor(rect.width*ratio));canvas.height=Math.max(1,Math.floor(240*ratio));
+const ctx=canvas.getContext("2d");ctx.scale(ratio,ratio);
+const w=rect.width,h=240,pad={l:48,r:12,t:16,b:28};
+ctx.clearRect(0,0,w,h);ctx.strokeStyle="#203246";ctx.fillStyle="#91a4b8";ctx.font="11px system-ui";
+if(!points.length){ctx.fillText("A aguardar negócios suficientes para desenhar o CVD…",pad.l, h/2);return}
+const vals=points.map(p=>Number(p.cvd_btc)),min=Math.min(0,...vals),max=Math.max(0,...vals),span=(max-min)||1;
+const x=i=>pad.l+(w-pad.l-pad.r)*(points.length===1?0.5:i/(points.length-1));
+const y=v=>pad.t+(h-pad.t-pad.b)*(max-v)/span;
+for(let i=0;i<=4;i++){const v=min+(span*i/4),yy=y(v);ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.fillText(v.toFixed(3),4,yy+4)}
+ctx.strokeStyle="#16d6a0";ctx.lineWidth=2;ctx.beginPath();
+points.forEach((p,i)=>{if(i===0)ctx.moveTo(x(i),y(Number(p.cvd_btc)));else ctx.lineTo(x(i),y(Number(p.cvd_btc)))});
+ctx.stroke();ctx.fillText("CVD BTC · acumulado na janela",pad.l,h-7);
+}
+\nasync function askAI(){const el=document.getElementById("ai");el.textContent="A pedir análise…";try{const r=await req("/api/v1/ai/explain/BTC",{method:"POST"});el.textContent=r.commentary||r.reason||"Sem comentário.";log({ai:r})}catch(e){el.textContent=e.message}}
 async function openPaper(){try{const r=await req("/api/v1/paper/orders",{method:"POST",body:JSON.stringify({side:document.getElementById("side").value,allocation_pct:Number(document.getElementById("allocation").value),stop_loss_pct:Number(document.getElementById("stop").value),take_profit_pct:Number(document.getElementById("take").value)})});log(r);await refresh()}catch(e){log({error:e.message})}}
 async function closePaper(id){try{const r=await req("/api/v1/paper/positions/"+id+"/close",{method:"POST"});log(r);await refresh()}catch(e){log({error:e.message})}}
-refresh();setInterval(refresh,30000);
+refresh();setInterval(refresh,30000);setInterval(loadCVD,10000);window.addEventListener("resize",()=>loadCVD());
 </script></body></html>
