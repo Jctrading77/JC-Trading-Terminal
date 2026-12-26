@@ -135,3 +135,47 @@ def get_cvd_summary(
         "coverage": "local_capture_only",
         "note": "CVD starts with the first trade stored locally; no historical backfill.",
     }
+
+
+def get_cvd_series(
+    coin: str = "BTC",
+    since_ms: int,
+    bucket_seconds: int = 60,
+    db_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Return time-bucketed local trade delta and cumulative CVD."""
+    if bucket_seconds < 1:
+        raise ValueError("bucket_seconds must be positive")
+    bucket_ms = int(bucket_seconds) * 1000
+    with _connect(db_path) as db:
+        rows = db.execute(
+            """
+            SELECT (time_ms / ?) * ? AS bucket_ms,
+                   SUM(signed_size) AS delta_btc,
+                   COUNT(*) AS trade_count
+            FROM order_flow_trades
+            WHERE coin = ? AND time_ms >= ?
+            GROUP BY bucket_ms
+            ORDER BY bucket_ms ASC
+            """,
+            (bucket_ms, bucket_ms, coin.upper(), int(since_ms)),
+        ).fetchall()
+
+    cumulative = 0.0
+    points = []
+    for row in rows:
+        delta = float(row["delta_btc"] or 0.0)
+        cumulative += delta
+        points.append({
+            "timestamp_ms": int(row["bucket_ms"]),
+            "delta_btc": delta,
+            "cvd_btc": cumulative,
+            "trade_count": int(row["trade_count"]),
+        })
+    return {
+        "coin": coin.upper(),
+        "bucket_seconds": int(bucket_seconds),
+        "coverage": "local_capture_only",
+        "points": points,
+        "note": "Series starts with locally captured trades; no historical backfill.",
+    }
