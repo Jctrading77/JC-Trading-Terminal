@@ -138,7 +138,7 @@ def get_cvd_summary(
 
 
 def get_cvd_series(
-    coin: str = "BTC",
+    coin: str,
     since_ms: int,
     bucket_seconds: int = 60,
     db_path: str | Path | None = None,
